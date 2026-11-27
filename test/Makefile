@@ -12,7 +12,8 @@ REGRESS 		= 	pg_plan_fuzz 				\
 					indexscan_to_seqscan		\
 					multitransforming_test 		\
 					dump_test					\
-					format_exceptions_vector_test
+					format_exceptions_vector_test \
+                    vector_transformation
 
 PG_CONFIG 		= 	pg_config 
 PGXS 			:= 	$(shell $(PG_CONFIG) --pgxs)
