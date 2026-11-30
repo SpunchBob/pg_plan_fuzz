@@ -1067,6 +1067,10 @@ static void pg_plan_fuzz_set_rel_pathlist (
         rte
     );
     
+    // For now just place it there
+    
+    pg_plan_fuzz_scan_dump_choices(rel, rte);
+    
     if (scan_recourse_level_ == scan_recourse_level && !is_vector_active)
         pg_plan_fuzz_scan_operator(0);
 
@@ -1126,9 +1130,6 @@ static void pg_plan_fuzz_set_rel_pathlist (
         elog (INFO, "\n");
     }
 
-    // For now just place it there
-    
-    pg_plan_fuzz_scan_dump_choices(rel, rte);
     
     list_free_deep(rel->pathlist);
     rel->pathlist = NIL;
