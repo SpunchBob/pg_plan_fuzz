@@ -1078,6 +1078,7 @@ static void pg_plan_fuzz_set_rel_pathlist (
         // Wrap it to ther procedure asap
 
         char* slice     = NULL;
+        bool            is_type_exists = false;
         int dec         = 0;
         slice           = pg_plan_fuzz_slice(point_pos - 1);
 
@@ -1096,6 +1097,19 @@ static void pg_plan_fuzz_set_rel_pathlist (
 
         dec             = pg_plan_fuzz_hex_to_dec_string(slice);
         current_type    = pg_plan_fuzz_get_scan_type_by_val(dec); 
+        
+        ListCell *lc;
+        Path *existing_path; // lazy
+
+        foreach (lc, rel->pathlist) 
+        {
+            existing_path = (Path*)lfirst(lc);
+            if (existing_path->pathtype == current_type) is_type_exists = true;
+        }
+
+        if (is_type_exists) pg_plan_fuzz_scan_coster(current_type);
+        else elog(INFO, "Type that you chose has not appeared it rel->pathlist");
+
         pg_plan_fuzz_scan_operator(current_type);
     }
 
