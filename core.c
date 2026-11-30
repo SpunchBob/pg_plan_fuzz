@@ -206,7 +206,6 @@ standard_join_search(PlannerInfo *root, int levels_needed, List *initial_rels)
                 pg_plan_fuzz_join_coster(current_type);
 
             pg_plan_fuzz_join_dump_choices(rel, root);
-            point_pos++;
 
 			/* Find and save the cheapest paths for this rel */
 			set_cheapest(rel);
@@ -215,6 +214,7 @@ standard_join_search(PlannerInfo *root, int levels_needed, List *initial_rels)
 			pprint(rel);
 #endif
 		}
+        point_pos++;
 	}
 
 	/*
