@@ -224,7 +224,7 @@ static RelOptInfo   *pg_plan_fuzz_make_join_rel     (
 
 static int          pg_plan_fuzz_get_scan_type_by_val(int val) 
 {
-    if (val > 0 &&  val <= 16383)    return T_SeqScan;
+    if (val >= 0 &&  val <= 16383)    return T_SeqScan;
     if (val > 16383 && val <= 32766)    return T_IndexScan;
     if (val > 32766 && val <= 49149)    return T_IndexOnlyScan;
     if (val > 49149)                    return T_BitmapHeapScan;
@@ -234,7 +234,7 @@ static int          pg_plan_fuzz_get_scan_type_by_val(int val)
 
 static int          pg_plan_fuzz_get_join_type_by_val(int val) 
 {
-    if (val > 0 && val <= 21845)        return T_HashJoin;
+    if (val >= 0 && val <= 21845)        return T_HashJoin;
     if (val > 21845 && val <= 43690)    return T_MergeJoin;
     if (val > 43690)                    return T_NestLoop;
 }
