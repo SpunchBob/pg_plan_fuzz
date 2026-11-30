@@ -225,9 +225,9 @@ static RelOptInfo   *pg_plan_fuzz_make_join_rel     (
 static int          pg_plan_fuzz_get_scan_type_by_val(int val) 
 {
     if (val >= 0 &&  val <= 16383)    return T_SeqScan;
-    if (val > 16383 && val <= 32766)    return T_IndexScan;
-    if (val > 32766 && val <= 49149)    return T_IndexOnlyScan;
-    if (val > 49149)                    return T_BitmapHeapScan;
+    else if (val > 16383 && val <= 32766)    return T_IndexScan;
+    else if (val > 32766 && val <= 49149)    return T_IndexOnlyScan;
+    else if (val > 49149)                    return T_BitmapHeapScan;
     return 0;
 }
 
@@ -582,8 +582,10 @@ static void         pg_plan_fuzz_scan_coster         (int node_type)
     ListCell    *lc;
     Path        *path;
     NodeTag     type;
+    bool        is_vector_active;
 
     type = 0;
+    is_vector_active = pg_plan_fuzz_is_vector_active();
 
     if (node_type != 0) { type = node_type; }
     else 
@@ -600,7 +602,12 @@ static void         pg_plan_fuzz_scan_coster         (int node_type)
     {
         path = (Path*)lfirst(lc);
 
-        if (scan_recourse_level_ == scan_recourse_level) 
+        if (is_vector_active) 
+        {
+            if (path->pathtype == type) path->total_cost = YES;
+            else                        path->total_cost = NO;
+        }
+        else if (scan_recourse_level_ == scan_recourse_level) 
         {
             if (path->pathtype == type) path->total_cost = YES;
             else                        path->total_cost = NO;
@@ -695,8 +702,10 @@ static void pg_plan_fuzz_join_coster(int node_type)
     ListCell    *lc;
     Path        *path;
     int         type;
+    bool        is_vector_active;
 
     type = 0;
+    is_vector_active = pg_plan_fuzz_is_vector_active();
 
     if (node_type != 0) { type = node_type; }
     else 
@@ -711,16 +720,15 @@ static void pg_plan_fuzz_join_coster(int node_type)
     {
         path = (Path*)lfirst(lc);
 
-        if (join_recourse_level_ == join_recourse_level) 
+        if (is_vector_active) 
         {
-            if (path->pathtype == type) 
-            {
-                path->total_cost    = YES;
-            }     
-            else 
-            {
-                path->total_cost    = NO;
-            }
+            if (path->pathtype == type) path->total_cost = YES;
+            else                        path->total_cost = NO;
+        } 
+        else if (join_recourse_level_ == join_recourse_level) 
+        {
+            if (path->pathtype == type) path->total_cost    = YES;
+            else                        path->total_cost    = NO;
         } 
     }
 }
@@ -1082,7 +1090,6 @@ static void pg_plan_fuzz_set_rel_pathlist (
         // Wrap it to ther procedure asap
 
         char* slice     = NULL;
-        bool            is_type_exists = false;
         int dec         = 0;
         slice           = pg_plan_fuzz_slice(point_pos - 1);
 
@@ -1101,18 +1108,6 @@ static void pg_plan_fuzz_set_rel_pathlist (
 
         dec             = pg_plan_fuzz_hex_to_dec_string(slice);
         current_type    = pg_plan_fuzz_get_scan_type_by_val(dec); 
-        
-        ListCell *lc;
-        Path *existing_path; // lazy
-
-        foreach (lc, rel->pathlist) 
-        {
-            existing_path = (Path*)lfirst(lc);
-            if (existing_path->pathtype == current_type) is_type_exists = true;
-        }
-
-        if (is_type_exists) pg_plan_fuzz_scan_coster(current_type);
-        else elog(INFO, "Type that you chose has not appeared it rel->pathlist");
 
         pg_plan_fuzz_scan_operator(current_type);
     }
@@ -1157,9 +1152,25 @@ static void pg_plan_fuzz_set_rel_pathlist (
     if (scan_recourse_level_ == scan_recourse_level && !is_vector_active)
         pg_plan_fuzz_scan_coster(0);
 
-    if (is_vector_active)
-        pg_plan_fuzz_scan_coster(current_type);
+    if (is_vector_active) 
+	{
+        bool is_type_exists = false;
+        ListCell* lc;
+        Path *existing_path;
 
+        foreach (lc, rel->pathlist) 
+        {
+            existing_path = (Path*)lfirst(lc);
+            if (existing_path->pathtype == current_type) 
+            { 
+                is_type_exists = true; 
+                break;
+            } 
+        }   
+
+        if (is_type_exists) pg_plan_fuzz_scan_coster(current_type);
+        else elog(INFO, "Tried to transform path that does not appeard");
+    }
     scan_recourse_level_++;
     point_pos++;
     pg_plan_fuzz_clear_scan_enables();
