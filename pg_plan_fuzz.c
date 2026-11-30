@@ -234,7 +234,7 @@ static int          pg_plan_fuzz_get_scan_type_by_val(int val)
 
 static int          pg_plan_fuzz_get_join_type_by_val(int val) 
 {
-    if (val >= 0 && val <= 21845)        return T_HashJoin;
+    if (val >= 0 && val <= 21845)       return T_HashJoin;
     if (val > 21845 && val <= 43690)    return T_MergeJoin;
     if (val > 43690)                    return T_NestLoop;
 }
@@ -1258,8 +1258,6 @@ add_paths_to_joinrel_wrapper(PlannerInfo *root,
 
     if (!*is_system)
     {
-        current_join_pathlist = joinrel->pathlist;
-        
         if (!is_vector_active) pg_plan_fuzz_join_coster(0);
 
         if (logging_mode) 
