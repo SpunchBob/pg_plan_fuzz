@@ -267,13 +267,16 @@ static int          pg_plan_fuzz_hex_to_dec_string(char* str)
 {
     int size;
     int result;    
+    int power;
 
     result = 0;
     size = 4;
+    power = size - 1;
     
-    for (int idx = size - 1; idx >= 0; idx--) 
+    for (int idx = 0; idx < size - 1; idx++) 
     {
-       result += pg_plan_fuzz_hex_to_dec_char(str[idx]) * pow(16, idx); 
+       result += pg_plan_fuzz_hex_to_dec_char(str[idx]) * pow(16, power); 
+       power--;
     }
 
     return result;
