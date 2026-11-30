@@ -227,7 +227,7 @@ static int          pg_plan_fuzz_get_scan_type_by_val(int val)
     if (val > 0 &&  val <= 16383)    return T_SeqScan;
     if (val > 16383 && val <= 32766)    return T_IndexScan;
     if (val > 32766 && val <= 49149)    return T_IndexOnlyScan;
-    if (val > 49149)                    return T_BitmapIndexScan;
+    if (val > 49149)                    return T_BitmapHeapScan;
     return 0;
 }
 
@@ -567,7 +567,7 @@ static void         pg_plan_fuzz_scan_operator       (int type)
             case T_BitmapIndexScan: { pg_plan_fuzz_force_bitmapscan(); break; }
             default: break;
         }
-    }
+   }
     else 
     {
         if (force_seqscan)          pg_plan_fuzz_force_seqscan();
@@ -591,7 +591,7 @@ static void         pg_plan_fuzz_scan_coster         (int node_type)
         if (force_seqscan)          type = T_SeqScan;
         if (force_indexscan)        type = T_IndexScan;
         if (force_indexonlyscan)    type = T_IndexOnlyScan;
-        if (force_bitmapscan)       type = T_BitmapIndexScan;
+        if (force_bitmapscan)       type = T_BitmapHeapScan;
 
         if (!type) return;
     }
