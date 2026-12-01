@@ -1,0 +1,3744 @@
+set max_parallel_workers_per_gather = 0;
+set geqo = off;
+drop table if exists t1;
+drop table if exists t2;
+drop table if exists t3;
+create table t1 
+(
+    a INT,
+    b TEXT
+);
+create table t2 
+(
+    c INT,
+    d TEXT
+);
+create table t3 
+(
+    e INT,
+    f TEXT
+);
+insert into t1
+values 
+( 1, '1' ),
+( 2, '2' ),
+( 3, '3' ),
+( 4, '4' ),
+( 5, '5' ),
+( 6, '6' ),
+( 7, '7' ),
+( 8, '8' ),
+( 9, '9' ),
+( 10, '10' ),
+( 11, '11' ),
+( 12, '12' ),
+( 13, '13' ),
+( 14, '14' ),
+( 15, '15' );
+insert into t2
+values
+( 1, '1' ),
+( 2, '2' ),
+( 3, '3' ),
+( 4, '4' ),
+( 5, '5' ),
+( 6, '6' ),
+( 7, '7' ),
+( 8, '8' ),
+( 9, '9' ),
+( 10, '10' ),
+( 11, '11' ),
+( 12, '12' ),
+( 13, '13' ),
+( 14, '14' ),
+( 15, '15' );
+insert into t3
+values 
+( 1, '1' ),
+( 2, '2' ),
+( 3, '3' ),
+( 4, '4' ),
+( 5, '5' ),
+( 6, '6' ),
+( 7, '7' ),
+( 8, '8' ),
+( 9, '9' ),
+( 10, '10' ),
+( 11, '11' ),
+( 12, '12' ),
+( 13, '13' ),
+( 14, '14' ),
+( 15, '15' );
+create index t1_idx_a on t1 ( a ) ;
+create index t1_idx_b on t1 ( b ) ;
+create index t2_idx_c on t2 ( c ) ;
+create index t2_idx_d on t2 ( d ) ;
+/*
+ Fixed Test
+
+ Input nodes
+ Scans:
+ - SeqScan t1
+ - SeqScan t2
+ - SeqScan t3
+ Joins:
+ - HashJoin t1 | t2
+ - HashJoin t2 | t3
+ - HashJoin t1 | t3
+ - HashJoin t1 | t2 | t3
+*/
+LOAD 'pg_plan_fuzz';
+INFO:  -----------------------------------------------------------------------------
+INFO:                           PG_PLAN_FUZZ EXTENSION INIT
+INFO:  -----------------------------------------------------------------------------
+set pg_plan_fuzz.dump_choices = on;
+explain select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		1
+INFO:  	current table:			t1
+INFO:  	count of parametred:		2
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.161949
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.952500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			2
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		1.150000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			3
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		12.360000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		total_cost:		0.161949
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		2
+INFO:  	current table:			t2
+INFO:  	count of parametred:		2
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.161949
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.952500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			2
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		1.150000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			3
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		12.360000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		total_cost:		0.161949
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		3
+INFO:  	current table:			t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		22.700000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		SeqScan
+INFO:  		total_cost:		22.700000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		4
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t2
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		1.337500
+INFO:  		total_cost:		2.693750
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		2.886034
+INFO:  		total_cost:		3.186034
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		2.693750
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		5
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		1.337500
+INFO:  		total_cost:		29.750000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		89.615408
+INFO:  		total_cost:		96.990408
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		29.750000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		6
+INFO:  	GROUP:			
+INFO:  			rel:	t2
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		1.337500
+INFO:  		total_cost:		29.750000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		89.615408
+INFO:  		total_cost:		96.990408
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		29.750000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		7
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t2
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		2.881250
+INFO:  		total_cost:		31.293750
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		31.293750
+INFO:  
+INFO:  |===========================================================|
+
+
+                                QUERY PLAN                                 
+---------------------------------------------------------------------------
+ Hash Join  (cost=2.88..31.29 rows=95 width=8)
+   Hash Cond: (t3.e = t1.a)
+   ->  Seq Scan on t3  (cost=0.00..22.70 rows=1270 width=4)
+   ->  Hash  (cost=2.69..2.69 rows=15 width=8)
+         ->  Hash Join  (cost=1.34..2.69 rows=15 width=8)
+               Hash Cond: (t1.a = t2.c)
+               ->  Seq Scan on t1  (cost=0.00..1.15 rows=15 width=4)
+               ->  Hash  (cost=1.15..1.15 rows=15 width=4)
+                     ->  Seq Scan on t2  (cost=0.00..1.15 rows=15 width=4)
+(9 rows)
+
+select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.ed;
+ERROR:  column t3.ed does not exist
+LINE 1: ...t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.ed;
+                                                                 ^
+HINT:  Perhaps you meant to reference the column "t3.e".
+/*
+ Fixed Test
+
+ Set vector : ( 0000 , 4064, 7FFE, 0000, 5555, FFFF, 5555 )
+
+ Scans:
+ - SeqScan 		t1
+ - IndexScan 		t2
+ - IndexOnlyScan 	t3
+ Joins:
+ - HashJoin 	t1 | t2
+ - MergeJoin 	t2 | t3
+ - NestLoop 	t1 | t3
+ - MergeJoin 	t1 | t2 | t3
+*/
+set pg_plan_fuzz.vector = "4064afff000000005555ffff5555";
+explain select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		1
+INFO:  	current table:			t1
+INFO:  	count of parametred:		2
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.161949
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.952500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			2
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		1.150000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			3
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		12.360000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		total_cost:		0.161949
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		2
+INFO:  	current table:			t2
+INFO:  	count of parametred:		2
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.161949
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.952500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			2
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		1.150000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			3
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		12.360000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		total_cost:		0.161949
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		3
+INFO:  	current table:			t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		22.700000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		SeqScan
+INFO:  		total_cost:		22.700000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		4
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t2
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		10000000000.270000
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		NestLoop
+INFO:  		total_cost:		100.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		5
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		0.187600
+INFO:  		total_cost:		0.000100
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		65.607491
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		0.000100
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		6
+INFO:  	GROUP:			
+INFO:  			rel:	t2
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		10000000065.607491
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		100.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		7
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t2
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		10000000000.322599
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		NestLoop
+INFO:  		total_cost:		100.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+                                       QUERY PLAN                                       
+----------------------------------------------------------------------------------------
+ Nested Loop  (cost=10000000000.32..100.00 rows=95 width=8)
+   ->  Hash Join  (cost=0.19..0.00 rows=95 width=8)
+         Hash Cond: (t3.e = t1.a)
+         ->  Seq Scan on t3  (cost=0.00..0.00 rows=1270 width=4)
+         ->  Hash  (cost=0.00..0.00 rows=15 width=4)
+               ->  Index Scan using t1_idx_a on t1  (cost=0.14..0.00 rows=15 width=4)
+   ->  Index Only Scan using t2_idx_c on t2  (cost=10000000000.14..0.00 rows=1 width=4)
+         Index Cond: (c = t1.a)
+(8 rows)
+
+select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		1
+INFO:  	current table:			t1
+INFO:  	count of parametred:		2
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.161949
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.952500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			2
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		1.150000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			3
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		12.360000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		total_cost:		0.161949
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		2
+INFO:  	current table:			t2
+INFO:  	count of parametred:		2
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.161949
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.952500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			2
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		1.150000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			3
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		12.360000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		total_cost:		0.161949
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		3
+INFO:  	current table:			t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		22.700000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		SeqScan
+INFO:  		total_cost:		22.700000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		4
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t2
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		10000000000.270000
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		NestLoop
+INFO:  		total_cost:		100.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		5
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		0.187600
+INFO:  		total_cost:		0.000100
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		65.607491
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		0.000100
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		6
+INFO:  	GROUP:			
+INFO:  			rel:	t2
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		10000000065.607491
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		100.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		7
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t2
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		10000000000.322599
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		NestLoop
+INFO:  		total_cost:		100.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+ a  | c  
+----+----
+  1 |  1
+  2 |  2
+  3 |  3
+  4 |  4
+  5 |  5
+  6 |  6
+  7 |  7
+  8 |  8
+  9 |  9
+ 10 | 10
+ 11 | 11
+ 12 | 12
+ 13 | 13
+ 14 | 14
+ 15 | 15
+(15 rows)
+
+-- Let's do another call
+set pg_plan_fuzz.vector = "4064afff000000005555ffff5555";
+explain select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		1
+INFO:  	current table:			t1
+INFO:  	count of parametred:		2
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.161949
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.952500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			2
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		1.150000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			3
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		12.360000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		total_cost:		0.161949
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		2
+INFO:  	current table:			t2
+INFO:  	count of parametred:		2
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.161949
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.952500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			2
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		1.150000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			3
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		12.360000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		total_cost:		0.161949
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		3
+INFO:  	current table:			t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		22.700000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		SeqScan
+INFO:  		total_cost:		22.700000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		4
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t2
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		10000000000.270000
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		NestLoop
+INFO:  		total_cost:		100.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		5
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		0.187600
+INFO:  		total_cost:		0.000100
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		65.607491
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		0.000100
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		6
+INFO:  	GROUP:			
+INFO:  			rel:	t2
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		10000000065.607491
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		100.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		7
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t2
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		10000000000.322599
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		NestLoop
+INFO:  		total_cost:		100.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+                                       QUERY PLAN                                       
+----------------------------------------------------------------------------------------
+ Nested Loop  (cost=10000000000.32..100.00 rows=95 width=8)
+   ->  Hash Join  (cost=0.19..0.00 rows=95 width=8)
+         Hash Cond: (t3.e = t1.a)
+         ->  Seq Scan on t3  (cost=0.00..0.00 rows=1270 width=4)
+         ->  Hash  (cost=0.00..0.00 rows=15 width=4)
+               ->  Index Scan using t1_idx_a on t1  (cost=0.14..0.00 rows=15 width=4)
+   ->  Index Only Scan using t2_idx_c on t2  (cost=10000000000.14..0.00 rows=1 width=4)
+         Index Cond: (c = t1.a)
+(8 rows)
+
+select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		1
+INFO:  	current table:			t1
+INFO:  	count of parametred:		2
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.161949
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.952500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			2
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		1.150000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			3
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		12.360000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		total_cost:		0.161949
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		2
+INFO:  	current table:			t2
+INFO:  	count of parametred:		2
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.161949
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.952500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			2
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		1.150000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			3
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		12.360000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		total_cost:		0.161949
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		3
+INFO:  	current table:			t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		22.700000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		SeqScan
+INFO:  		total_cost:		22.700000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		4
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t2
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		10000000000.270000
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		NestLoop
+INFO:  		total_cost:		100.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		5
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		0.187600
+INFO:  		total_cost:		0.000100
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		65.607491
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		0.000100
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		6
+INFO:  	GROUP:			
+INFO:  			rel:	t2
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		10000000065.607491
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		100.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		7
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t2
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		10000000000.322599
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		NestLoop
+INFO:  		total_cost:		100.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+ a  | c  
+----+----
+  1 |  1
+  2 |  2
+  3 |  3
+  4 |  4
+  5 |  5
+  6 |  6
+  7 |  7
+  8 |  8
+  9 |  9
+ 10 | 10
+ 11 | 11
+ 12 | 12
+ 13 | 13
+ 14 | 14
+ 15 | 15
+(15 rows)
+
+/* 
+    Try another plan
+
+    - SeqScan t1
+    - BitmapScan t2
+
+    - MergeJoin 	
+*/
+set pg_plan_fuzz.vector = "0000ffff5555";
+explain select * from t1 join t2 on t1.a = t2.c where t1.a = 5 or t1.a = 2;
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		1
+INFO:  	current table:			t1
+INFO:  	count of parametred:		1
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		IndexScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.957500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		1.225000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			2
+INFO:  		pathtype:		IndexScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		12.435000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		IndexScan
+INFO:  		total_cost:		0.957500
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		2
+INFO:  	current table:			t2
+INFO:  	count of parametred:		1
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		1.150000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		IndexScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		6.152500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			2
+INFO:  		pathtype:		IndexScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		12.360000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		SeqScan
+INFO:  		total_cost:		1.150000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		3
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t2
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		4.142750
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		NestLoop
+INFO:  		total_cost:		100.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+                                 QUERY PLAN                                  
+-----------------------------------------------------------------------------
+ Nested Loop  (cost=4.14..100.00 rows=2 width=72)
+   ->  Seq Scan on t1  (cost=0.00..0.00 rows=2 width=36)
+         Filter: ((a = 5) OR (a = 2))
+   ->  Bitmap Heap Scan on t2  (cost=4.14..0.00 rows=1 width=36)
+         Recheck Cond: (t1.a = c)
+         ->  Bitmap Index Scan on t2_idx_c  (cost=0.00..4.14 rows=1 width=0)
+               Index Cond: (c = t1.a)
+(7 rows)
+
+select t1.a from t1 join t2 on t1.a = t2.c;
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		1
+INFO:  	current table:			t1
+INFO:  	count of parametred:		1
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.952500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		1.150000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			2
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		12.360000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		total_cost:		0.952500
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		2
+INFO:  	current table:			t2
+INFO:  	count of parametred:		1
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.952500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		1.150000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			2
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		12.360000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		total_cost:		0.952500
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		3
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t2
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		0.676083
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		NestLoop
+INFO:  		total_cost:		100.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+ a  
+----
+  1
+  2
+  3
+  4
+  5
+  6
+  7
+  8
+  9
+ 10
+ 11
+ 12
+ 13
+ 14
+ 15
+(15 rows)
+
+/*
+
+    And another one
+
+    - IndexScan t1
+    - IndexScan t2
+    - SeqScan   t3
+    - SeqScan   t4
+
+    Half MergeJoin and half HashJoin
+
+*/
+set pg_plan_fuzz.vector = "406440640000000aaaaaaaaaaaaaaaaaaaaa000000000000000000000000";
+/*                         ^              ^ */
+/*                         scans          joins */
+explain select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e join t4 on t3.e = t4.g;
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		1
+INFO:  	current table:			t1
+INFO:  	count of parametred:		3
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.161949
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.161949
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			2
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.952500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			3
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		1.150000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			4
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		12.360000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		total_cost:		0.161949
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		2
+INFO:  	current table:			t2
+INFO:  	count of parametred:		3
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.161949
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.161949
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			2
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.952500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			3
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		1.150000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			4
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		12.360000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		total_cost:		0.161949
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		3
+INFO:  	current table:			t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		22.700000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		SeqScan
+INFO:  		total_cost:		22.700000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		4
+INFO:  	current table:			t4
+INFO:  	count of parametred:		3
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		0.295295
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		3.457500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			2
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		3.457500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			3
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		22.700000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			4
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		67.202500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		total_cost:		0.295295
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		5
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t2
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		0.270000
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		NestLoop
+INFO:  		total_cost:		100.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		6
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		0.187600
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		65.607491
+INFO:  		total_cost:		0.000100
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		2
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		0.000100
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		7
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t4
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		0.187600
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		65.607491
+INFO:  		total_cost:		0.000100
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		2
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		0.000100
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		8
+INFO:  	GROUP:			
+INFO:  			rel:	t2
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		0.187600
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		65.607491
+INFO:  		total_cost:		0.000100
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		2
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		0.000100
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		9
+INFO:  	GROUP:			
+INFO:  			rel:	t2
+INFO:  			rel:	t4
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		0.187600
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		65.607491
+INFO:  		total_cost:		0.000100
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		2
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		0.000100
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		10
+INFO:  	GROUP:			
+INFO:  			rel:	t3
+INFO:  			rel:	t4
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		130.944982
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		100.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		11
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t2
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		65.795091
+INFO:  		total_cost:		0.000100
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		10000000065.742491
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		0.000100
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		12
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t2
+INFO:  			rel:	t4
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		65.795091
+INFO:  		total_cost:		0.000100
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		10000000065.742491
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		0.000100
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		13
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t3
+INFO:  			rel:	t4
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		1.187600
+INFO:  		total_cost:		0.000100
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		10000000131.079983
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		0.000100
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		14
+INFO:  	GROUP:			
+INFO:  			rel:	t2
+INFO:  			rel:	t3
+INFO:  			rel:	t4
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		1.187600
+INFO:  		total_cost:		0.000100
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		10000000131.079983
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		0.000100
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		15
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t2
+INFO:  			rel:	t3
+INFO:  			rel:	t4
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		66.795091
+INFO:  		total_cost:		0.000100
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		0.000100
+INFO:  
+INFO:  |===========================================================|
+
+
+                                      QUERY PLAN                                      
+--------------------------------------------------------------------------------------
+ Hash Join  (cost=66.80..0.00 rows=603 width=8)
+   Hash Cond: (t1.a = t2.c)
+   ->  Merge Join  (cost=65.61..0.00 rows=95 width=8)
+         Merge Cond: (t3.e = t1.a)
+         ->  Sort  (cost=65.47..68.65 rows=1270 width=4)
+               Sort Key: t3.e
+               ->  Seq Scan on t3  (cost=0.00..0.00 rows=1270 width=4)
+         ->  Index Scan using t1_idx_a on t1  (cost=0.14..0.00 rows=15 width=4)
+   ->  Hash  (cost=0.00..0.00 rows=95 width=8)
+         ->  Merge Join  (cost=65.61..0.00 rows=95 width=8)
+               Merge Cond: (t4.g = t2.c)
+               ->  Sort  (cost=65.47..68.65 rows=1270 width=4)
+                     Sort Key: t4.g
+                     ->  Seq Scan on t4  (cost=0.00..0.00 rows=1270 width=4)
+               ->  Index Scan using t2_idx_c on t2  (cost=0.14..0.00 rows=15 width=4)
+(15 rows)
+
+select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e join t4 on t3.e = t4.g;
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		1
+INFO:  	current table:			t1
+INFO:  	count of parametred:		3
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.161949
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.161949
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			2
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.952500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			3
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		1.150000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			4
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		12.360000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		total_cost:		0.161949
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		2
+INFO:  	current table:			t2
+INFO:  	count of parametred:		3
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.161949
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.161949
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			2
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.952500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			3
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		1.150000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			4
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		12.360000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		total_cost:		0.161949
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		3
+INFO:  	current table:			t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		22.700000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		SeqScan
+INFO:  		total_cost:		22.700000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		4
+INFO:  	current table:			t4
+INFO:  	count of parametred:		3
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		0.295295
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		3.457500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			2
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		3.457500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			3
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		22.700000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			4
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		67.202500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		total_cost:		0.295295
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		5
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t2
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		0.270000
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		NestLoop
+INFO:  		total_cost:		100.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		6
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		0.187600
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		65.607491
+INFO:  		total_cost:		0.000100
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		2
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		0.000100
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		7
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t4
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		0.187600
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		65.607491
+INFO:  		total_cost:		0.000100
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		2
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		0.000100
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		8
+INFO:  	GROUP:			
+INFO:  			rel:	t2
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		0.187600
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		65.607491
+INFO:  		total_cost:		0.000100
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		2
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		0.000100
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		9
+INFO:  	GROUP:			
+INFO:  			rel:	t2
+INFO:  			rel:	t4
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		0.187600
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		65.607491
+INFO:  		total_cost:		0.000100
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		2
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		0.000100
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		10
+INFO:  	GROUP:			
+INFO:  			rel:	t3
+INFO:  			rel:	t4
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		130.944982
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		100.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		11
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t2
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		65.795091
+INFO:  		total_cost:		0.000100
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		10000000065.742491
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		0.000100
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		12
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t2
+INFO:  			rel:	t4
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		65.795091
+INFO:  		total_cost:		0.000100
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		10000000065.742491
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		0.000100
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		13
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t3
+INFO:  			rel:	t4
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		1.187600
+INFO:  		total_cost:		0.000100
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		10000000131.079983
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		0.000100
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		14
+INFO:  	GROUP:			
+INFO:  			rel:	t2
+INFO:  			rel:	t3
+INFO:  			rel:	t4
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		1.187600
+INFO:  		total_cost:		0.000100
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		10000000131.079983
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		0.000100
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		15
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t2
+INFO:  			rel:	t3
+INFO:  			rel:	t4
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		66.795091
+INFO:  		total_cost:		0.000100
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		0.000100
+INFO:  
+INFO:  |===========================================================|
+
+
+ a  | c  
+----+----
+  1 |  1
+  2 |  2
+  3 |  3
+  4 |  4
+  5 |  5
+  6 |  6
+  7 |  7
+  8 |  8
+  9 |  9
+ 10 | 10
+ 11 | 11
+ 12 | 12
+ 13 | 13
+ 14 | 14
+ 15 | 15
+(15 rows)
+
+/*
+ Force test
+
+ Set vector to ( 0000 ) 	- diactivate vector
+
+ Set force_indexscan = true 	- force some indexscan
+ Set scan_recourse_level = 2   - force indexscan for t2
+ Set force_mergejoin = true 	- force some mergejoin
+ Set join_recourse_level = 2   - force mergejoin for t2 | t3
+*/
+set pg_plan_fuzz.force_indexscan = true;
+set pg_plan_fuzz.scan_recourse_level = 2;
+set pg_plan_fuzz.merge_join = true;
+set pg_plan_fuzz.join_recourse_level = 1;
+set pg_plan_fuzz.vector = "0000";
+explain select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		1
+INFO:  	current table:			t1
+INFO:  	count of parametred:		2
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.161949
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.952500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			2
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		1.150000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			3
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		12.360000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		total_cost:		0.161949
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		2
+INFO:  	current table:			t2
+INFO:  	count of parametred:		2
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.161949
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.952500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			2
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		1.150000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			3
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		12.360000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		IndexOnlyScan
+INFO:  		total_cost:		0.161949
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		3
+INFO:  	current table:			t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		22.700000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		SeqScan
+INFO:  		total_cost:		22.700000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		4
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t2
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		1.301500
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		1.578017
+INFO:  		total_cost:		1.705617
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		NestLoop
+INFO:  		total_cost:		1.301500
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		5
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		1.337500
+INFO:  		total_cost:		29.750000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		89.615408
+INFO:  		total_cost:		96.990408
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		29.750000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		6
+INFO:  	GROUP:			
+INFO:  			rel:	t2
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		0.187600
+INFO:  		total_cost:		28.600100
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		88.307391
+INFO:  		total_cost:		94.990524
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		28.600100
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		7
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t2
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		1.489000
+INFO:  		total_cost:		29.901500
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		29.901500
+INFO:  
+INFO:  |===========================================================|
+
+
+                                     QUERY PLAN                                      
+-------------------------------------------------------------------------------------
+ Hash Join  (cost=1.49..29.90 rows=95 width=8)
+   Hash Cond: (t3.e = t1.a)
+   ->  Seq Scan on t3  (cost=0.00..22.70 rows=1270 width=4)
+   ->  Hash  (cost=1.30..1.30 rows=15 width=8)
+         ->  Nested Loop  (cost=0.14..1.30 rows=15 width=8)
+               ->  Seq Scan on t1  (cost=0.00..1.15 rows=15 width=4)
+               ->  Index Scan using t2_idx_c on t2  (cost=0.14..0.00 rows=1 width=4)
+                     Index Cond: (c = t1.a)
+(8 rows)
+
+/*
+ Non-appeared variants
+ 
+ Set vector to ( FFFF, FFFF, FFFF, 0000, 0000, 0000, 0000 )
+
+ Scans:
+ - Bitmap | t1
+ - Bitmap | t2
+ - Bitmap | t3
+ 
+ But we will not get ant bitmap, because we do not have any WHERE condition
+*/
+set pg_plan_fuzz.vector =  "ffffffffffff0000000000000000";
+explain select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;  
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		1
+INFO:  	current table:			t1
+INFO:  	count of parametred:		2
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		IndexScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.161949
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		IndexScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.952500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			2
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		1.150000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			3
+INFO:  		pathtype:		IndexScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		12.360000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		IndexScan
+INFO:  		total_cost:		0.161949
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		2
+INFO:  	current table:			t2
+INFO:  	count of parametred:		2
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		IndexScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.161949
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		IndexScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.952500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			2
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		1.150000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			3
+INFO:  		pathtype:		IndexScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		12.360000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		IndexScan
+INFO:  		total_cost:		0.161949
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		3
+INFO:  	current table:			t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		22.700000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		SeqScan
+INFO:  		total_cost:		22.700000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  Tried to transform path that does not appeard
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		4
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t2
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		10000000000.811083
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		NestLoop
+INFO:  		total_cost:		100.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		5
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		20000000088.307392
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		100.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		6
+INFO:  	GROUP:			
+INFO:  			rel:	t2
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		20000000088.307392
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		100.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		7
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t2
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		10000000101.322500
+INFO:  		total_cost:		0.000100
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		0.000100
+INFO:  
+INFO:  |===========================================================|
+
+
+                                            QUERY PLAN                                             
+---------------------------------------------------------------------------------------------------
+ Hash Join  (cost=10000000101.32..0.00 rows=95 width=108)
+   Hash Cond: (t2.c = t1.a)
+   ->  Index Scan using t2_idx_c on t2  (cost=10000000000.14..100.00 rows=15 width=36)
+   ->  Hash  (cost=100.00..100.00 rows=95 width=72)
+         ->  Merge Join  (cost=20000000088.31..100.00 rows=95 width=72)
+               Merge Cond: (t3.e = t1.a)
+               ->  Sort  (cost=10000000088.17..10000000091.35 rows=1270 width=36)
+                     Sort Key: t3.e
+                     ->  Seq Scan on t3  (cost=10000000000.00..10000000022.70 rows=1270 width=36)
+               ->  Index Scan using t1_idx_a on t1  (cost=10000000000.14..100.00 rows=15 width=36)
+(10 rows)
+
+select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;  
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		1
+INFO:  	current table:			t1
+INFO:  	count of parametred:		2
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		IndexScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.161949
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		IndexScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.952500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			2
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		1.150000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			3
+INFO:  		pathtype:		IndexScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		12.360000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		IndexScan
+INFO:  		total_cost:		0.161949
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		2
+INFO:  	current table:			t2
+INFO:  	count of parametred:		2
+INFO:  	count of not paramtered:	2
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		IndexScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.161949
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			1
+INFO:  		pathtype:		IndexScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		0.952500
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			2
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		1.150000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  		id:			3
+INFO:  		pathtype:		IndexScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		12.360000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		IndexScan
+INFO:  		total_cost:		0.161949
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
+INFO:  
+INFO:  	current point position:		3
+INFO:  	current table:			t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		SeqScan
+INFO:  		startup_cost:		0.000000
+INFO:  		total_cost:		22.700000
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		SeqScan
+INFO:  		total_cost:		22.700000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  Tried to transform path that does not appeard
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		4
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t2
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		10000000000.811083
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		NestLoop
+INFO:  		total_cost:		100.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		5
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		20000000088.307392
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		100.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		6
+INFO:  	GROUP:			
+INFO:  			rel:	t2
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		20000000088.307392
+INFO:  		total_cost:		100.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		100.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		7
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t2
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		10000000101.322500
+INFO:  		total_cost:		0.000100
+INFO:  		is_sorted:		No
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		0.000100
+INFO:  
+INFO:  |===========================================================|
+
+
+ a  | b  | c  | d  | e  | f  
+----+----+----+----+----+----
+  1 | 1  |  1 | 1  |  1 | 1
+  2 | 2  |  2 | 2  |  2 | 2
+  3 | 3  |  3 | 3  |  3 | 3
+  4 | 4  |  4 | 4  |  4 | 4
+  5 | 5  |  5 | 5  |  5 | 5
+  6 | 6  |  6 | 6  |  6 | 6
+  7 | 7  |  7 | 7  |  7 | 7
+  8 | 8  |  8 | 8  |  8 | 8
+  9 | 9  |  9 | 9  |  9 | 9
+ 10 | 10 | 10 | 10 | 10 | 10
+ 11 | 11 | 11 | 11 | 11 | 11
+ 12 | 12 | 12 | 12 | 12 | 12
+ 13 | 13 | 13 | 13 | 13 | 13
+ 14 | 14 | 14 | 14 | 14 | 14
+ 15 | 15 | 15 | 15 | 15 | 15
+(15 rows)
+
+ 

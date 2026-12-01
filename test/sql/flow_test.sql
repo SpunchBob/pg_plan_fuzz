@@ -1,3 +1,6 @@
+set max_parallel_workers_per_gather = 0;
+set geqo = off;
+
 drop table if exists t1;
 drop table if exists t2;
 drop table if exists t3;
@@ -99,6 +102,7 @@ LOAD 'pg_plan_fuzz';
 set pg_plan_fuzz.dump_choices = on;
 
 explain select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.ed;
 
 /*
  Fixed Test
@@ -116,9 +120,51 @@ explain select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
  - MergeJoin 	t1 | t2 | t3
 */
 
-set pg_plan_fuzz.vector = "000040647FFE00005555FFFF5555";
+set pg_plan_fuzz.vector = "4064afff000000005555ffff5555";
 
 explain select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+
+-- Let's do another call
+
+set pg_plan_fuzz.vector = "4064afff000000005555ffff5555";
+
+explain select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+
+/* 
+    Try another plan
+
+    - SeqScan t1
+    - BitmapScan t2
+
+    - MergeJoin 	
+*/
+
+set pg_plan_fuzz.vector = "0000ffff5555";
+
+explain select * from t1 join t2 on t1.a = t2.c where t1.a = 5 or t1.a = 2;
+select t1.a from t1 join t2 on t1.a = t2.c;
+
+/*
+
+    And another one
+
+    - IndexScan t1
+    - IndexScan t2
+    - SeqScan   t3
+    - SeqScan   t4
+
+    Half MergeJoin and half HashJoin
+
+*/
+
+set pg_plan_fuzz.vector = "406440640000000aaaaaaaaaaaaaaaaaaaaa000000000000000000000000";
+/*                         ^              ^ */
+/*                         scans          joins */
+
+explain select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e join t4 on t3.e = t4.g;
+select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e join t4 on t3.e = t4.g;
 
 /*
  Force test
@@ -126,13 +172,18 @@ explain select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
  Set vector to ( 0000 ) 	- diactivate vector
 
  Set force_indexscan = true 	- force some indexscan
- Set scan_recourse_level = 3   - force indexscan for t3
+ Set scan_recourse_level = 2   - force indexscan for t2
  Set force_mergejoin = true 	- force some mergejoin
  Set join_recourse_level = 2   - force mergejoin for t2 | t3
 */
 
+set pg_plan_fuzz.force_indexscan = true;
+set pg_plan_fuzz.scan_recourse_level = 2;
+set pg_plan_fuzz.merge_join = true;
+set pg_plan_fuzz.join_recourse_level = 1;
+
 set pg_plan_fuzz.vector = "0000";
-explain select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+explain select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 
 /*
  Non-appeared variants
@@ -147,8 +198,8 @@ explain select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
  But we will not get ant bitmap, because we do not have any WHERE condition
 */
 
-set pg_plan_fuzz.vector =  "FFFFFFFFFFFF0000000000000000";
+set pg_plan_fuzz.vector =  "ffffffffffff0000000000000000";
 explain select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;  
-
+select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;  
 
  
