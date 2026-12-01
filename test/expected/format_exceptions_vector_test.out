@@ -129,48 +129,49 @@ explain select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 
 set pg_plan_fuzz.vector = "0000ffff0000";
 explain select * from t1 join t2 on t1.a = t2.c;
-INFO:  Type that you chose has not appeared it rel->pathlist
+INFO:  Tried to transform path that does not appeard
                            QUERY PLAN                           
 ----------------------------------------------------------------
- Hash Join  (cost=1.34..0.00 rows=15 width=72)
-   Hash Cond: (t1.a = t2.c)
-   ->  Seq Scan on t1  (cost=0.00..1.15 rows=15 width=36)
-   ->  Hash  (cost=1.15..1.15 rows=15 width=36)
-         ->  Seq Scan on t2  (cost=0.00..1.15 rows=15 width=36)
+ Hash Join  (cost=0.19..0.00 rows=15 width=72)
+   Hash Cond: (t2.c = t1.a)
+   ->  Seq Scan on t2  (cost=0.00..1.15 rows=15 width=36)
+   ->  Hash  (cost=0.00..0.00 rows=15 width=36)
+         ->  Seq Scan on t1  (cost=0.00..0.00 rows=15 width=36)
 (5 rows)
 
 set pg_plan_fuzz.vector = "1111ffff2222ffffeeeeffffbbbbb";
 ERROR:  Vector format error: Length 29 is not multiple of 4
 explain select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
-INFO:  Type that you chose has not appeared it rel->pathlist
+INFO:  Tried to transform path that does not appeard
 ERROR:  Runtime error: Vector exhausted at point 4 ( vector has 3 values)
 set pg_plan_fuzz.vector = "0000ffff0000";
 explain select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
-INFO:  Type that you chose has not appeared it rel->pathlist
+INFO:  Tried to transform path that does not appeard
 ERROR:  Runtime error: Vector exhausted at point 4 ( vector has 3 values)
 explain select * from t1 join t2 on t1.a = t2.c;
-INFO:  Type that you chose has not appeared it rel->pathlist
+INFO:  Tried to transform path that does not appeard
                            QUERY PLAN                           
 ----------------------------------------------------------------
- Hash Join  (cost=1.34..0.00 rows=15 width=72)
-   Hash Cond: (t1.a = t2.c)
-   ->  Seq Scan on t1  (cost=0.00..1.15 rows=15 width=36)
-   ->  Hash  (cost=1.15..1.15 rows=15 width=36)
-         ->  Seq Scan on t2  (cost=0.00..1.15 rows=15 width=36)
+ Hash Join  (cost=0.19..0.00 rows=15 width=72)
+   Hash Cond: (t2.c = t1.a)
+   ->  Seq Scan on t2  (cost=0.00..1.15 rows=15 width=36)
+   ->  Hash  (cost=0.00..0.00 rows=15 width=36)
+         ->  Seq Scan on t1  (cost=0.00..0.00 rows=15 width=36)
 (5 rows)
 
 set pg_plan_fuzz.vector = "1111ffff2222ffffeeeeffffbbbb";
 explain select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
-INFO:  Type that you chose has not appeared it rel->pathlist
-                                    QUERY PLAN                                    
-----------------------------------------------------------------------------------
- Nested Loop  (cost=0.14..0.00 rows=95 width=108)
+INFO:  Tried to transform path that does not appeard
+                                QUERY PLAN                                
+--------------------------------------------------------------------------
+ Nested Loop  (cost=0.32..0.00 rows=95 width=108)
    Join Filter: (t1.a = t2.c)
-   ->  Seq Scan on t1  (cost=0.00..1.15 rows=15 width=36)
-   ->  Nested Loop  (cost=0.14..0.00 rows=95 width=72)
-         Join Filter: (t2.c = t3.e)
-         ->  Index Scan using t2_idx_c on t2  (cost=0.14..12.36 rows=15 width=36)
-         ->  Materialize  (cost=0.00..29.05 rows=1270 width=36)
-               ->  Seq Scan on t3  (cost=0.00..22.70 rows=1270 width=36)
-(8 rows)
+   ->  Hash Join  (cost=0.19..100.00 rows=95 width=72)
+         Hash Cond: (t3.e = t1.a)
+         ->  Seq Scan on t3  (cost=0.00..0.00 rows=1270 width=36)
+         ->  Hash  (cost=0.00..0.00 rows=15 width=36)
+               ->  Seq Scan on t1  (cost=0.00..0.00 rows=15 width=36)
+   ->  Index Scan using t2_idx_c on t2  (cost=0.14..0.16 rows=1 width=36)
+         Index Cond: (c = t3.e)
+(9 rows)
 

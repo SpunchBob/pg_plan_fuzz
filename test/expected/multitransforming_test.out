@@ -158,11 +158,11 @@ explain select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e join t4 o
                ->  Seq Scan on t4  (cost=0.00..22.70 rows=1270 width=36)
    ->  Hash  (cost=0.00..0.00 rows=8064 width=72)
          ->  Merge Join  (cost=88.32..0.00 rows=8064 width=72)
-               Merge Cond: (t1.a = t2.c)
-               ->  Index Scan using t1_a on t1  (cost=0.15..0.00 rows=1270 width=36)
+               Merge Cond: (t2.c = t1.a)
                ->  Sort  (cost=88.17..91.35 rows=1270 width=36)
                      Sort Key: t2.c
                      ->  Seq Scan on t2  (cost=0.00..22.70 rows=1270 width=36)
+               ->  Index Scan using t1_a on t1  (cost=0.15..0.00 rows=1270 width=36)
 (14 rows)
 
 select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e join t4 on t3.e = t4.g;

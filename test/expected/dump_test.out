@@ -241,7 +241,7 @@ INFO:  |===========================================================|
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		4
+INFO:  	current point position:		5
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t3
@@ -277,7 +277,7 @@ INFO:  |===========================================================|
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		4
+INFO:  	current point position:		6
 INFO:  	GROUP:			
 INFO:  			rel:	t2
 INFO:  			rel:	t3
@@ -313,7 +313,7 @@ INFO:  |===========================================================|
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		5
+INFO:  	current point position:		7
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t2

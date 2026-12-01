@@ -814,7 +814,10 @@ INFO:  -------------------------------------------------------------------------
                                   QUERY PLAN                                  
 ------------------------------------------------------------------------------
  Merge Join  (cost=24853.49..0.00 rows=51206 width=60)
-   Merge Cond: (t1.a = t3.e)
+   Merge Cond: (t3.e = t1.a)
+   ->  Sort  (cost=88.17..91.35 rows=1270 width=4)
+         Sort Key: t3.e
+         ->  Seq Scan on t3  (cost=0.00..22.70 rows=1270 width=4)
    ->  Sort  (cost=24765.32..24785.48 rows=8064 width=68)
          Sort Key: t1.a
          ->  Nested Loop  (cost=0.00..24242.08 rows=8064 width=68)
@@ -822,9 +825,6 @@ INFO:  -------------------------------------------------------------------------
                ->  Seq Scan on t1  (cost=0.00..22.70 rows=1270 width=64)
                ->  Materialize  (cost=0.00..29.05 rows=1270 width=4)
                      ->  Seq Scan on t2  (cost=0.00..22.70 rows=1270 width=4)
-   ->  Sort  (cost=88.17..91.35 rows=1270 width=4)
-         Sort Key: t3.e
-         ->  Seq Scan on t3  (cost=0.00..22.70 rows=1270 width=4)
 (12 rows)
 
 select t1 from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
