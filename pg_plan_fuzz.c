@@ -1228,14 +1228,22 @@ add_paths_to_joinrel_wrapper(PlannerInfo *root,
 	int				save_nestlevel;
     bool            is_vector_active;
     
+    // Here we save current nest level
+    // And accept current vector state
+     
     save_nestlevel = NewGUCNestLevel();
     is_vector_active = pg_plan_fuzz_is_vector_active();
 
+    // Setup join_recourse_level_ variable if it's zero
+
     if (join_recourse_level_ == 0) join_recourse_level_ = 1;
+
+    // Start transformation, if relations is not system
 
     if (!*is_system)
     {
-        if (!is_vector_active) 
+        current_join_pathlist = joinrel->pathlist; 
+	if (!is_vector_active) 
         {
             pg_plan_fuzz_join_set_relids(
                 outerrel->relids,
@@ -1246,6 +1254,9 @@ add_paths_to_joinrel_wrapper(PlannerInfo *root,
         }
     }
     
+    // Call add_paths_to_joinrel from PG17, to add paths
+    // that whas produced with GUC's turned on
+
     add_paths_to_joinrel(
         root, 
         joinrel, 
@@ -1255,6 +1266,9 @@ add_paths_to_joinrel_wrapper(PlannerInfo *root,
         sjinfo, 
         restrictlist
     );
+    
+    // Then, we do costing. Cost of nodes that  we want to see in our plan
+    // will be the cheapest
 
     if (!*is_system)
     {
