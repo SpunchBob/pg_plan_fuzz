@@ -126,7 +126,7 @@ LOAD 'pg_plan_fuzz';
 set pg_plan_fuzz.dump_choices = on;
 
 explain select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
-select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.ed;
+select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 
 /*
  Fixed Test
