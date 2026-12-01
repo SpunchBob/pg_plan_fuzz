@@ -567,7 +567,7 @@ static void         pg_plan_fuzz_scan_operator       (int type)
             case T_SeqScan:         { pg_plan_fuzz_force_seqscan(); break; }
             case T_IndexScan:       { pg_plan_fuzz_force_indexscan(); break; }
             case T_IndexOnlyScan:   { pg_plan_fuzz_force_indexonlyscan(); break; }
-            case T_BitmapIndexScan: { pg_plan_fuzz_force_bitmapscan(); break; }
+            case T_BitmapHeapScan: { pg_plan_fuzz_force_bitmapscan(); break; }
             default: break;
         }
    }
