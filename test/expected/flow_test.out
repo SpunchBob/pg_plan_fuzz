@@ -18,6 +18,11 @@ create table t3
     e INT,
     f TEXT
 );
+create table t4 
+(
+    g INT,
+    h TEXT
+)
 insert into t1
 values 
 ( 1, '1' ),
@@ -35,6 +40,9 @@ values
 ( 13, '13' ),
 ( 14, '14' ),
 ( 15, '15' );
+ERROR:  syntax error at or near "insert"
+LINE 6: insert into t1
+        ^
 insert into t2
 values
 ( 1, '1' ),
@@ -54,6 +62,23 @@ values
 ( 15, '15' );
 insert into t3
 values 
+( 1, '1' ),
+( 2, '2' ),
+( 3, '3' ),
+( 4, '4' ),
+( 5, '5' ),
+( 6, '6' ),
+( 7, '7' ),
+( 8, '8' ),
+( 9, '9' ),
+( 10, '10' ),
+( 11, '11' ),
+( 12, '12' ),
+( 13, '13' ),
+( 14, '14' ),
+( 15, '15' );
+insert into t4
+values
 ( 1, '1' ),
 ( 2, '2' ),
 ( 3, '3' ),
@@ -104,16 +129,16 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.161949
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		0.292146
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
 
 INFO:  		id:			1
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.952500
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		3.190833
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
@@ -121,15 +146,15 @@ INFO:
 INFO:  		id:			2
 INFO:  		pathtype:		SeqScan
 INFO:  		startup_cost:		0.000000
-INFO:  		total_cost:		1.150000
+INFO:  		total_cost:		22.700000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
 
 INFO:  		id:			3
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		12.360000
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		63.202500
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -138,7 +163,7 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		total_cost:		0.161949
+INFO:  		total_cost:		0.292146
 INFO:  
 INFO:  |===========================================================|
 
@@ -163,7 +188,7 @@ INFO:
 INFO:  		id:			1
 INFO:  		pathtype:		IndexOnlyScan
 INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.952500
+INFO:  		total_cost:		0.161949
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
@@ -233,15 +258,15 @@ INFO:
 INFO:  		id:			0
 INFO:  		pathtype:		HashJoin
 INFO:  		startup_cost:		1.337500
-INFO:  		total_cost:		2.693750
+INFO:  		total_cost:		29.750000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
 
 INFO:  		id:			1
-INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		2.886034
-INFO:  		total_cost:		3.186034
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		0.287500
+INFO:  		total_cost:		61.122500
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -250,7 +275,7 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		HashJoin
-INFO:  		total_cost:		2.693750
+INFO:  		total_cost:		29.750000
 INFO:  
 INFO:  |===========================================================|
 
@@ -262,22 +287,14 @@ INFO:  	GROUP:
 INFO:  			rel:	t1
 INFO:  			rel:	t3
 INFO:  	count of parametred:		0
-INFO:  	count of not paramtered:	2
+INFO:  	count of not paramtered:	1
 INFO:  
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		1.337500
-INFO:  		total_cost:		29.750000
-INFO:  		is_sorted:		No
-INFO:  		is_parametered:		No
-INFO:  
-
-INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		89.615408
-INFO:  		total_cost:		96.990408
+INFO:  		startup_cost:		88.324891
+INFO:  		total_cost:		275.524891
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -285,8 +302,8 @@ INFO:
 INFO:  	SMALLEST PATH		
 INFO:  
 INFO:  		smallest_id:		0
-INFO:  		pathtype:		HashJoin
-INFO:  		total_cost:		29.750000
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		275.524891
 INFO:  
 INFO:  |===========================================================|
 
@@ -340,9 +357,9 @@ INFO:
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		2.881250
-INFO:  		total_cost:		31.293750
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		1.490000
+INFO:  		total_cost:		64.628839
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
@@ -350,23 +367,23 @@ INFO:
 INFO:  	SMALLEST PATH		
 INFO:  
 INFO:  		smallest_id:		0
-INFO:  		pathtype:		HashJoin
-INFO:  		total_cost:		31.293750
+INFO:  		pathtype:		NestLoop
+INFO:  		total_cost:		64.628839
 INFO:  
 INFO:  |===========================================================|
 
 
-                                QUERY PLAN                                 
----------------------------------------------------------------------------
- Hash Join  (cost=2.88..31.29 rows=95 width=8)
-   Hash Cond: (t3.e = t1.a)
-   ->  Seq Scan on t3  (cost=0.00..22.70 rows=1270 width=4)
-   ->  Hash  (cost=2.69..2.69 rows=15 width=8)
-         ->  Hash Join  (cost=1.34..2.69 rows=15 width=8)
-               Hash Cond: (t1.a = t2.c)
-               ->  Seq Scan on t1  (cost=0.00..1.15 rows=15 width=4)
-               ->  Hash  (cost=1.15..1.15 rows=15 width=4)
-                     ->  Seq Scan on t2  (cost=0.00..1.15 rows=15 width=4)
+                                  QUERY PLAN                                  
+------------------------------------------------------------------------------
+ Nested Loop  (cost=1.49..64.63 rows=603 width=8)
+   Join Filter: (t1.a = t2.c)
+   ->  Hash Join  (cost=1.34..29.75 rows=95 width=8)
+         Hash Cond: (t3.e = t2.c)
+         ->  Seq Scan on t3  (cost=0.00..22.70 rows=1270 width=4)
+         ->  Hash  (cost=1.15..1.15 rows=15 width=4)
+               ->  Seq Scan on t2  (cost=0.00..1.15 rows=15 width=4)
+   ->  Index Only Scan using t1_idx_a on t1  (cost=0.15..0.29 rows=6 width=4)
+         Index Cond: (a = t3.e)
 (9 rows)
 
 select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.ed;
@@ -402,16 +419,16 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.161949
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		0.292146
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
 
 INFO:  		id:			1
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.952500
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		3.190833
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
@@ -419,15 +436,15 @@ INFO:
 INFO:  		id:			2
 INFO:  		pathtype:		SeqScan
 INFO:  		startup_cost:		0.000000
-INFO:  		total_cost:		1.150000
+INFO:  		total_cost:		22.700000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
 
 INFO:  		id:			3
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		12.360000
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		63.202500
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -436,7 +453,7 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		total_cost:		0.161949
+INFO:  		total_cost:		0.292146
 INFO:  
 INFO:  |===========================================================|
 
@@ -461,7 +478,7 @@ INFO:
 INFO:  		id:			1
 INFO:  		pathtype:		IndexOnlyScan
 INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.952500
+INFO:  		total_cost:		0.161949
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
@@ -529,8 +546,8 @@ INFO:
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		10000000000.270000
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		10000000000.287500
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -539,7 +556,7 @@ INFO:
 INFO:  	SMALLEST PATH		
 INFO:  
 INFO:  		smallest_id:		0
-INFO:  		pathtype:		NestLoop
+INFO:  		pathtype:		MergeJoin
 INFO:  		total_cost:		100.000000
 INFO:  
 INFO:  |===========================================================|
@@ -557,16 +574,16 @@ INFO:
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		0.187600
-INFO:  		total_cost:		0.000100
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
 
 INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		65.607491
+INFO:  		startup_cost:		65.624991
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -575,8 +592,8 @@ INFO:
 INFO:  	SMALLEST PATH		
 INFO:  
 INFO:  		smallest_id:		0
-INFO:  		pathtype:		HashJoin
-INFO:  		total_cost:		0.000100
+INFO:  		pathtype:		NestLoop
+INFO:  		total_cost:		100.000000
 INFO:  
 INFO:  |===========================================================|
 
@@ -623,7 +640,7 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		10000000000.322599
+INFO:  		startup_cost:		10000000065.759991
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
@@ -638,17 +655,18 @@ INFO:
 INFO:  |===========================================================|
 
 
-                                       QUERY PLAN                                       
-----------------------------------------------------------------------------------------
- Nested Loop  (cost=10000000000.32..100.00 rows=95 width=8)
-   ->  Hash Join  (cost=0.19..0.00 rows=95 width=8)
-         Hash Cond: (t3.e = t1.a)
-         ->  Seq Scan on t3  (cost=0.00..0.00 rows=1270 width=4)
-         ->  Hash  (cost=0.00..0.00 rows=15 width=4)
-               ->  Index Scan using t1_idx_a on t1  (cost=0.14..0.00 rows=15 width=4)
-   ->  Index Only Scan using t2_idx_c on t2  (cost=10000000000.14..0.00 rows=1 width=4)
-         Index Cond: (c = t1.a)
-(8 rows)
+                                          QUERY PLAN                                           
+-----------------------------------------------------------------------------------------------
+ Nested Loop  (cost=10000000065.76..100.00 rows=603 width=8)
+   ->  Merge Join  (cost=10000000065.61..100.00 rows=95 width=8)
+         Merge Cond: (t3.e = t2.c)
+         ->  Sort  (cost=65.47..68.65 rows=1270 width=4)
+               Sort Key: t3.e
+               ->  Seq Scan on t3  (cost=0.00..0.00 rows=1270 width=4)
+         ->  Index Only Scan using t2_idx_c on t2  (cost=10000000000.14..0.00 rows=15 width=4)
+   ->  Index Scan using t1_idx_a on t1  (cost=0.15..0.00 rows=6 width=4)
+         Index Cond: (a = t2.c)
+(9 rows)
 
 select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
@@ -662,16 +680,16 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.161949
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		0.292146
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
 
 INFO:  		id:			1
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.952500
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		3.190833
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
@@ -679,15 +697,15 @@ INFO:
 INFO:  		id:			2
 INFO:  		pathtype:		SeqScan
 INFO:  		startup_cost:		0.000000
-INFO:  		total_cost:		1.150000
+INFO:  		total_cost:		22.700000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
 
 INFO:  		id:			3
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		12.360000
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		63.202500
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -696,7 +714,7 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		total_cost:		0.161949
+INFO:  		total_cost:		0.292146
 INFO:  
 INFO:  |===========================================================|
 
@@ -721,7 +739,7 @@ INFO:
 INFO:  		id:			1
 INFO:  		pathtype:		IndexOnlyScan
 INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.952500
+INFO:  		total_cost:		0.161949
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
@@ -789,8 +807,8 @@ INFO:
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		10000000000.270000
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		10000000000.287500
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -799,7 +817,7 @@ INFO:
 INFO:  	SMALLEST PATH		
 INFO:  
 INFO:  		smallest_id:		0
-INFO:  		pathtype:		NestLoop
+INFO:  		pathtype:		MergeJoin
 INFO:  		total_cost:		100.000000
 INFO:  
 INFO:  |===========================================================|
@@ -817,16 +835,16 @@ INFO:
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		0.187600
-INFO:  		total_cost:		0.000100
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
 
 INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		65.607491
+INFO:  		startup_cost:		65.624991
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -835,8 +853,8 @@ INFO:
 INFO:  	SMALLEST PATH		
 INFO:  
 INFO:  		smallest_id:		0
-INFO:  		pathtype:		HashJoin
-INFO:  		total_cost:		0.000100
+INFO:  		pathtype:		NestLoop
+INFO:  		total_cost:		100.000000
 INFO:  
 INFO:  |===========================================================|
 
@@ -883,7 +901,7 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		10000000000.322599
+INFO:  		startup_cost:		10000000065.759991
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
@@ -898,24 +916,9 @@ INFO:
 INFO:  |===========================================================|
 
 
- a  | c  
-----+----
-  1 |  1
-  2 |  2
-  3 |  3
-  4 |  4
-  5 |  5
-  6 |  6
-  7 |  7
-  8 |  8
-  9 |  9
- 10 | 10
- 11 | 11
- 12 | 12
- 13 | 13
- 14 | 14
- 15 | 15
-(15 rows)
+ a | c 
+---+---
+(0 rows)
 
 -- Let's do another call
 set pg_plan_fuzz.vector = "4064afff000000005555ffff5555";
@@ -931,16 +934,16 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.161949
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		0.292146
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
 
 INFO:  		id:			1
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.952500
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		3.190833
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
@@ -948,15 +951,15 @@ INFO:
 INFO:  		id:			2
 INFO:  		pathtype:		SeqScan
 INFO:  		startup_cost:		0.000000
-INFO:  		total_cost:		1.150000
+INFO:  		total_cost:		22.700000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
 
 INFO:  		id:			3
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		12.360000
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		63.202500
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -965,7 +968,7 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		total_cost:		0.161949
+INFO:  		total_cost:		0.292146
 INFO:  
 INFO:  |===========================================================|
 
@@ -990,7 +993,7 @@ INFO:
 INFO:  		id:			1
 INFO:  		pathtype:		IndexOnlyScan
 INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.952500
+INFO:  		total_cost:		0.161949
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
@@ -1058,8 +1061,8 @@ INFO:
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		10000000000.270000
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		10000000000.287500
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -1068,7 +1071,7 @@ INFO:
 INFO:  	SMALLEST PATH		
 INFO:  
 INFO:  		smallest_id:		0
-INFO:  		pathtype:		NestLoop
+INFO:  		pathtype:		MergeJoin
 INFO:  		total_cost:		100.000000
 INFO:  
 INFO:  |===========================================================|
@@ -1086,16 +1089,16 @@ INFO:
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		0.187600
-INFO:  		total_cost:		0.000100
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
 
 INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		65.607491
+INFO:  		startup_cost:		65.624991
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -1104,8 +1107,8 @@ INFO:
 INFO:  	SMALLEST PATH		
 INFO:  
 INFO:  		smallest_id:		0
-INFO:  		pathtype:		HashJoin
-INFO:  		total_cost:		0.000100
+INFO:  		pathtype:		NestLoop
+INFO:  		total_cost:		100.000000
 INFO:  
 INFO:  |===========================================================|
 
@@ -1152,7 +1155,7 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		10000000000.322599
+INFO:  		startup_cost:		10000000065.759991
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
@@ -1167,17 +1170,18 @@ INFO:
 INFO:  |===========================================================|
 
 
-                                       QUERY PLAN                                       
-----------------------------------------------------------------------------------------
- Nested Loop  (cost=10000000000.32..100.00 rows=95 width=8)
-   ->  Hash Join  (cost=0.19..0.00 rows=95 width=8)
-         Hash Cond: (t3.e = t1.a)
-         ->  Seq Scan on t3  (cost=0.00..0.00 rows=1270 width=4)
-         ->  Hash  (cost=0.00..0.00 rows=15 width=4)
-               ->  Index Scan using t1_idx_a on t1  (cost=0.14..0.00 rows=15 width=4)
-   ->  Index Only Scan using t2_idx_c on t2  (cost=10000000000.14..0.00 rows=1 width=4)
-         Index Cond: (c = t1.a)
-(8 rows)
+                                          QUERY PLAN                                           
+-----------------------------------------------------------------------------------------------
+ Nested Loop  (cost=10000000065.76..100.00 rows=603 width=8)
+   ->  Merge Join  (cost=10000000065.61..100.00 rows=95 width=8)
+         Merge Cond: (t3.e = t2.c)
+         ->  Sort  (cost=65.47..68.65 rows=1270 width=4)
+               Sort Key: t3.e
+               ->  Seq Scan on t3  (cost=0.00..0.00 rows=1270 width=4)
+         ->  Index Only Scan using t2_idx_c on t2  (cost=10000000000.14..0.00 rows=15 width=4)
+   ->  Index Scan using t1_idx_a on t1  (cost=0.15..0.00 rows=6 width=4)
+         Index Cond: (a = t2.c)
+(9 rows)
 
 select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
@@ -1191,16 +1195,16 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.161949
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		0.292146
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
 
 INFO:  		id:			1
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.952500
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		3.190833
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
@@ -1208,15 +1212,15 @@ INFO:
 INFO:  		id:			2
 INFO:  		pathtype:		SeqScan
 INFO:  		startup_cost:		0.000000
-INFO:  		total_cost:		1.150000
+INFO:  		total_cost:		22.700000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
 
 INFO:  		id:			3
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		12.360000
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		63.202500
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -1225,7 +1229,7 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		total_cost:		0.161949
+INFO:  		total_cost:		0.292146
 INFO:  
 INFO:  |===========================================================|
 
@@ -1250,7 +1254,7 @@ INFO:
 INFO:  		id:			1
 INFO:  		pathtype:		IndexOnlyScan
 INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.952500
+INFO:  		total_cost:		0.161949
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
@@ -1318,8 +1322,8 @@ INFO:
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		10000000000.270000
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		10000000000.287500
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -1328,7 +1332,7 @@ INFO:
 INFO:  	SMALLEST PATH		
 INFO:  
 INFO:  		smallest_id:		0
-INFO:  		pathtype:		NestLoop
+INFO:  		pathtype:		MergeJoin
 INFO:  		total_cost:		100.000000
 INFO:  
 INFO:  |===========================================================|
@@ -1346,16 +1350,16 @@ INFO:
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		0.187600
-INFO:  		total_cost:		0.000100
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
 
 INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		65.607491
+INFO:  		startup_cost:		65.624991
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -1364,8 +1368,8 @@ INFO:
 INFO:  	SMALLEST PATH		
 INFO:  
 INFO:  		smallest_id:		0
-INFO:  		pathtype:		HashJoin
-INFO:  		total_cost:		0.000100
+INFO:  		pathtype:		NestLoop
+INFO:  		total_cost:		100.000000
 INFO:  
 INFO:  |===========================================================|
 
@@ -1412,7 +1416,7 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		10000000000.322599
+INFO:  		startup_cost:		10000000065.759991
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
@@ -1427,24 +1431,9 @@ INFO:
 INFO:  |===========================================================|
 
 
- a  | c  
-----+----
-  1 |  1
-  2 |  2
-  3 |  3
-  4 |  4
-  5 |  5
-  6 |  6
-  7 |  7
-  8 |  8
-  9 |  9
- 10 | 10
- 11 | 11
- 12 | 12
- 13 | 13
- 14 | 14
- 15 | 15
-(15 rows)
+ a | c 
+---+---
+(0 rows)
 
 /* 
     Try another plan
@@ -1467,24 +1456,24 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		IndexScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.957500
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		3.220833
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
 
 INFO:  		id:			1
-INFO:  		pathtype:		SeqScan
-INFO:  		startup_cost:		0.000000
-INFO:  		total_cost:		1.225000
+INFO:  		pathtype:		BitmapHeapScan
+INFO:  		startup_cost:		8.401500
+INFO:  		total_cost:		19.130247
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
 
 INFO:  		id:			2
 INFO:  		pathtype:		IndexScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		12.435000
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		69.552500
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -1493,7 +1482,7 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		IndexScan
-INFO:  		total_cost:		0.957500
+INFO:  		total_cost:		3.220833
 INFO:  
 INFO:  |===========================================================|
 
@@ -1508,19 +1497,19 @@ INFO:
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
+INFO:  		pathtype:		IndexScan
+INFO:  		startup_cost:		0.135000
+INFO:  		total_cost:		1.075577
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		Yes
+INFO:  
+
+INFO:  		id:			1
 INFO:  		pathtype:		SeqScan
 INFO:  		startup_cost:		0.000000
 INFO:  		total_cost:		1.150000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
-INFO:  
-
-INFO:  		id:			1
-INFO:  		pathtype:		IndexScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		6.152500
-INFO:  		is_sorted:		Yes
-INFO:  		is_parametered:		Yes
 INFO:  
 
 INFO:  		id:			2
@@ -1534,8 +1523,8 @@ INFO:
 INFO:  	SMALLEST PATH		
 INFO:  
 INFO:  		smallest_id:		0
-INFO:  		pathtype:		SeqScan
-INFO:  		total_cost:		1.150000
+INFO:  		pathtype:		IndexScan
+INFO:  		total_cost:		1.075577
 INFO:  
 INFO:  |===========================================================|
 
@@ -1553,7 +1542,7 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		4.142750
+INFO:  		startup_cost:		0.758135
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
@@ -1570,12 +1559,12 @@ INFO:  |===========================================================|
 
                                  QUERY PLAN                                  
 -----------------------------------------------------------------------------
- Nested Loop  (cost=4.14..100.00 rows=2 width=72)
-   ->  Seq Scan on t1  (cost=0.00..0.00 rows=2 width=36)
+ Nested Loop  (cost=0.76..100.00 rows=1 width=72)
+   ->  Seq Scan on t1  (cost=0.00..0.00 rows=13 width=36)
          Filter: ((a = 5) OR (a = 2))
-   ->  Bitmap Heap Scan on t2  (cost=4.14..0.00 rows=1 width=36)
+   ->  Bitmap Heap Scan on t2  (cost=0.76..0.00 rows=1 width=36)
          Recheck Cond: (t1.a = c)
-         ->  Bitmap Index Scan on t2_idx_c  (cost=0.00..4.14 rows=1 width=0)
+         ->  Bitmap Index Scan on t2_idx_c  (cost=0.00..0.76 rows=1 width=0)
                Index Cond: (c = t1.a)
 (7 rows)
 
@@ -1591,8 +1580,8 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.952500
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		3.190833
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
@@ -1600,15 +1589,15 @@ INFO:
 INFO:  		id:			1
 INFO:  		pathtype:		SeqScan
 INFO:  		startup_cost:		0.000000
-INFO:  		total_cost:		1.150000
+INFO:  		total_cost:		22.700000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
 
 INFO:  		id:			2
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		12.360000
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		63.202500
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -1617,7 +1606,7 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		total_cost:		0.952500
+INFO:  		total_cost:		3.190833
 INFO:  
 INFO:  |===========================================================|
 
@@ -1634,7 +1623,7 @@ INFO:
 INFO:  		id:			0
 INFO:  		pathtype:		IndexOnlyScan
 INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.952500
+INFO:  		total_cost:		0.161949
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
@@ -1659,7 +1648,7 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		total_cost:		0.952500
+INFO:  		total_cost:		0.161949
 INFO:  
 INFO:  |===========================================================|
 
@@ -1676,8 +1665,8 @@ INFO:
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		0.676083
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		10000000065.607491
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
@@ -1686,30 +1675,15 @@ INFO:
 INFO:  	SMALLEST PATH		
 INFO:  
 INFO:  		smallest_id:		0
-INFO:  		pathtype:		NestLoop
+INFO:  		pathtype:		MergeJoin
 INFO:  		total_cost:		100.000000
 INFO:  
 INFO:  |===========================================================|
 
 
- a  
-----
-  1
-  2
-  3
-  4
-  5
-  6
-  7
-  8
-  9
- 10
- 11
- 12
- 13
- 14
- 15
-(15 rows)
+ a 
+---
+(0 rows)
 
 /*
 
@@ -1738,24 +1712,24 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.161949
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		0.292146
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
 
 INFO:  		id:			1
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.161949
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		0.292146
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
 
 INFO:  		id:			2
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.952500
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		3.190833
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
@@ -1763,15 +1737,15 @@ INFO:
 INFO:  		id:			3
 INFO:  		pathtype:		SeqScan
 INFO:  		startup_cost:		0.000000
-INFO:  		total_cost:		1.150000
+INFO:  		total_cost:		22.700000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
 
 INFO:  		id:			4
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		12.360000
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		63.202500
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -1780,7 +1754,7 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		total_cost:		0.161949
+INFO:  		total_cost:		0.292146
 INFO:  
 INFO:  |===========================================================|
 
@@ -1813,7 +1787,7 @@ INFO:
 INFO:  		id:			2
 INFO:  		pathtype:		IndexOnlyScan
 INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.952500
+INFO:  		total_cost:		0.161949
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
@@ -1889,7 +1863,7 @@ INFO:
 INFO:  		id:			1
 INFO:  		pathtype:		IndexOnlyScan
 INFO:  		startup_cost:		0.152500
-INFO:  		total_cost:		3.457500
+INFO:  		total_cost:		0.295295
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
@@ -1940,7 +1914,7 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		0.270000
+INFO:  		startup_cost:		0.287500
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -1967,8 +1941,8 @@ INFO:
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		0.187600
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		0.152500
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
@@ -1976,7 +1950,7 @@ INFO:
 
 INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		65.607491
+INFO:  		startup_cost:		65.624991
 INFO:  		total_cost:		0.000100
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -1998,21 +1972,13 @@ INFO:  	GROUP:
 INFO:  			rel:	t1
 INFO:  			rel:	t4
 INFO:  	count of parametred:		0
-INFO:  	count of not paramtered:	2
+INFO:  	count of not paramtered:	1
 INFO:  
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		0.187600
-INFO:  		total_cost:		100.000000
-INFO:  		is_sorted:		No
-INFO:  		is_parametered:		No
-INFO:  
-
-INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		65.607491
+INFO:  		startup_cost:		10000000000.305000
 INFO:  		total_cost:		0.000100
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -2020,7 +1986,7 @@ INFO:
 
 INFO:  	SMALLEST PATH		
 INFO:  
-INFO:  		smallest_id:		2
+INFO:  		smallest_id:		0
 INFO:  		pathtype:		MergeJoin
 INFO:  		total_cost:		0.000100
 INFO:  
@@ -2141,7 +2107,7 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		65.795091
+INFO:  		startup_cost:		1.340100
 INFO:  		total_cost:		0.000100
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
@@ -2149,7 +2115,7 @@ INFO:
 
 INFO:  		id:			1
 INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		10000000065.742491
+INFO:  		startup_cost:		10000000065.759991
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -2178,7 +2144,7 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		65.795091
+INFO:  		startup_cost:		1.340100
 INFO:  		total_cost:		0.000100
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
@@ -2186,7 +2152,7 @@ INFO:
 
 INFO:  		id:			1
 INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		10000000065.742491
+INFO:  		startup_cost:		10000000065.759991
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -2215,7 +2181,7 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		1.187600
+INFO:  		startup_cost:		81.500091
 INFO:  		total_cost:		0.000100
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
@@ -2223,7 +2189,7 @@ INFO:
 
 INFO:  		id:			1
 INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		10000000131.079983
+INFO:  		startup_cost:		10000000131.097483
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -2290,7 +2256,7 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		66.795091
+INFO:  		startup_cost:		7.690100
 INFO:  		total_cost:		0.000100
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
@@ -2305,24 +2271,23 @@ INFO:
 INFO:  |===========================================================|
 
 
-                                      QUERY PLAN                                      
---------------------------------------------------------------------------------------
- Hash Join  (cost=66.80..0.00 rows=603 width=8)
+                                            QUERY PLAN                                            
+--------------------------------------------------------------------------------------------------
+ Hash Join  (cost=7.69..0.00 rows=3829 width=8)
    Hash Cond: (t1.a = t2.c)
-   ->  Merge Join  (cost=65.61..0.00 rows=95 width=8)
-         Merge Cond: (t3.e = t1.a)
-         ->  Sort  (cost=65.47..68.65 rows=1270 width=4)
-               Sort Key: t3.e
-               ->  Seq Scan on t3  (cost=0.00..0.00 rows=1270 width=4)
-         ->  Index Scan using t1_idx_a on t1  (cost=0.14..0.00 rows=15 width=4)
-   ->  Hash  (cost=0.00..0.00 rows=95 width=8)
-         ->  Merge Join  (cost=65.61..0.00 rows=95 width=8)
-               Merge Cond: (t4.g = t2.c)
-               ->  Sort  (cost=65.47..68.65 rows=1270 width=4)
-                     Sort Key: t4.g
-                     ->  Seq Scan on t4  (cost=0.00..0.00 rows=1270 width=4)
-               ->  Index Scan using t2_idx_c on t2  (cost=0.14..0.00 rows=15 width=4)
-(15 rows)
+   ->  Index Scan using t1_idx_a on t1  (cost=0.15..0.00 rows=1270 width=4)
+   ->  Hash  (cost=0.00..0.00 rows=603 width=12)
+         ->  Hash Join  (cost=1.19..0.00 rows=603 width=12)
+               Hash Cond: (t4.g = t2.c)
+               ->  Seq Scan on t4  (cost=0.00..0.00 rows=1270 width=4)
+               ->  Hash  (cost=0.00..0.00 rows=95 width=8)
+                     ->  Merge Join  (cost=65.61..0.00 rows=95 width=8)
+                           Merge Cond: (t3.e = t2.c)
+                           ->  Sort  (cost=65.47..68.65 rows=1270 width=4)
+                                 Sort Key: t3.e
+                                 ->  Seq Scan on t3  (cost=0.00..0.00 rows=1270 width=4)
+                           ->  Index Scan using t2_idx_c on t2  (cost=0.14..0.00 rows=15 width=4)
+(14 rows)
 
 select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e join t4 on t3.e = t4.g;
 INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
@@ -2336,24 +2301,24 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.161949
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		0.292146
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
 
 INFO:  		id:			1
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.161949
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		0.292146
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
 
 INFO:  		id:			2
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.952500
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		3.190833
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
@@ -2361,15 +2326,15 @@ INFO:
 INFO:  		id:			3
 INFO:  		pathtype:		SeqScan
 INFO:  		startup_cost:		0.000000
-INFO:  		total_cost:		1.150000
+INFO:  		total_cost:		22.700000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
 
 INFO:  		id:			4
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		12.360000
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		63.202500
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -2378,7 +2343,7 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		total_cost:		0.161949
+INFO:  		total_cost:		0.292146
 INFO:  
 INFO:  |===========================================================|
 
@@ -2411,7 +2376,7 @@ INFO:
 INFO:  		id:			2
 INFO:  		pathtype:		IndexOnlyScan
 INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.952500
+INFO:  		total_cost:		0.161949
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
@@ -2487,7 +2452,7 @@ INFO:
 INFO:  		id:			1
 INFO:  		pathtype:		IndexOnlyScan
 INFO:  		startup_cost:		0.152500
-INFO:  		total_cost:		3.457500
+INFO:  		total_cost:		0.295295
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
@@ -2538,7 +2503,7 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		0.270000
+INFO:  		startup_cost:		0.287500
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -2565,8 +2530,8 @@ INFO:
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		0.187600
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		0.152500
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
@@ -2574,7 +2539,7 @@ INFO:
 
 INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		65.607491
+INFO:  		startup_cost:		65.624991
 INFO:  		total_cost:		0.000100
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -2596,21 +2561,13 @@ INFO:  	GROUP:
 INFO:  			rel:	t1
 INFO:  			rel:	t4
 INFO:  	count of parametred:		0
-INFO:  	count of not paramtered:	2
+INFO:  	count of not paramtered:	1
 INFO:  
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		0.187600
-INFO:  		total_cost:		100.000000
-INFO:  		is_sorted:		No
-INFO:  		is_parametered:		No
-INFO:  
-
-INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		65.607491
+INFO:  		startup_cost:		10000000000.305000
 INFO:  		total_cost:		0.000100
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -2618,7 +2575,7 @@ INFO:
 
 INFO:  	SMALLEST PATH		
 INFO:  
-INFO:  		smallest_id:		2
+INFO:  		smallest_id:		0
 INFO:  		pathtype:		MergeJoin
 INFO:  		total_cost:		0.000100
 INFO:  
@@ -2739,7 +2696,7 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		65.795091
+INFO:  		startup_cost:		1.340100
 INFO:  		total_cost:		0.000100
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
@@ -2747,7 +2704,7 @@ INFO:
 
 INFO:  		id:			1
 INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		10000000065.742491
+INFO:  		startup_cost:		10000000065.759991
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -2776,7 +2733,7 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		65.795091
+INFO:  		startup_cost:		1.340100
 INFO:  		total_cost:		0.000100
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
@@ -2784,7 +2741,7 @@ INFO:
 
 INFO:  		id:			1
 INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		10000000065.742491
+INFO:  		startup_cost:		10000000065.759991
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -2813,7 +2770,7 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		1.187600
+INFO:  		startup_cost:		81.500091
 INFO:  		total_cost:		0.000100
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
@@ -2821,7 +2778,7 @@ INFO:
 
 INFO:  		id:			1
 INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		10000000131.079983
+INFO:  		startup_cost:		10000000131.097483
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -2888,7 +2845,7 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		66.795091
+INFO:  		startup_cost:		7.690100
 INFO:  		total_cost:		0.000100
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
@@ -2903,24 +2860,9 @@ INFO:
 INFO:  |===========================================================|
 
 
- a  | c  
-----+----
-  1 |  1
-  2 |  2
-  3 |  3
-  4 |  4
-  5 |  5
-  6 |  6
-  7 |  7
-  8 |  8
-  9 |  9
- 10 | 10
- 11 | 11
- 12 | 12
- 13 | 13
- 14 | 14
- 15 | 15
-(15 rows)
+ a | c 
+---+---
+(0 rows)
 
 /*
  Force test
@@ -2949,16 +2891,16 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.161949
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		0.292146
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
 
 INFO:  		id:			1
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.952500
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		3.190833
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
@@ -2966,15 +2908,15 @@ INFO:
 INFO:  		id:			2
 INFO:  		pathtype:		SeqScan
 INFO:  		startup_cost:		0.000000
-INFO:  		total_cost:		1.150000
+INFO:  		total_cost:		22.700000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
 
 INFO:  		id:			3
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		12.360000
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		63.202500
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -2983,7 +2925,7 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		IndexOnlyScan
-INFO:  		total_cost:		0.161949
+INFO:  		total_cost:		0.292146
 INFO:  
 INFO:  |===========================================================|
 
@@ -3008,7 +2950,7 @@ INFO:
 INFO:  		id:			1
 INFO:  		pathtype:		IndexOnlyScan
 INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.952500
+INFO:  		total_cost:		0.161949
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
@@ -3076,17 +3018,17 @@ INFO:
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		1.301500
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		0.187600
+INFO:  		total_cost:		28.600100
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
 
 INFO:  		id:			1
-INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		1.578017
-INFO:  		total_cost:		1.705617
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		0.287500
+INFO:  		total_cost:		48.762600
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -3094,8 +3036,8 @@ INFO:
 INFO:  	SMALLEST PATH		
 INFO:  
 INFO:  		smallest_id:		0
-INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		1.301500
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		28.600100
 INFO:  
 INFO:  |===========================================================|
 
@@ -3107,22 +3049,14 @@ INFO:  	GROUP:
 INFO:  			rel:	t1
 INFO:  			rel:	t3
 INFO:  	count of parametred:		0
-INFO:  	count of not paramtered:	2
+INFO:  	count of not paramtered:	1
 INFO:  
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		1.337500
-INFO:  		total_cost:		29.750000
-INFO:  		is_sorted:		No
-INFO:  		is_parametered:		No
-INFO:  
-
-INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		89.615408
-INFO:  		total_cost:		96.990408
+INFO:  		startup_cost:		88.324891
+INFO:  		total_cost:		275.524891
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -3130,8 +3064,8 @@ INFO:
 INFO:  	SMALLEST PATH		
 INFO:  
 INFO:  		smallest_id:		0
-INFO:  		pathtype:		HashJoin
-INFO:  		total_cost:		29.750000
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		275.524891
 INFO:  
 INFO:  |===========================================================|
 
@@ -3185,9 +3119,9 @@ INFO:
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		1.489000
-INFO:  		total_cost:		29.901500
+INFO:  		pathtype:		NestLoop
+INFO:  		startup_cost:		0.340100
+INFO:  		total_cost:		63.478939
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
@@ -3195,23 +3129,24 @@ INFO:
 INFO:  	SMALLEST PATH		
 INFO:  
 INFO:  		smallest_id:		0
-INFO:  		pathtype:		HashJoin
-INFO:  		total_cost:		29.901500
+INFO:  		pathtype:		NestLoop
+INFO:  		total_cost:		63.478939
 INFO:  
 INFO:  |===========================================================|
 
 
-                                     QUERY PLAN                                      
--------------------------------------------------------------------------------------
- Hash Join  (cost=1.49..29.90 rows=95 width=8)
-   Hash Cond: (t3.e = t1.a)
-   ->  Seq Scan on t3  (cost=0.00..22.70 rows=1270 width=4)
-   ->  Hash  (cost=1.30..1.30 rows=15 width=8)
-         ->  Nested Loop  (cost=0.14..1.30 rows=15 width=8)
-               ->  Seq Scan on t1  (cost=0.00..1.15 rows=15 width=4)
-               ->  Index Scan using t2_idx_c on t2  (cost=0.14..0.00 rows=1 width=4)
-                     Index Cond: (c = t1.a)
-(8 rows)
+                                      QUERY PLAN                                      
+--------------------------------------------------------------------------------------
+ Nested Loop  (cost=0.34..63.48 rows=603 width=8)
+   Join Filter: (t1.a = t2.c)
+   ->  Hash Join  (cost=0.19..28.60 rows=95 width=8)
+         Hash Cond: (t3.e = t2.c)
+         ->  Seq Scan on t3  (cost=0.00..22.70 rows=1270 width=4)
+         ->  Hash  (cost=0.00..0.00 rows=15 width=4)
+               ->  Index Scan using t2_idx_c on t2  (cost=0.14..0.00 rows=15 width=4)
+   ->  Index Only Scan using t1_idx_a on t1  (cost=0.15..0.29 rows=6 width=4)
+         Index Cond: (a = t3.e)
+(9 rows)
 
 /*
  Non-appeared variants
@@ -3238,16 +3173,16 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		IndexScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.161949
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		0.292146
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
 
 INFO:  		id:			1
 INFO:  		pathtype:		IndexScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.952500
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		3.190833
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
@@ -3255,15 +3190,15 @@ INFO:
 INFO:  		id:			2
 INFO:  		pathtype:		SeqScan
 INFO:  		startup_cost:		0.000000
-INFO:  		total_cost:		1.150000
+INFO:  		total_cost:		22.700000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
 
 INFO:  		id:			3
 INFO:  		pathtype:		IndexScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		12.360000
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		63.202500
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -3272,7 +3207,7 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		IndexScan
-INFO:  		total_cost:		0.161949
+INFO:  		total_cost:		0.292146
 INFO:  
 INFO:  |===========================================================|
 
@@ -3297,7 +3232,7 @@ INFO:
 INFO:  		id:			1
 INFO:  		pathtype:		IndexScan
 INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.952500
+INFO:  		total_cost:		0.161949
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
@@ -3366,8 +3301,8 @@ INFO:
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		10000000000.811083
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		20000000000.287498
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -3376,7 +3311,7 @@ INFO:
 INFO:  	SMALLEST PATH		
 INFO:  
 INFO:  		smallest_id:		0
-INFO:  		pathtype:		NestLoop
+INFO:  		pathtype:		MergeJoin
 INFO:  		total_cost:		100.000000
 INFO:  
 INFO:  |===========================================================|
@@ -3395,7 +3330,7 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		20000000088.307392
+INFO:  		startup_cost:		20000000088.324890
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -3452,7 +3387,7 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		10000000101.322500
+INFO:  		startup_cost:		10000000101.340000
 INFO:  		total_cost:		0.000100
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
@@ -3469,16 +3404,16 @@ INFO:  |===========================================================|
 
                                             QUERY PLAN                                             
 ---------------------------------------------------------------------------------------------------
- Hash Join  (cost=10000000101.32..0.00 rows=95 width=108)
-   Hash Cond: (t2.c = t1.a)
-   ->  Index Scan using t2_idx_c on t2  (cost=10000000000.14..100.00 rows=15 width=36)
+ Hash Join  (cost=10000000101.34..0.00 rows=603 width=108)
+   Hash Cond: (t1.a = t2.c)
+   ->  Index Scan using t1_idx_a on t1  (cost=10000000000.15..100.00 rows=1270 width=36)
    ->  Hash  (cost=100.00..100.00 rows=95 width=72)
          ->  Merge Join  (cost=20000000088.31..100.00 rows=95 width=72)
-               Merge Cond: (t3.e = t1.a)
+               Merge Cond: (t3.e = t2.c)
                ->  Sort  (cost=10000000088.17..10000000091.35 rows=1270 width=36)
                      Sort Key: t3.e
                      ->  Seq Scan on t3  (cost=10000000000.00..10000000022.70 rows=1270 width=36)
-               ->  Index Scan using t1_idx_a on t1  (cost=10000000000.14..100.00 rows=15 width=36)
+               ->  Index Scan using t2_idx_c on t2  (cost=10000000000.14..100.00 rows=15 width=36)
 (10 rows)
 
 select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;  
@@ -3493,16 +3428,16 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		IndexScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.161949
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		0.292146
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
 
 INFO:  		id:			1
 INFO:  		pathtype:		IndexScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.952500
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		3.190833
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
@@ -3510,15 +3445,15 @@ INFO:
 INFO:  		id:			2
 INFO:  		pathtype:		SeqScan
 INFO:  		startup_cost:		0.000000
-INFO:  		total_cost:		1.150000
+INFO:  		total_cost:		22.700000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
 
 INFO:  		id:			3
 INFO:  		pathtype:		IndexScan
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		12.360000
+INFO:  		startup_cost:		0.152500
+INFO:  		total_cost:		63.202500
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -3527,7 +3462,7 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		IndexScan
-INFO:  		total_cost:		0.161949
+INFO:  		total_cost:		0.292146
 INFO:  
 INFO:  |===========================================================|
 
@@ -3552,7 +3487,7 @@ INFO:
 INFO:  		id:			1
 INFO:  		pathtype:		IndexScan
 INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		0.952500
+INFO:  		total_cost:		0.161949
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		Yes
 INFO:  
@@ -3621,8 +3556,8 @@ INFO:
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		10000000000.811083
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		20000000000.287498
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -3631,7 +3566,7 @@ INFO:
 INFO:  	SMALLEST PATH		
 INFO:  
 INFO:  		smallest_id:		0
-INFO:  		pathtype:		NestLoop
+INFO:  		pathtype:		MergeJoin
 INFO:  		total_cost:		100.000000
 INFO:  
 INFO:  |===========================================================|
@@ -3650,7 +3585,7 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		20000000088.307392
+INFO:  		startup_cost:		20000000088.324890
 INFO:  		total_cost:		100.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -3707,7 +3642,7 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		10000000101.322500
+INFO:  		startup_cost:		10000000101.340000
 INFO:  		total_cost:		0.000100
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
@@ -3722,23 +3657,8 @@ INFO:
 INFO:  |===========================================================|
 
 
- a  | b  | c  | d  | e  | f  
-----+----+----+----+----+----
-  1 | 1  |  1 | 1  |  1 | 1
-  2 | 2  |  2 | 2  |  2 | 2
-  3 | 3  |  3 | 3  |  3 | 3
-  4 | 4  |  4 | 4  |  4 | 4
-  5 | 5  |  5 | 5  |  5 | 5
-  6 | 6  |  6 | 6  |  6 | 6
-  7 | 7  |  7 | 7  |  7 | 7
-  8 | 8  |  8 | 8  |  8 | 8
-  9 | 9  |  9 | 9  |  9 | 9
- 10 | 10 | 10 | 10 | 10 | 10
- 11 | 11 | 11 | 11 | 11 | 11
- 12 | 12 | 12 | 12 | 12 | 12
- 13 | 13 | 13 | 13 | 13 | 13
- 14 | 14 | 14 | 14 | 14 | 14
- 15 | 15 | 15 | 15 | 15 | 15
-(15 rows)
+ a | b | c | d | e | f 
+---+---+---+---+---+---
+(0 rows)
 
  
