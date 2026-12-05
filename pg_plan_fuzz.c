@@ -224,7 +224,7 @@ static RelOptInfo   *pg_plan_fuzz_make_join_rel     (
 
 static int          pg_plan_fuzz_get_scan_type_by_val(int val)
 {
-    if (val >= 0 &&  val <= 16383)    return T_SeqScan;
+    if (val > 0 &&  val <= 16383)    return T_SeqScan;
     else if (val > 16383 && val <= 32766)    return T_IndexScan;
     else if (val > 32766 && val <= 49149)    return T_IndexOnlyScan;
     else if (val > 49149)                    return T_BitmapHeapScan;
@@ -234,9 +234,10 @@ static int          pg_plan_fuzz_get_scan_type_by_val(int val)
 
 static int          pg_plan_fuzz_get_join_type_by_val(int val)
 {
-    if (val >= 0 && val <= 21845)       return T_HashJoin;
+    if (val > 0 && val <= 21845)       return T_HashJoin;
     if (val > 21845 && val <= 43690)    return T_MergeJoin;
     if (val > 43690)                    return T_NestLoop;
+    return 0;
 }
 
 static int          pg_plan_fuzz_hex_to_dec_char(char c)
@@ -1065,11 +1066,9 @@ static void pg_plan_fuzz_set_rel_pathlist (
 )
 {
     bool is_vector_active;
-    int choice;
     int current_type;
 
     is_vector_active = pg_plan_fuzz_is_vector_active();
-    choice = 0;
 
     if (prev_set_rel_pathlist)  prev_set_rel_pathlist(
         root,
@@ -1112,7 +1111,7 @@ static void pg_plan_fuzz_set_rel_pathlist (
         dec             = pg_plan_fuzz_hex_to_dec_string(slice);
         current_type    = pg_plan_fuzz_get_scan_type_by_val(dec);
 
-        pg_plan_fuzz_scan_operator(current_type);
+        if (current_type != 0) pg_plan_fuzz_scan_operator(current_type);
     }
 
     if (logging_mode)
@@ -1155,8 +1154,9 @@ static void pg_plan_fuzz_set_rel_pathlist (
     if (scan_recourse_level_ == scan_recourse_level && !is_vector_active)
         pg_plan_fuzz_scan_coster(0);
 
-    if (is_vector_active)
+    if (is_vector_active && current_type != 0)
 	{
+
         bool is_type_exists = false;
         ListCell* lc;
         Path *existing_path;
@@ -1172,7 +1172,7 @@ static void pg_plan_fuzz_set_rel_pathlist (
         }
 
         if (is_type_exists) pg_plan_fuzz_scan_coster(current_type);
-        else elog(INFO, "Tried to transform path that does not appeard");
+        else elog(WARNING, "Tried to transform path that does not appeard");
     }
     scan_recourse_level_++;
     point_pos++;

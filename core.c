@@ -114,10 +114,10 @@ standard_join_search(PlannerInfo *root, int levels_needed, List *initial_rels)
 {
 	int			lev;
 	RelOptInfo *rel;
-    // This is my suff 
+    // This is my suff
     bool is_vector_active;
     int current_type;
-	is_vector_active = pg_plan_fuzz_is_vector_active();    
+	is_vector_active = pg_plan_fuzz_is_vector_active();
 
     /*
 	 * This function cannot be invoked recursively within any one planning
@@ -137,9 +137,9 @@ standard_join_search(PlannerInfo *root, int levels_needed, List *initial_rels)
 	 * relations.
 	 */
 	root->join_rel_level = (List **) palloc0((levels_needed + 1) * sizeof(List *));
-	
+
     root->join_rel_level[1] = initial_rels;
-    
+
 	for (lev = 2; lev <= levels_needed; lev++)
 	{
 		ListCell   *lc;
@@ -163,10 +163,10 @@ standard_join_search(PlannerInfo *root, int levels_needed, List *initial_rels)
 		foreach(lc, root->join_rel_level[lev])
 		{
 
-        if (is_vector_active) 
+        if (is_vector_active)
             {
-                // Here we are will get a slice from vector and use it 
-                // If slice length is less then 4, it means, that there is 
+                // Here we are will get a slice from vector and use it
+                // If slice length is less then 4, it means, that there is
                 // not match data in vector for current plan mutations
                 // Wrap it to ther procedure asap
 	            char* slice;
@@ -174,19 +174,19 @@ standard_join_search(PlannerInfo *root, int levels_needed, List *initial_rels)
                 slice   = NULL;
                 dec	= 0;
 	            slice   = pg_plan_fuzz_slice(point_pos - 1);
-                if (strlen(slice) < 4) 
+                if (strlen(slice) < 4)
                 {
                     // Clear every stuff like we do it in pg_plan_fuzz_set_rel_pathlist
                     // so it not cause problems
                     int buffer = point_pos;
                     pg_plan_fuzz_clear();
-                    ereport(ERROR, 
+                    ereport(ERROR,
                     errmsg("Runtime error: Vector exhausted at point %d ( vector has %d values)"
                         , buffer, (int)(strlen(vector) / 4)));
                 }
-	            dec = pg_plan_fuzz_hex_to_dec_string(slice);	
+	            dec = pg_plan_fuzz_hex_to_dec_string(slice);
                 current_type = pg_plan_fuzz_get_join_type_by_val(dec);
-                pg_plan_fuzz_join_operator(current_type);
+                if (current_type != 0) pg_plan_fuzz_join_operator(current_type);
 	        }
 
 			rel = (RelOptInfo *) lfirst(lc);
@@ -205,10 +205,25 @@ standard_join_search(PlannerInfo *root, int levels_needed, List *initial_rels)
 
             current_join_pathlist = rel->pathlist;
 
-            if (is_vector_active) 
-                pg_plan_fuzz_join_coster(current_type);
+            if (is_vector_active && current_type != 0)
+			{
+				ListCell 	*lc;
+				Path 		*existing_path;
+				bool 		is_type_exists;
 
-            pg_plan_fuzz_join_dump_choices(rel, root);  
+				is_type_exists = false;
+
+				foreach (lc, rel->pathlist)
+				{
+					existing_path = (Path*)lfirst(lc);
+					if (existing_path->pathtype == current_type)
+						is_type_exists = true;
+				}
+
+				if (is_type_exists) pg_plan_fuzz_join_coster(current_type);
+				else elog(WARNING, "Tried to transform path that does not appeard");
+			}
+            pg_plan_fuzz_join_dump_choices(rel, root);
             point_pos++;
     		/* Find and save the cheapest paths for this rel */
 			set_cheapest(rel);
