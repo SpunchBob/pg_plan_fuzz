@@ -1,8 +1,8 @@
-.cache/	
-.vscode/	
+.cache/
+.vscode/
 
-test/results 
-vim-clang/ 
+test/results
+vim-clang/
 
 *.o
 *.so
