@@ -4,33 +4,34 @@ set geqo = off;
 drop table if exists t1;
 drop table if exists t2;
 drop table if exists t3;
+drop table if exists t4;
 
-create table t1 
+create table t1
 (
     a INT,
     b TEXT
 );
 
-create table t2 
+create table t2
 (
     c INT,
     d TEXT
 );
 
-create table t3 
+create table t3
 (
     e INT,
     f TEXT
 );
 
-create table t4 
+create table t4
 (
     g INT,
     h TEXT
-)
+);
 
 insert into t1
-values 
+values
 ( 1, '1' ),
 ( 2, '2' ),
 ( 3, '3' ),
@@ -66,7 +67,7 @@ values
 ( 15, '15' );
 
 insert into t3
-values 
+values
 ( 1, '1' ),
 ( 2, '2' ),
 ( 3, '3' ),
@@ -125,7 +126,7 @@ LOAD 'pg_plan_fuzz';
 
 set pg_plan_fuzz.dump_choices = on;
 
-explain select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+explain analyze select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 
 /*
@@ -146,28 +147,28 @@ select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 
 set pg_plan_fuzz.vector = "4064afff000000005555ffff5555";
 
-explain select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+explain analyze select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 
 -- Let's do another call
 
 set pg_plan_fuzz.vector = "4064afff000000005555ffff5555";
 
-explain select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+explain analyze select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 
-/* 
+/*
     Try another plan
 
     - SeqScan t1
     - BitmapScan t2
 
-    - MergeJoin 	
+    - MergeJoin
 */
 
 set pg_plan_fuzz.vector = "0000ffff5555";
 
-explain select * from t1 join t2 on t1.a = t2.c where t1.a = 5 or t1.a = 2;
+explain analyze select * from t1 join t2 on t1.a = t2.c where t1.a = 5 or t1.a = 2;
 select t1.a from t1 join t2 on t1.a = t2.c;
 
 /*
@@ -187,7 +188,7 @@ set pg_plan_fuzz.vector = "406440640000000aaaaaaaaaaaaaaaaaaaaa00000000000000000
 /*                         ^              ^ */
 /*                         scans          joins */
 
-explain select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e join t4 on t3.e = t4.g;
+explain analyze select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e join t4 on t3.e = t4.g;
 select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e join t4 on t3.e = t4.g;
 
 /*
@@ -203,27 +204,27 @@ select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e join t4 
 
 set pg_plan_fuzz.force_indexscan = true;
 set pg_plan_fuzz.scan_recourse_level = 2;
-set pg_plan_fuzz.merge_join = true;
+set pg_plan_fuzz.force_mergejoin = true;
 set pg_plan_fuzz.join_recourse_level = 1;
 
 set pg_plan_fuzz.vector = "0000";
-explain select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+explain analyze select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 
 /*
  Non-appeared variants
- 
+
  Set vector to ( FFFF, FFFF, FFFF, 0000, 0000, 0000, 0000 )
 
  Scans:
  - Bitmap | t1
  - Bitmap | t2
  - Bitmap | t3
- 
+
  But we will not get ant bitmap, because we do not have any WHERE condition
 */
 
 set pg_plan_fuzz.vector =  "ffffffffffff0000000000000000";
-explain select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;  
-select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;  
+explain analyze analyze select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 
- 
+
