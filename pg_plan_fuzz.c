@@ -124,7 +124,7 @@ static int          pg_plan_fuzz_set_config_option(
                     );
 static const char*  pg_plan_fuzz_node_type_to_str    (int type);
 
-static void         pg_plan_fuzz_join_operator       (int type); 
+static void         pg_plan_fuzz_join_operator       (int type);
 static void         pg_plan_fuzz_join_transformator  ();
 static void         pg_plan_fuzz_join_coster         (int node_type);
 static void         pg_plan_fuzz_join_set_relids     (Relids bms1, Relids bms2);
@@ -148,10 +148,10 @@ static void         pg_plan_fuzz_force_indexscan     ();
 static void         pg_plan_fuzz_force_indexonlyscan ();
 static void         pg_plan_fuzz_force_bitmapscan    ();
 
-static void         pg_plan_fuzz_scan_dump_choices   (RelOptInfo *rel, 
-                                                      RangeTblEntry *rte); 
-static void         pg_plan_fuzz_join_dump_choices   (RelOptInfo *rel, 
-                                                      PlannerInfo* root); 
+static void         pg_plan_fuzz_scan_dump_choices   (RelOptInfo *rel,
+                                                      RangeTblEntry *rte);
+static void         pg_plan_fuzz_join_dump_choices   (RelOptInfo *rel,
+                                                      PlannerInfo* root);
 
 static void         pg_plan_fuzz_vec_exception_handler(char* vector);
 static bool         pg_plan_fuzz_is_vector_active();
@@ -171,18 +171,18 @@ static void         create_plain_partial_paths       (
                     RelOptInfo *rel
                     );
 static bool         has_join_restriction             (
-                    PlannerInfo *root, 
+                    PlannerInfo *root,
                     RelOptInfo *rel
                     );
 static void         make_rels_by_clause_joins        (
                     PlannerInfo *root,
                     RelOptInfo *old_rel,
-                    List *other_rels, 
+                    List *other_rels,
                     int first_rel_idx
-                    );   
+                    );
 static void         make_rels_by_clauseless_joins    (
                     PlannerInfo *root,
-                    RelOptInfo *old_rel, 
+                    RelOptInfo *old_rel,
                     List *other_rels
                     );
 static void         free_child_join_sjinfo           (SpecialJoinInfo *sjinfo);
@@ -196,12 +196,12 @@ static void         populate_joinrel_with_paths      (
         );
 
 static void         add_paths_to_joinrel_wrapper    (
-                    PlannerInfo *root, 
+                    PlannerInfo *root,
                     RelOptInfo *joinrel,
-                    RelOptInfo *outerrel, 
+                    RelOptInfo *outerrel,
                     RelOptInfo *innerrel,
-                    JoinType jointype, 
-                    SpecialJoinInfo *sjinfo,             
+                    JoinType jointype,
+                    SpecialJoinInfo *sjinfo,
                     List *restrictlist
                     );
 
@@ -222,7 +222,7 @@ static RelOptInfo   *pg_plan_fuzz_make_join_rel     (
 // -----------------------------------------------------------------------------
 //
 
-static int          pg_plan_fuzz_get_scan_type_by_val(int val) 
+static int          pg_plan_fuzz_get_scan_type_by_val(int val)
 {
     if (val >= 0 &&  val <= 16383)    return T_SeqScan;
     else if (val > 16383 && val <= 32766)    return T_IndexScan;
@@ -232,16 +232,16 @@ static int          pg_plan_fuzz_get_scan_type_by_val(int val)
 }
 
 
-static int          pg_plan_fuzz_get_join_type_by_val(int val) 
+static int          pg_plan_fuzz_get_join_type_by_val(int val)
 {
     if (val >= 0 && val <= 21845)       return T_HashJoin;
     if (val > 21845 && val <= 43690)    return T_MergeJoin;
     if (val > 43690)                    return T_NestLoop;
 }
 
-static int          pg_plan_fuzz_hex_to_dec_char(char c) 
+static int          pg_plan_fuzz_hex_to_dec_char(char c)
 {
-    switch (c) 
+    switch (c)
     {
         case '0': return 0;
         case '1': return 1;
@@ -259,30 +259,30 @@ static int          pg_plan_fuzz_hex_to_dec_char(char c)
         case 'd': return 13;
         case 'e': return 14;
         case 'f': return 15;
-        default : return 0;   
+        default : return 0;
     } return 0;
 }
 
-static int          pg_plan_fuzz_hex_to_dec_string(char* str) 
+static int          pg_plan_fuzz_hex_to_dec_string(char* str)
 {
     int size;
-    int result;    
+    int result;
     int power;
 
     result = 0;
     size = 4;
     power = size - 1;
-    
-    for (int idx = 0; idx < size - 1; idx++) 
+
+    for (int idx = 0; idx < size - 1; idx++)
     {
-       result += pg_plan_fuzz_hex_to_dec_char(str[idx]) * pow(16, power); 
+       result += pg_plan_fuzz_hex_to_dec_char(str[idx]) * pow(16, power);
        power--;
     }
 
     return result;
 }
 
-static char*     pg_plan_fuzz_slice(int slice_id) 
+static char*     pg_plan_fuzz_slice(int slice_id)
 {
     char * slice;
     int step;
@@ -298,20 +298,20 @@ static char*     pg_plan_fuzz_slice(int slice_id)
     start   = step * slice_id;
     end     = start + step;
 
-    for (int idx = start; idx < end; idx++) 
+    for (int idx = start; idx < end; idx++)
     {
-        slice[slice_cur] = vector[idx];    
+        slice[slice_cur] = vector[idx];
         slice_cur++;
-    } 
+    }
 
     return slice;
 }
 
-static bool         pg_plan_fuzz_is_vector_active() 
+static bool         pg_plan_fuzz_is_vector_active()
 {
     int idx;
     idx = 0;
-    while (vector[idx] != '\0') 
+    while (vector[idx] != '\0')
     {
         if (vector[idx] != '0')
             return true;
@@ -320,7 +320,7 @@ static bool         pg_plan_fuzz_is_vector_active()
     return false;
 }
 
-static void         pg_plan_fuzz_vec_exception_handler(char* vector) 
+static void         pg_plan_fuzz_vec_exception_handler(char* vector)
 {
 
 /*----------
@@ -340,7 +340,7 @@ static void         pg_plan_fuzz_vec_exception_handler(char* vector)
         ereport(ERROR,
                 errmsg("Vector format error: Length %d is not multiple of 4", vec_len));
 
-    while (vector[idx] != '\0') 
+    while (vector[idx] != '\0')
     {
         bool result = ((int)vector[idx] >= 48 && (int)vector[idx] <= 57) ||
                       ((int)vector[idx] >= 65 && (int)vector[idx] <= 70) ||
@@ -353,11 +353,11 @@ static void         pg_plan_fuzz_vec_exception_handler(char* vector)
     }
 }
 
-static void         pg_plan_fuzz_join_dump_choices   (RelOptInfo *rel, 
-                                                      PlannerInfo* root) 
+static void         pg_plan_fuzz_join_dump_choices   (RelOptInfo *rel,
+                                                      PlannerInfo* root)
 {
 
-    if (dump_choices) 
+    if (dump_choices)
     {
         int             parametred;
         int             not_parametred;
@@ -371,12 +371,12 @@ static void         pg_plan_fuzz_join_dump_choices   (RelOptInfo *rel,
 
         smallest_id     = 0;
         x               = -1;
-        parametred      = 0; 
+        parametred      = 0;
         not_parametred  = 0;
         id              = 0;
         smallest_path = (Path*)list_nth(rel->pathlist, 0);
 
-        foreach (lc, rel->pathlist) 
+        foreach (lc, rel->pathlist)
         {
             path = (Path*)lfirst(lc);
             if (path->param_info == NULL) not_parametred += 1;
@@ -386,15 +386,15 @@ static void         pg_plan_fuzz_join_dump_choices   (RelOptInfo *rel,
         elog(INFO, "|===========\tSTANDARD_JOIN_SEARCH POINT\t===========|");
         elog(INFO, "");
         elog(INFO,
-            "\tcurrent point position:\t\t%d", 
+            "\tcurrent point position:\t\t%d",
             point_pos);
-        
+
         elog(INFO,
             "\tGROUP:\t\t\t");
-      
+
         // See PG17 bitmapset.c : /src/backend/nodes/bitmapset.c
 
-        while ((x = bms_next_member(rel->relids, x)) >= 0) 
+        while ((x = bms_next_member(rel->relids, x)) >= 0)
         {
             rte = root->simple_rte_array[x];
             elog(INFO, "\t\t\trel:\t%s", get_rel_name(rte->relid));
@@ -403,8 +403,8 @@ static void         pg_plan_fuzz_join_dump_choices   (RelOptInfo *rel,
         elog(INFO,
              "\tcount of parametred:\t\t%d",
              parametred
-             ); 
-        
+             );
+
         elog(INFO,
              "\tcount of not paramtered:\t%d",
              not_parametred);
@@ -413,11 +413,11 @@ static void         pg_plan_fuzz_join_dump_choices   (RelOptInfo *rel,
         elog(INFO, "");
         elog(INFO, "\tPATH DATA FROM PATHLIST\t\t");
         elog(INFO, "");
-        
-        foreach (lc, rel->pathlist) 
+
+        foreach (lc, rel->pathlist)
         {
             path = (Path*)lfirst(lc);
-            
+
             elog(INFO, "\t\tid:\t\t\t%d", id);
             elog(INFO, "\t\tpathtype:\t\t%s",
                     pg_plan_fuzz_node_type_to_str(path->pathtype));
@@ -425,7 +425,7 @@ static void         pg_plan_fuzz_join_dump_choices   (RelOptInfo *rel,
             elog(INFO, "\t\ttotal_cost:\t\t%f", path->total_cost);
             elog(INFO, "\t\tis_sorted:\t\t%s",
                     path->pathkeys != NIL ? "Yes" : "No");
-            elog(INFO, "\t\tis_parametered:\t\t%s", 
+            elog(INFO, "\t\tis_parametered:\t\t%s",
                     path->param_info == NULL ? "No" : "Yes");
 
             id++;
@@ -443,8 +443,8 @@ static void         pg_plan_fuzz_join_dump_choices   (RelOptInfo *rel,
         elog(INFO, "");
 
         elog(INFO, "\t\tsmallest_id:\t\t%d", smallest_id);
-        
-        elog(INFO, "\t\tpathtype:\t\t%s", 
+
+        elog(INFO, "\t\tpathtype:\t\t%s",
                 pg_plan_fuzz_node_type_to_str(smallest_path->pathtype));
 
         elog(INFO, "\t\ttotal_cost:\t\t%f", smallest_path->total_cost);
@@ -454,9 +454,9 @@ static void         pg_plan_fuzz_join_dump_choices   (RelOptInfo *rel,
     }
 }
 
-static void         pg_plan_fuzz_scan_dump_choices   (RelOptInfo *rel, RangeTblEntry *rte) 
+static void         pg_plan_fuzz_scan_dump_choices   (RelOptInfo *rel, RangeTblEntry *rte)
 {
-    if (dump_choices) 
+    if (dump_choices)
     {
         int         parametred;
         int         not_parametred;
@@ -465,15 +465,15 @@ static void         pg_plan_fuzz_scan_dump_choices   (RelOptInfo *rel, RangeTblE
         ListCell    *lc;
         Path        *path;
         Path        *smallest_path;
-    
+
         smallest_id     = 0;
-        parametred      = 0; 
+        parametred      = 0;
         not_parametred  = 0;
         id              = 0;
 
         smallest_path = (Path*)list_nth(rel->pathlist, 0);
 
-        foreach (lc, rel->pathlist) 
+        foreach (lc, rel->pathlist)
         {
             path = (Path*)lfirst(lc);
             if (path->param_info == NULL) not_parametred += 1;
@@ -481,35 +481,35 @@ static void         pg_plan_fuzz_scan_dump_choices   (RelOptInfo *rel, RangeTblE
         }
 
         elog(INFO, "|===========\tSET_REL_PATHLIST_HOOK POINT\t===========|");
-        elog(INFO, "");        
+        elog(INFO, "");
 
         elog(INFO,
-            "\tcurrent point position:\t\t%d", 
+            "\tcurrent point position:\t\t%d",
             point_pos);
-       
-        // See PG17 lsyscache.c : /src/backend/utils/cache/lsyscache.c  
+
+        // See PG17 lsyscache.c : /src/backend/utils/cache/lsyscache.c
 
         elog(INFO,
-            "\tcurrent table:\t\t\t%s", 
+            "\tcurrent table:\t\t\t%s",
             get_rel_name(rte->relid));
-       
+
         elog(INFO,
              "\tcount of parametred:\t\t%d",
              parametred
-             ); 
-        
+             );
+
         elog(INFO,
              "\tcount of not paramtered:\t%d",
              not_parametred);
-            
-        elog(INFO, "");        
+
+        elog(INFO, "");
         elog(INFO, "\tPATH DATA FROM PATHLIST\t\t");
-        elog(INFO, "");        
-        
-        foreach (lc, rel->pathlist) 
+        elog(INFO, "");
+
+        foreach (lc, rel->pathlist)
         {
             path = (Path*)lfirst(lc);
-            
+
             elog(INFO, "\t\tid:\t\t\t%d", id);
             elog(INFO, "\t\tpathtype:\t\t%s",
                     pg_plan_fuzz_node_type_to_str(path->pathtype));
@@ -517,12 +517,12 @@ static void         pg_plan_fuzz_scan_dump_choices   (RelOptInfo *rel, RangeTblE
             elog(INFO, "\t\ttotal_cost:\t\t%f", path->total_cost);
             elog(INFO, "\t\tis_sorted:\t\t%s",
                     path->pathkeys != NIL ? "Yes" : "No");
-            elog(INFO, "\t\tis_parametered:\t\t%s", 
+            elog(INFO, "\t\tis_parametered:\t\t%s",
                     path->param_info == NULL ? "No" : "Yes");
             elog(INFO, "\n");
 
             id++;
-            
+
             if (smallest_path->total_cost > path->total_cost)
             {
                 smallest_path = path;
@@ -533,10 +533,10 @@ static void         pg_plan_fuzz_scan_dump_choices   (RelOptInfo *rel, RangeTblE
         elog(INFO, "\tSMALLEST PATH\t\t");
 
         elog(INFO, "");
-        
+
         elog(INFO, "\t\tsmallest_id:\t\t%d", smallest_id);
 
-        elog(INFO, "\t\tpathtype:\t\t%s", 
+        elog(INFO, "\t\tpathtype:\t\t%s",
                 pg_plan_fuzz_node_type_to_str(smallest_path->pathtype));
 
         elog(INFO, "\t\ttotal_cost:\t\t%f", smallest_path->total_cost);
@@ -547,22 +547,22 @@ static void         pg_plan_fuzz_scan_dump_choices   (RelOptInfo *rel, RangeTblE
     }
 }
 
-static void         pg_plan_fuzz_clear_scan_enables  () 
+static void         pg_plan_fuzz_clear_scan_enables  ()
 {
-    pg_plan_fuzz_set_config_option("enable_seqscan", 
+    pg_plan_fuzz_set_config_option("enable_seqscan",
         current_enable_seqscan ? "on" : "off");
-    pg_plan_fuzz_set_config_option("enable_indexscan", 
+    pg_plan_fuzz_set_config_option("enable_indexscan",
         current_enable_indexscan ? "on" : "off");
-    pg_plan_fuzz_set_config_option("enable_indexonlyscan", 
+    pg_plan_fuzz_set_config_option("enable_indexonlyscan",
         current_enable_indexonlyscan ? "on" : "off");
     pg_plan_fuzz_set_config_option("enable_bitmapscan", "on");
-} 
+}
 
-static void         pg_plan_fuzz_scan_operator       (int type) 
+static void         pg_plan_fuzz_scan_operator       (int type)
 {
-    if (type != 0) 
+    if (type != 0)
     {
-        switch ( type ) 
+        switch ( type )
         {
             case T_SeqScan:         { pg_plan_fuzz_force_seqscan(); break; }
             case T_IndexScan:       { pg_plan_fuzz_force_indexscan(); break; }
@@ -571,7 +571,7 @@ static void         pg_plan_fuzz_scan_operator       (int type)
             default: break;
         }
    }
-    else 
+    else
     {
         if (force_seqscan)          pg_plan_fuzz_force_seqscan();
         if (force_indexscan)        pg_plan_fuzz_force_indexscan();
@@ -580,7 +580,7 @@ static void         pg_plan_fuzz_scan_operator       (int type)
     }
 }
 
-static void         pg_plan_fuzz_scan_coster         (int node_type) 
+static void         pg_plan_fuzz_scan_coster         (int node_type)
 {
     ListCell    *lc;
     Path        *path;
@@ -591,7 +591,7 @@ static void         pg_plan_fuzz_scan_coster         (int node_type)
     is_vector_active = pg_plan_fuzz_is_vector_active();
 
     if (node_type != 0) { type = node_type; }
-    else 
+    else
     {
         if (force_seqscan)          type = T_SeqScan;
         if (force_indexscan)        type = T_IndexScan;
@@ -601,16 +601,16 @@ static void         pg_plan_fuzz_scan_coster         (int node_type)
         if (!type) return;
     }
 
-    foreach (lc, current_scan_pathlist) 
+    foreach (lc, current_scan_pathlist)
     {
         path = (Path*)lfirst(lc);
 
-        if (is_vector_active) 
+        if (is_vector_active)
         {
             if (path->pathtype == type) path->total_cost = YES;
             else                        path->total_cost = NO;
         }
-        else if (scan_recourse_level_ == scan_recourse_level) 
+        else if (scan_recourse_level_ == scan_recourse_level)
         {
             if (path->pathtype == type) path->total_cost = YES;
             else                        path->total_cost = NO;
@@ -619,7 +619,7 @@ static void         pg_plan_fuzz_scan_coster         (int node_type)
 
 }
 
-static void         pg_plan_fuzz_force_seqscan       () 
+static void         pg_plan_fuzz_force_seqscan       ()
 {
     pg_plan_fuzz_set_config_option("enable_seqscan", "on");
     pg_plan_fuzz_set_config_option("enable_indexscan", "off");
@@ -632,7 +632,7 @@ static void         pg_plan_fuzz_force_seqscan       ()
     enable_bitmapscan       = false;
 }
 
-static void         pg_plan_fuzz_force_indexscan     () 
+static void         pg_plan_fuzz_force_indexscan     ()
 {
     pg_plan_fuzz_set_config_option("enable_seqscan", "off");
     pg_plan_fuzz_set_config_option("enable_indexscan", "on");
@@ -645,7 +645,7 @@ static void         pg_plan_fuzz_force_indexscan     ()
     enable_bitmapscan       = false;
 }
 
-static void         pg_plan_fuzz_force_indexonlyscan () 
+static void         pg_plan_fuzz_force_indexonlyscan ()
 {
     pg_plan_fuzz_set_config_option("enable_seqscan", "off");
     pg_plan_fuzz_set_config_option("enable_indexscan", "off");
@@ -658,7 +658,7 @@ static void         pg_plan_fuzz_force_indexonlyscan ()
     enable_bitmapscan       = false;
 }
 
-static void         pg_plan_fuzz_force_bitmapscan    () 
+static void         pg_plan_fuzz_force_bitmapscan    ()
 {
     pg_plan_fuzz_set_config_option("enable_seqscan", "off");
     pg_plan_fuzz_set_config_option("enable_indexscan", "off");
@@ -671,19 +671,19 @@ static void         pg_plan_fuzz_force_bitmapscan    ()
     enable_bitmapscan       = true;
 }
 
-static void pg_plan_fuzz_join_add_relids() 
+static void pg_plan_fuzz_join_add_relids()
 {
     list_of_joinrelids = lappend(
         list_of_joinrelids,
         current_joinrelids);
 }
 
-static void pg_plan_fuzz_join_set_relids(Relids bms1, Relids bms2) 
+static void pg_plan_fuzz_join_set_relids(Relids bms1, Relids bms2)
 {
     Relids joinrelids;
     joinrelids = bms_union(bms1, bms2);
 
-    if (current_joinrelids == NULL)  
+    if (current_joinrelids == NULL)
         current_joinrelids = joinrelids;
 
     if (!bms_equal(current_joinrelids, joinrelids))
@@ -700,7 +700,7 @@ static void pg_plan_fuzz_join_set_relids(Relids bms1, Relids bms2)
     }
 }
 
-static void pg_plan_fuzz_join_coster(int node_type) 
+static void pg_plan_fuzz_join_coster(int node_type)
 {
     ListCell    *lc;
     Path        *path;
@@ -711,7 +711,7 @@ static void pg_plan_fuzz_join_coster(int node_type)
     is_vector_active = pg_plan_fuzz_is_vector_active();
 
     if (node_type != 0) { type = node_type; }
-    else 
+    else
     {
         if (force_hashjoin)     type = T_HashJoin;
         if (force_mergejoin)    type = T_MergeJoin;
@@ -719,32 +719,32 @@ static void pg_plan_fuzz_join_coster(int node_type)
         if (type == 0)              return;
     }
 
-    foreach (lc, current_join_pathlist) 
+    foreach (lc, current_join_pathlist)
     {
         path = (Path*)lfirst(lc);
 
-        if (is_vector_active) 
+        if (is_vector_active)
         {
             if (path->pathtype == type) path->total_cost = YES;
             else                        path->total_cost = NO;
-        } 
-        else if (join_recourse_level_ == join_recourse_level) 
+        }
+        else if (join_recourse_level_ == join_recourse_level)
         {
             if (path->pathtype == type) path->total_cost    = YES;
             else                        path->total_cost    = NO;
-        } 
+        }
     }
 }
 
-static void pg_plan_fuzz_join_transformator () 
+static void pg_plan_fuzz_join_transformator ()
 {
-    if (join_recourse_level_ == join_recourse_level) 
-    { 
+    if (join_recourse_level_ == join_recourse_level)
+    {
         pg_plan_fuzz_join_operator(0);
     }
 }
 
-static void pg_plan_fuzz_force_mergejoin () 
+static void pg_plan_fuzz_force_mergejoin ()
 {
     pg_plan_fuzz_set_config_option("enable_mergejoin", "on");
     pg_plan_fuzz_set_config_option("enable_hashjoin", "off");
@@ -752,10 +752,10 @@ static void pg_plan_fuzz_force_mergejoin ()
 
     enable_mergejoin    = true;
     enable_hashjoin     = false;
-    enable_nestloop     = false; 
+    enable_nestloop     = false;
 }
 
-static void pg_plan_fuzz_force_hashjoin () 
+static void pg_plan_fuzz_force_hashjoin ()
 {
     pg_plan_fuzz_set_config_option("enable_mergejoin", "off");
     pg_plan_fuzz_set_config_option("enable_hashjoin", "on");
@@ -763,10 +763,10 @@ static void pg_plan_fuzz_force_hashjoin ()
 
     enable_mergejoin    = false;
     enable_hashjoin     = true;
-    enable_nestloop     = false; 
+    enable_nestloop     = false;
 }
 
-static void pg_plan_fuzz_force_nestloop () 
+static void pg_plan_fuzz_force_nestloop ()
 {
     pg_plan_fuzz_set_config_option("enable_mergejoin", "off");
     pg_plan_fuzz_set_config_option("enable_hashjoin", "off");
@@ -774,45 +774,45 @@ static void pg_plan_fuzz_force_nestloop ()
 
     enable_mergejoin    = false;
     enable_hashjoin     = false;
-    enable_nestloop     = true; 
+    enable_nestloop     = true;
 }
 
 // Actually we need to revert state of GUC's
 // But i do not thnik that is needed in our case
 // It is not nessecary for fuzzer
 
-static void pg_plan_fuzz_clear_join_enables () 
+static void pg_plan_fuzz_clear_join_enables ()
 {
 
     pg_plan_fuzz_set_config_option("enable_hashjoin",
          current_enable_hashjoin ? "on" : "off");
-    pg_plan_fuzz_set_config_option("enable_mergejoin", 
+    pg_plan_fuzz_set_config_option("enable_mergejoin",
         current_enable_mergejoin ? "on" : "off");
-    pg_plan_fuzz_set_config_option("enable_nestloop", 
+    pg_plan_fuzz_set_config_option("enable_nestloop",
         current_enable_nestloop ? "on" : "off");
 }
 
-static void pg_plan_fuzz_join_operator (int type) 
+static void pg_plan_fuzz_join_operator (int type)
 {
-    if (type != 0) 
+    if (type != 0)
     {
-        switch (type) 
+        switch (type)
         {
             case T_HashJoin:    { pg_plan_fuzz_force_hashjoin(); break;  }
             case T_MergeJoin:   { pg_plan_fuzz_force_mergejoin(); break; }
             case T_NestLoop:  { pg_plan_fuzz_force_nestloop(); break; }
             default: break;
-        } 
+        }
     }
-    else 
+    else
     {
-        if (force_hashjoin)     pg_plan_fuzz_force_hashjoin(); 
+        if (force_hashjoin)     pg_plan_fuzz_force_hashjoin();
         if (force_mergejoin)    pg_plan_fuzz_force_mergejoin();
         if (force_nestloop)     pg_plan_fuzz_force_nestloop();
     }
 }
 
-static void pg_plan_fuzz_init () 
+static void pg_plan_fuzz_init ()
 {
     MemoryContext ccxt;
     ccxt        = CurrentMemoryContext;
@@ -825,7 +825,7 @@ static void pg_plan_fuzz_init ()
     MemoryContextSwitchTo(ccxt);
 }
 
-static void pg_plan_fuzz_clear() 
+static void pg_plan_fuzz_clear()
 {
     join_recourse_level_    = 0;
     scan_recourse_level_    = 1;
@@ -837,11 +837,11 @@ static void pg_plan_fuzz_clear()
     pg_plan_fuzz_clear_scan_enables();
 }
 
-static void pg_plan_fuzz_check_system_table (Oid relationObjectOid) 
+static void pg_plan_fuzz_check_system_table (Oid relationObjectOid)
 {
     Relation    rel;
-        
-    if (OidIsValid(relationObjectOid)) 
+
+    if (OidIsValid(relationObjectOid))
     {
         rel = relation_open(relationObjectOid, NoLock);
         *is_system = IsSystemRelation(rel);
@@ -876,9 +876,9 @@ static const char* pg_plan_fuzz_node_type_to_str(int type)
 static int pg_plan_fuzz_set_config_option (
             const char* name,
             const char* value
-            ) 
+            )
 {
-    int             result; 
+    int             result;
     MemoryContext   ccxt;
     GucContext      state;
 
@@ -913,7 +913,7 @@ static int pg_plan_fuzz_set_config_option (
              errmsg("%s", errdata->message),
              errdata->detail ? errdetail("%s", errdata->hint) : 0)
             );
-        
+
         FreeErrorData(errdata);
     }
     PG_END_TRY();
@@ -938,9 +938,9 @@ static void pg_plan_fuzz_post_parse_anlayze (
 );
 
 static PlannedStmt *pg_plan_fuzz_planner (
-    Query           *parse, 
-    const char      *query_string, 
-    int             cursorOptions,				 
+    Query           *parse,
+    const char      *query_string,
+    int             cursorOptions,
     ParamListInfo   boundParams
 );
 
@@ -954,7 +954,7 @@ static void pg_plan_fuzz_set_rel_pathlist (
 static void pg_plan_fuzz_relation_info_hook (
     PlannerInfo     *root,
     Oid             relationObjectid,
-    bool            inhparent, 
+    bool            inhparent,
     RelOptInfo      *rel
 );
 
@@ -970,12 +970,12 @@ static RelOptInfo *pg_plan_fuzz_join_search (
     PlannerInfo     *root,
     int             levels_needed,
     List            *initial_rels
-) 
+)
 {
     RelOptInfo  *rel;
-    
+
     if (*is_system)         return standard_join_search(
-        root, 
+        root,
         levels_needed,
         initial_rels
     );
@@ -987,7 +987,7 @@ static RelOptInfo *pg_plan_fuzz_join_search (
     );
 
     else                    rel = standard_join_search(
-        root, 
+        root,
         levels_needed,
         initial_rels
     );
@@ -999,7 +999,7 @@ static void pg_plan_fuzz_post_parse_anlayze (
     ParseState  *pstate,
     Query       *query,
     JumbleState *jstate
-) 
+)
 {
     current_enable_hashjoin         = enable_hashjoin;
     current_enable_mergejoin        = enable_mergejoin;
@@ -1021,12 +1021,12 @@ static PlannedStmt *pg_plan_fuzz_planner (
     const char      *query_string,
     int             cursorOptions,
     ParamListInfo   boundParams
-) 
+)
 {
     PlannedStmt *result;
 
-    if (logging_mode) 
-    { 
+    if (logging_mode)
+    {
         elog (INFO, "-----------------------------------------------------------------------------");
         elog (INFO, "                         LOGGING INFORMATION START");
         elog (INFO, "-----------------------------------------------------------------------------");
@@ -1040,9 +1040,9 @@ static PlannedStmt *pg_plan_fuzz_planner (
     );
 
     else                result = standard_planner(
-        parse, 
-        query_string, 
-        cursorOptions, 
+        parse,
+        query_string,
+        cursorOptions,
         boundParams
     );
 
@@ -1062,14 +1062,14 @@ static void pg_plan_fuzz_set_rel_pathlist (
     RelOptInfo      *rel,
     Index           rti,
     RangeTblEntry   *rte
-) 
+)
 {
     bool is_vector_active;
     int choice;
     int current_type;
 
     is_vector_active = pg_plan_fuzz_is_vector_active();
-    choice = 0;    
+    choice = 0;
 
     if (prev_set_rel_pathlist)  prev_set_rel_pathlist(
         root,
@@ -1077,18 +1077,18 @@ static void pg_plan_fuzz_set_rel_pathlist (
         rti,
         rte
     );
-    
+
     // For now just place it there
-    
+
     pg_plan_fuzz_scan_dump_choices(rel, rte);
-    
+
     if (scan_recourse_level_ == scan_recourse_level && !is_vector_active)
         pg_plan_fuzz_scan_operator(0);
 
-    if (is_vector_active) 
+    if (is_vector_active)
     {
-        // Here we are will get a slice from vector and use it 
-        // If slice length is less then 4, it means, that there is 
+        // Here we are will get a slice from vector and use it
+        // If slice length is less then 4, it means, that there is
         // not match data in vector for current plan mutations
         // Wrap it to ther procedure asap
 
@@ -1096,39 +1096,39 @@ static void pg_plan_fuzz_set_rel_pathlist (
         int dec         = 0;
         slice           = pg_plan_fuzz_slice(point_pos - 1);
 
-        if (strlen(slice) < 4) 
-	    { 
+        if (strlen(slice) < 4)
+	    {
             // We need to clear all vals here, because ereport fully stops
-            // program exectuion, so we can not clear it in planner - pg_plan_fuz        
+            // program exectuion, so we can not clear it in planner - pg_plan_fuz
 
             int buffer = point_pos;
-    
+
             pg_plan_fuzz_clear();
-            ereport(ERROR, 
+            ereport(ERROR,
             errmsg("Runtime error: Vector exhausted at point %d ( vector has %d values)"
                 , buffer, (int)(strlen(vector) / 4)));
         }
 
         dec             = pg_plan_fuzz_hex_to_dec_string(slice);
-        current_type    = pg_plan_fuzz_get_scan_type_by_val(dec); 
+        current_type    = pg_plan_fuzz_get_scan_type_by_val(dec);
 
         pg_plan_fuzz_scan_operator(current_type);
     }
 
-    if (logging_mode) 
+    if (logging_mode)
     {
-        elog (INFO, "Enable SeqScan:\t\t\t%s", 
+        elog (INFO, "Enable SeqScan:\t\t\t%s",
         enable_seqscan ? "On" : "Off");
-        elog (INFO, "Enable IndexScan:\t\t%s", 
+        elog (INFO, "Enable IndexScan:\t\t%s",
         enable_indexscan ? "On" : "Off");
-        elog (INFO, "Enable IndexOnlyScan:\t\t%s", 
+        elog (INFO, "Enable IndexOnlyScan:\t\t%s",
         enable_indexonlyscan ? "On" : "Off");
-        elog (INFO, "Enable BitmapScan:\t\t%s", 
+        elog (INFO, "Enable BitmapScan:\t\t%s",
         enable_bitmapscan ? "On" : "Off");
         elog (INFO, "\n");
     }
 
-    
+
     list_free_deep(rel->pathlist);
     rel->pathlist = NIL;
     list_free_deep(rel->partial_pathlist);
@@ -1138,15 +1138,15 @@ static void pg_plan_fuzz_set_rel_pathlist (
 
     current_scan_pathlist = rel->pathlist;
 
-    if (logging_mode) 
+    if (logging_mode)
     {
         ListCell *lc;
         Path     *path;
 
-        foreach (lc, current_scan_pathlist) 
+        foreach (lc, current_scan_pathlist)
         {
            path = (Path*)lfirst(lc);
-           elog(INFO, "Scan Path Type:\t\t\t%s", 
+           elog(INFO, "Scan Path Type:\t\t\t%s",
                    pg_plan_fuzz_node_type_to_str(path->pathtype));
         }
         elog(INFO, "\n");
@@ -1155,21 +1155,21 @@ static void pg_plan_fuzz_set_rel_pathlist (
     if (scan_recourse_level_ == scan_recourse_level && !is_vector_active)
         pg_plan_fuzz_scan_coster(0);
 
-    if (is_vector_active) 
+    if (is_vector_active)
 	{
         bool is_type_exists = false;
         ListCell* lc;
         Path *existing_path;
 
-        foreach (lc, rel->pathlist) 
+        foreach (lc, rel->pathlist)
         {
             existing_path = (Path*)lfirst(lc);
-            if (existing_path->pathtype == current_type) 
-            { 
-                is_type_exists = true; 
+            if (existing_path->pathtype == current_type)
+            {
+                is_type_exists = true;
                 break;
-            } 
-        }   
+            }
+        }
 
         if (is_type_exists) pg_plan_fuzz_scan_coster(current_type);
         else elog(INFO, "Tried to transform path that does not appeard");
@@ -1182,13 +1182,13 @@ static void pg_plan_fuzz_set_rel_pathlist (
 static void pg_plan_fuzz_relation_info_hook (
     PlannerInfo     *root,
     Oid             relationObjectId,
-    bool            inhparent, 
+    bool            inhparent,
     RelOptInfo      *rel
-) 
+)
 {
-    pg_plan_fuzz_check_system_table(relationObjectId);  
-    
-    if (*is_system) 
+    pg_plan_fuzz_check_system_table(relationObjectId);
+
+    if (*is_system)
     {
         if (prev_get_relation_info_hook)    prev_get_relation_info_hook(
             root,
@@ -1209,7 +1209,7 @@ static void pg_plan_fuzz_relation_info_hook (
 
 static void pg_plan_fuzz_ExecutorEnd (
     QueryDesc *queryDesc
-) 
+)
 {
     if (prev_ExecutorEnd)   prev_ExecutorEnd(queryDesc);
     else                    standard_ExecutorEnd(queryDesc);
@@ -1227,10 +1227,10 @@ add_paths_to_joinrel_wrapper(PlannerInfo *root,
 {
 	int				save_nestlevel;
     bool            is_vector_active;
-    
+
     // Here we save current nest level
     // And accept current vector state
-     
+
     save_nestlevel = NewGUCNestLevel();
     is_vector_active = pg_plan_fuzz_is_vector_active();
 
@@ -1242,8 +1242,8 @@ add_paths_to_joinrel_wrapper(PlannerInfo *root,
 
     if (!*is_system)
     {
-        current_join_pathlist = joinrel->pathlist; 
-	if (!is_vector_active) 
+        current_join_pathlist = joinrel->pathlist;
+	if (!is_vector_active)
         {
             pg_plan_fuzz_join_set_relids(
                 outerrel->relids,
@@ -1253,20 +1253,20 @@ add_paths_to_joinrel_wrapper(PlannerInfo *root,
             pg_plan_fuzz_join_transformator();
         }
     }
-    
+
     // Call add_paths_to_joinrel from PG17, to add paths
     // that whas produced with GUC's turned on
 
     add_paths_to_joinrel(
-        root, 
-        joinrel, 
-        outerrel, 
-        innerrel, 
-        jointype, 
-        sjinfo, 
+        root,
+        joinrel,
+        outerrel,
+        innerrel,
+        jointype,
+        sjinfo,
         restrictlist
     );
-    
+
     // Then, we do costing. Cost of nodes that  we want to see in our plan
     // will be the cheapest
 
@@ -1274,37 +1274,37 @@ add_paths_to_joinrel_wrapper(PlannerInfo *root,
     {
         if (!is_vector_active) pg_plan_fuzz_join_coster(0);
 
-        if (logging_mode) 
+        if (logging_mode)
         {
             ListCell *lc;
             Path     *path;
 
-            foreach (lc, joinrel->pathlist) 
-            {   
+            foreach (lc, joinrel->pathlist)
+            {
                 path = (Path*)lfirst(lc);
                 elog (
-                    INFO, 
+                    INFO,
                     "Path type:\t\t\t%s",
                     pg_plan_fuzz_node_type_to_str(path->pathtype)
                 );
             }
         }
     }
-    
+
     AtEOXact_GUC(false, save_nestlevel);
 }
 
 static bool  pg_plan_fuzz_vector_string_check_hook (
-        char **newval, 
-        void **extra, 
+        char **newval,
+        void **extra,
         GucSource source
-        ) 
+        )
 {
-    pg_plan_fuzz_vec_exception_handler(*newval);    
-    return true; 
+    pg_plan_fuzz_vec_exception_handler(*newval);
+    return true;
 }
 
-void _PG_init (void) 
+void _PG_init (void)
 {
     elog (INFO, "-----------------------------------------------------------------------------");
     elog (INFO, "                         PG_PLAN_FUZZ EXTENSION INIT");
@@ -1312,10 +1312,12 @@ void _PG_init (void)
 
     pg_plan_fuzz_init();
 
+    MarkGUCPrefixReserved("pg_plan_fuzz");
+
     DefineCustomBoolVariable(
-        "pg_plan_fuzz.dump_choices", 
+        "pg_plan_fuzz.dump_choices",
         "Turn on | off dumping",
-        NULL, 
+        NULL,
         &dump_choices,
         false,
         PGC_USERSET,
@@ -1324,11 +1326,11 @@ void _PG_init (void)
         NULL,
         NULL
     );
-    
+
     DefineCustomBoolVariable(
-        "pg_plan_fuzz.logging_mode", 
+        "pg_plan_fuzz.logging_mode",
         "Turn on | off logs",
-        NULL, 
+        NULL,
         &logging_mode,
         false,
         PGC_USERSET,
@@ -1339,9 +1341,9 @@ void _PG_init (void)
     );
 
     DefineCustomBoolVariable(
-        "pg_plan_fuzz.force_hashjoin", 
+        "pg_plan_fuzz.force_hashjoin",
         "Force planner/optimizer to use HashJoin in plan",
-        NULL, 
+        NULL,
         &force_hashjoin,
         false,
         PGC_USERSET,
@@ -1352,9 +1354,9 @@ void _PG_init (void)
     );
 
     DefineCustomBoolVariable(
-        "pg_plan_fuzz.force_mergejoin", 
+        "pg_plan_fuzz.force_mergejoin",
         "Force planner/optimizer to use MergeJoin in plan",
-        NULL, 
+        NULL,
         &force_mergejoin,
         false,
         PGC_USERSET,
@@ -1365,9 +1367,9 @@ void _PG_init (void)
     );
 
     DefineCustomBoolVariable(
-        "pg_plan_fuzz.force_nestloop", 
+        "pg_plan_fuzz.force_nestloop",
         "Force planner/optimizer to use NestedLoop in plan",
-        NULL, 
+        NULL,
         &force_nestloop,
         false,
         PGC_USERSET,
@@ -1378,9 +1380,9 @@ void _PG_init (void)
     );
 
     DefineCustomBoolVariable(
-        "pg_plan_fuzz.force_seqscan", 
+        "pg_plan_fuzz.force_seqscan",
         "Force planner/optimizer to use SeqScan in plan",
-        NULL, 
+        NULL,
         &force_seqscan,
         false,
         PGC_USERSET,
@@ -1391,9 +1393,9 @@ void _PG_init (void)
     );
 
     DefineCustomBoolVariable(
-        "pg_plan_fuzz.force_indexscan", 
+        "pg_plan_fuzz.force_indexscan",
         "Force planner/optimizer to use IndexScan in plan",
-        NULL, 
+        NULL,
         &force_indexscan,
         false,
         PGC_USERSET,
@@ -1404,9 +1406,9 @@ void _PG_init (void)
     );
 
     DefineCustomBoolVariable(
-        "pg_plan_fuzz.force_indexonlyscan", 
+        "pg_plan_fuzz.force_indexonlyscan",
         "Force planner/optimizer to use IndexOnlyScan in plan",
-        NULL, 
+        NULL,
         &force_indexonlyscan,
         false,
         PGC_USERSET,
@@ -1417,9 +1419,9 @@ void _PG_init (void)
     );
 
         DefineCustomBoolVariable(
-        "pg_plan_fuzz.force_bitmapscan", 
+        "pg_plan_fuzz.force_bitmapscan",
         "Force planner/optimizer to use BitmapScan in plan",
-        NULL, 
+        NULL,
         &force_bitmapscan,
         false,
         PGC_USERSET,
