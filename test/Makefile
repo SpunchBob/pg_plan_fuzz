@@ -15,8 +15,9 @@ REGRESS 		= 	pg_plan_fuzz 				    \
 					format_exceptions_vector_test   \
                     vector_transformation           \
                     flow_test                       \
+					seqscan_to_bitmapscan
 
-PG_CONFIG 		= 	pg_config 
+PG_CONFIG 		= 	pg_config
 PGXS 			:= 	$(shell $(PG_CONFIG) --pgxs)
 
 include $(PGXS)
