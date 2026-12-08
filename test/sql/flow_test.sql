@@ -107,6 +107,11 @@ create index t1_idx_b on t1 ( b ) ;
 create index t2_idx_c on t2 ( c ) ;
 create index t2_idx_d on t2 ( d ) ;
 
+analyze t1;
+analyze t2;
+analyze t3;
+analyze t4;
+
 /*
  Fixed Test
 
@@ -224,7 +229,7 @@ explain analyze select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c
 */
 
 set pg_plan_fuzz.vector =  "ffffffffffff0000000000000000";
-explain analyze analyze select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+explain analyze select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 
 
