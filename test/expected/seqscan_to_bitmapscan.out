@@ -1,0 +1,57 @@
+drop table if exists t1;
+drop table if exists t2;
+drop table if exists t3;
+drop table if exists t4;
+create table t1
+(
+    a INT,
+    b TEXT
+);
+create table t2
+(
+    c INT,
+    d TEXT
+);
+create table t3
+(
+    e INT,
+    f TEXT
+);
+create table t4
+(
+    g INT,
+    h TEXT
+);
+create index t1_idx on t1 ( a );
+create index t2_idx on t2 ( c );
+LOAD 'pg_plan_fuzz';
+INFO:  -----------------------------------------------------------------------------
+INFO:                           PG_PLAN_FUZZ EXTENSION INIT
+INFO:  -----------------------------------------------------------------------------
+set pg_plan_fuzz.force_bitmapscan = on;
+set pg_plan_fuzz.scan_recourse_level = 2;
+explain select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e where t1.a = 4 or t1.a = 5;
+                                         QUERY PLAN                                          
+---------------------------------------------------------------------------------------------
+ Nested Loop  (cost=10000000096.73..-695551168988.57 rows=527 width=108)
+   Join Filter: (t1.a = t2.c)
+   ->  Bitmap Heap Scan on t1  (cost=8.40..19.13 rows=13 width=36)
+         Recheck Cond: ((a = 4) OR (a = 5))
+         ->  BitmapOr  (cost=8.40..8.40 rows=13 width=0)
+               ->  Bitmap Index Scan on t1_idx  (cost=0.00..4.20 rows=6 width=0)
+                     Index Cond: (a = 4)
+               ->  Bitmap Index Scan on t1_idx  (cost=0.00..4.20 rows=6 width=0)
+                     Index Cond: (a = 5)
+   ->  Merge Join  (cost=10000000088.32..-53503936178.32 rows=8064 width=72)
+         Merge Cond: (t3.e = t2.c)
+         ->  Sort  (cost=88.17..91.35 rows=1270 width=36)
+               Sort Key: t3.e
+               ->  Seq Scan on t3  (cost=0.00..22.70 rows=1270 width=36)
+         ->  Index Scan using t2_idx on t2  (cost=10000000000.15..100.00 rows=1270 width=36)
+(15 rows)
+
+select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e where t1.a = 4 or t1.a = 5;
+ a | b | c | d | e | f 
+---+---+---+---+---+---
+(0 rows)
+
