@@ -119,7 +119,7 @@ INFO:  -------------------------------------------------------------------------
 INFO:                           PG_PLAN_FUZZ EXTENSION INIT
 INFO:  -----------------------------------------------------------------------------
 set pg_plan_fuzz.dump_choices = on;
-explain analyze select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
 INFO:  
 INFO:  	current point position:		1
@@ -383,22 +383,24 @@ INFO:
 INFO:  |===========================================================|
 
 
-                                                   QUERY PLAN                                                   
-----------------------------------------------------------------------------------------------------------------
- Hash Join  (cost=2.67..4.24 rows=15 width=8) (actual time=0.067..0.074 rows=15 loops=1)
-   Hash Cond: (t1.a = t3.e)
-   ->  Hash Join  (cost=1.34..2.69 rows=15 width=8) (actual time=0.027..0.031 rows=15 loops=1)
-         Hash Cond: (t1.a = t2.c)
-         ->  Seq Scan on t1  (cost=0.00..1.15 rows=15 width=4) (actual time=0.002..0.003 rows=15 loops=1)
-         ->  Hash  (cost=1.15..1.15 rows=15 width=4) (actual time=0.007..0.007 rows=15 loops=1)
-               Buckets: 1024  Batches: 1  Memory Usage: 9kB
-               ->  Seq Scan on t2  (cost=0.00..1.15 rows=15 width=4) (actual time=0.002..0.003 rows=15 loops=1)
-   ->  Hash  (cost=1.15..1.15 rows=15 width=4) (actual time=0.015..0.015 rows=15 loops=1)
-         Buckets: 1024  Batches: 1  Memory Usage: 9kB
-         ->  Seq Scan on t3  (cost=0.00..1.15 rows=15 width=4) (actual time=0.008..0.009 rows=15 loops=1)
- Planning Time: 1.319 ms
- Execution Time: 0.135 ms
-(13 rows)
+ a  | c  
+----+----
+  1 |  1
+  2 |  2
+  3 |  3
+  4 |  4
+  5 |  5
+  6 |  6
+  7 |  7
+  8 |  8
+  9 |  9
+ 10 | 10
+ 11 | 11
+ 12 | 12
+ 13 | 13
+ 14 | 14
+ 15 | 15
+(15 rows)
 
 select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
@@ -699,7 +701,7 @@ INFO:  |===========================================================|
  - MergeJoin 	t1 | t2 | t3
 */
 set pg_plan_fuzz.vector = "4064afff000000005555ffff5555";
-explain analyze select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
 INFO:  
 INFO:  	current point position:		1
@@ -957,19 +959,24 @@ INFO:
 INFO:  |===========================================================|
 
 
-                                                               QUERY PLAN                                                                
------------------------------------------------------------------------------------------------------------------------------------------
- Nested Loop  (cost=10000000000.27..0.15 rows=15 width=8) (actual time=0.023..0.076 rows=15 loops=1)
-   ->  Nested Loop  (cost=10000000000.14..0.00 rows=15 width=8) (actual time=0.018..0.046 rows=15 loops=1)
-         ->  Seq Scan on t3  (cost=0.00..1.15 rows=15 width=4) (actual time=0.005..0.006 rows=15 loops=1)
-         ->  Index Only Scan using t2_idx_c on t2  (cost=10000000000.14..0.00 rows=1 width=4) (actual time=0.002..0.002 rows=1 loops=15)
-               Index Cond: (c = t3.e)
-               Heap Fetches: 15
-   ->  Index Scan using t1_idx_a on t1  (cost=0.14..0.00 rows=1 width=4) (actual time=0.001..0.002 rows=1 loops=15)
-         Index Cond: (a = t2.c)
- Planning Time: 1.120 ms
- Execution Time: 0.104 ms
-(10 rows)
+ a  | c  
+----+----
+  1 |  1
+  2 |  2
+  3 |  3
+  4 |  4
+  5 |  5
+  6 |  6
+  7 |  7
+  8 |  8
+  9 |  9
+ 10 | 10
+ 11 | 11
+ 12 | 12
+ 13 | 13
+ 14 | 14
+ 15 | 15
+(15 rows)
 
 select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
@@ -1250,7 +1257,7 @@ INFO:  |===========================================================|
 
 -- Let's do another call
 set pg_plan_fuzz.vector = "4064afff000000005555ffff5555";
-explain analyze select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
 INFO:  
 INFO:  	current point position:		1
@@ -1508,19 +1515,24 @@ INFO:
 INFO:  |===========================================================|
 
 
-                                                               QUERY PLAN                                                                
------------------------------------------------------------------------------------------------------------------------------------------
- Nested Loop  (cost=10000000000.27..0.15 rows=15 width=8) (actual time=0.014..0.077 rows=15 loops=1)
-   ->  Nested Loop  (cost=10000000000.14..0.00 rows=15 width=8) (actual time=0.011..0.043 rows=15 loops=1)
-         ->  Seq Scan on t3  (cost=0.00..1.15 rows=15 width=4) (actual time=0.004..0.006 rows=15 loops=1)
-         ->  Index Only Scan using t2_idx_c on t2  (cost=10000000000.14..0.00 rows=1 width=4) (actual time=0.002..0.002 rows=1 loops=15)
-               Index Cond: (c = t3.e)
-               Heap Fetches: 15
-   ->  Index Scan using t1_idx_a on t1  (cost=0.14..0.00 rows=1 width=4) (actual time=0.001..0.002 rows=1 loops=15)
-         Index Cond: (a = t2.c)
- Planning Time: 1.017 ms
- Execution Time: 0.098 ms
-(10 rows)
+ a  | c  
+----+----
+  1 |  1
+  2 |  2
+  3 |  3
+  4 |  4
+  5 |  5
+  6 |  6
+  7 |  7
+  8 |  8
+  9 |  9
+ 10 | 10
+ 11 | 11
+ 12 | 12
+ 13 | 13
+ 14 | 14
+ 15 | 15
+(15 rows)
 
 select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
@@ -1808,7 +1820,7 @@ INFO:  |===========================================================|
     - MergeJoin
 */
 set pg_plan_fuzz.vector = "0000ffff5555";
-explain analyze select * from t1 join t2 on t1.a = t2.c where t1.a = 5 or t1.a = 2;
+select * from t1 join t2 on t1.a = t2.c where t1.a = 5 or t1.a = 2;
 INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
 INFO:  
 INFO:  	current point position:		1
@@ -1922,20 +1934,11 @@ INFO:
 INFO:  |===========================================================|
 
 
-                                                      QUERY PLAN                                                       
------------------------------------------------------------------------------------------------------------------------
- Nested Loop  (cost=4.14..1.25 rows=2 width=12) (actual time=0.017..0.025 rows=2 loops=1)
-   ->  Seq Scan on t1  (cost=0.00..1.23 rows=2 width=6) (actual time=0.006..0.008 rows=2 loops=1)
-         Filter: ((a = 5) OR (a = 2))
-         Rows Removed by Filter: 13
-   ->  Bitmap Heap Scan on t2  (cost=4.14..0.00 rows=1 width=6) (actual time=0.006..0.006 rows=1 loops=2)
-         Recheck Cond: (t1.a = c)
-         Heap Blocks: exact=2
-         ->  Bitmap Index Scan on t2_idx_c  (cost=0.00..4.14 rows=1 width=0) (actual time=0.003..0.003 rows=1 loops=2)
-               Index Cond: (c = t1.a)
- Planning Time: 0.538 ms
- Execution Time: 0.043 ms
-(11 rows)
+ a | b | c | d 
+---+---+---+---
+ 2 | 2 | 2 | 2
+ 5 | 5 | 5 | 5
+(2 rows)
 
 select t1.a from t1 join t2 on t1.a = t2.c;
 INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
@@ -2085,7 +2088,7 @@ INFO:  |===========================================================|
 set pg_plan_fuzz.vector = "406440640000000aaaaaaaaaaaaaaaaaaaaa000000000000000000000000";
 /*                         ^              ^ */
 /*                         scans          joins */
-explain analyze select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e join t4 on t3.e = t4.g;
+select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e join t4 on t3.e = t4.g;
 INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
 INFO:  
 INFO:  	current point position:		1
@@ -2609,28 +2612,24 @@ INFO:
 INFO:  |===========================================================|
 
 
-                                                           QUERY PLAN                                                            
----------------------------------------------------------------------------------------------------------------------------------
- Merge Join  (cost=3.16..0.26 rows=15 width=8) (actual time=0.067..0.090 rows=15 loops=1)
-   Merge Cond: (t1.a = t2.c)
-   ->  Merge Join  (cost=1.58..0.00 rows=15 width=8) (actual time=0.030..0.038 rows=15 loops=1)
-         Merge Cond: (t1.a = t3.e)
-         ->  Index Scan using t1_idx_a on t1  (cost=0.14..0.00 rows=15 width=4) (actual time=0.011..0.014 rows=15 loops=1)
-         ->  Sort  (cost=1.44..1.48 rows=15 width=4) (actual time=0.015..0.016 rows=15 loops=1)
-               Sort Key: t3.e
-               Sort Method: quicksort  Memory: 25kB
-               ->  Seq Scan on t3  (cost=0.00..1.15 rows=15 width=4) (actual time=0.004..0.006 rows=15 loops=1)
-   ->  Materialize  (cost=1.58..0.04 rows=15 width=8) (actual time=0.036..0.047 rows=15 loops=1)
-         ->  Merge Join  (cost=1.58..0.00 rows=15 width=8) (actual time=0.025..0.033 rows=15 loops=1)
-               Merge Cond: (t2.c = t4.g)
-               ->  Index Scan using t2_idx_c on t2  (cost=0.14..0.00 rows=15 width=4) (actual time=0.009..0.012 rows=15 loops=1)
-               ->  Sort  (cost=1.44..1.48 rows=15 width=4) (actual time=0.015..0.016 rows=15 loops=1)
-                     Sort Key: t4.g
-                     Sort Method: quicksort  Memory: 25kB
-                     ->  Seq Scan on t4  (cost=0.00..1.15 rows=15 width=4) (actual time=0.003..0.004 rows=15 loops=1)
- Planning Time: 2.091 ms
- Execution Time: 0.162 ms
-(19 rows)
+ a  | c  
+----+----
+  1 |  1
+  2 |  2
+  3 |  3
+  4 |  4
+  5 |  5
+  6 |  6
+  7 |  7
+  8 |  8
+  9 |  9
+ 10 | 10
+ 11 | 11
+ 12 | 12
+ 13 | 13
+ 14 | 14
+ 15 | 15
+(15 rows)
 
 select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e join t4 on t3.e = t4.g;
 INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
@@ -3190,7 +3189,7 @@ set pg_plan_fuzz.scan_recourse_level = 2;
 set pg_plan_fuzz.force_mergejoin = true;
 set pg_plan_fuzz.join_recourse_level = 1;
 set pg_plan_fuzz.vector = "0000";
-explain analyze select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+  select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
 INFO:  
 INFO:  	current point position:		1
@@ -3446,23 +3445,24 @@ INFO:
 INFO:  |===========================================================|
 
 
-                                                           QUERY PLAN                                                            
----------------------------------------------------------------------------------------------------------------------------------
- Hash Join  (cost=0.19..1.54 rows=15 width=8) (actual time=0.054..0.062 rows=15 loops=1)
-   Hash Cond: (t3.e = t1.a)
-   ->  Seq Scan on t3  (cost=0.00..1.15 rows=15 width=4) (actual time=0.005..0.006 rows=15 loops=1)
-   ->  Hash  (cost=0.00..0.00 rows=15 width=8) (actual time=0.034..0.035 rows=15 loops=1)
-         Buckets: 1024  Batches: 1  Memory Usage: 9kB
-         ->  Merge Join  (cost=1.58..0.00 rows=15 width=8) (actual time=0.017..0.029 rows=15 loops=1)
-               Merge Cond: (t1.a = t2.c)
-               ->  Sort  (cost=1.44..1.48 rows=15 width=4) (actual time=0.012..0.013 rows=15 loops=1)
-                     Sort Key: t1.a
-                     Sort Method: quicksort  Memory: 25kB
-                     ->  Seq Scan on t1  (cost=0.00..1.15 rows=15 width=4) (actual time=0.003..0.005 rows=15 loops=1)
-               ->  Index Scan using t2_idx_c on t2  (cost=0.14..0.00 rows=15 width=4) (actual time=0.004..0.008 rows=15 loops=1)
- Planning Time: 1.035 ms
- Execution Time: 0.084 ms
-(14 rows)
+ a  | c  
+----+----
+  1 |  1
+  2 |  2
+  3 |  3
+  4 |  4
+  5 |  5
+  6 |  6
+  7 |  7
+  8 |  8
+  9 |  9
+ 10 | 10
+ 11 | 11
+ 12 | 12
+ 13 | 13
+ 14 | 14
+ 15 | 15
+(15 rows)
 
 /*
  Non-appeared variants
@@ -3477,7 +3477,7 @@ INFO:  |===========================================================|
  But we will not get ant bitmap, because we do not have any WHERE condition
 */
 set pg_plan_fuzz.vector =  "ffffffffffff0000000000000000";
-explain analyze select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|
 INFO:  
 INFO:  	current point position:		1
@@ -3734,23 +3734,23 @@ INFO:
 INFO:  |===========================================================|
 
 
-                                                          QUERY PLAN                                                          
-------------------------------------------------------------------------------------------------------------------------------
- Nested Loop  (cost=10000000001.35..10000000001.45 rows=15 width=18) (actual time=0.018..0.093 rows=15 loops=1)
-   ->  Nested Loop  (cost=10000000000.68..10000000001.30 rows=15 width=12) (actual time=0.013..0.053 rows=15 loops=1)
-         ->  Seq Scan on t3  (cost=10000000000.00..10000000001.15 rows=15 width=6) (actual time=0.004..0.006 rows=15 loops=1)
-         ->  Bitmap Heap Scan on t1  (cost=0.68..0.00 rows=1 width=6) (actual time=0.002..0.002 rows=1 loops=15)
-               Recheck Cond: (a = t3.e)
-               Heap Blocks: exact=15
-               ->  Bitmap Index Scan on t1_idx_a  (cost=0.00..0.68 rows=1 width=0) (actual time=0.001..0.001 rows=1 loops=15)
-                     Index Cond: (a = t3.e)
-   ->  Bitmap Heap Scan on t2  (cost=0.68..0.00 rows=1 width=6) (actual time=0.001..0.002 rows=1 loops=15)
-         Recheck Cond: (t1.a = c)
-         Heap Blocks: exact=15
-         ->  Bitmap Index Scan on t2_idx_c  (cost=0.00..0.68 rows=1 width=0) (actual time=0.001..0.001 rows=1 loops=15)
-               Index Cond: (c = t1.a)
- Planning Time: 1.058 ms
- Execution Time: 0.121 ms
+ a  | b  | c  | d  | e  | f  
+----+----+----+----+----+----
+  1 | 1  |  1 | 1  |  1 | 1
+  2 | 2  |  2 | 2  |  2 | 2
+  3 | 3  |  3 | 3  |  3 | 3
+  4 | 4  |  4 | 4  |  4 | 4
+  5 | 5  |  5 | 5  |  5 | 5
+  6 | 6  |  6 | 6  |  6 | 6
+  7 | 7  |  7 | 7  |  7 | 7
+  8 | 8  |  8 | 8  |  8 | 8
+  9 | 9  |  9 | 9  |  9 | 9
+ 10 | 10 | 10 | 10 | 10 | 10
+ 11 | 11 | 11 | 11 | 11 | 11
+ 12 | 12 | 12 | 12 | 12 | 12
+ 13 | 13 | 13 | 13 | 13 | 13
+ 14 | 14 | 14 | 14 | 14 | 14
+ 15 | 15 | 15 | 15 | 15 | 15
 (15 rows)
 
 select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;

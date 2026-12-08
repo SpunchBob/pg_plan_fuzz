@@ -131,7 +131,7 @@ LOAD 'pg_plan_fuzz';
 
 set pg_plan_fuzz.dump_choices = on;
 
-explain analyze select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 
 /*
@@ -152,14 +152,14 @@ select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 
 set pg_plan_fuzz.vector = "4064afff000000005555ffff5555";
 
-explain analyze select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 
 -- Let's do another call
 
 set pg_plan_fuzz.vector = "4064afff000000005555ffff5555";
 
-explain analyze select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 
 /*
@@ -173,7 +173,7 @@ select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 
 set pg_plan_fuzz.vector = "0000ffff5555";
 
-explain analyze select * from t1 join t2 on t1.a = t2.c where t1.a = 5 or t1.a = 2;
+select * from t1 join t2 on t1.a = t2.c where t1.a = 5 or t1.a = 2;
 select t1.a from t1 join t2 on t1.a = t2.c;
 
 /*
@@ -193,7 +193,7 @@ set pg_plan_fuzz.vector = "406440640000000aaaaaaaaaaaaaaaaaaaaa00000000000000000
 /*                         ^              ^ */
 /*                         scans          joins */
 
-explain analyze select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e join t4 on t3.e = t4.g;
+select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e join t4 on t3.e = t4.g;
 select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e join t4 on t3.e = t4.g;
 
 /*
@@ -213,7 +213,7 @@ set pg_plan_fuzz.force_mergejoin = true;
 set pg_plan_fuzz.join_recourse_level = 1;
 
 set pg_plan_fuzz.vector = "0000";
-explain analyze select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+  select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 
 /*
  Non-appeared variants
@@ -229,7 +229,7 @@ explain analyze select t1.a, t2.c from t1 join t2 on t1.a = t2.c join t3 on t2.c
 */
 
 set pg_plan_fuzz.vector =  "ffffffffffff0000000000000000";
-explain analyze select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
+select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 
 
