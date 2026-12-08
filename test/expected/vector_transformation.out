@@ -131,22 +131,22 @@ select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 (15 rows)
 
 explain select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
-                              QUERY PLAN                              
-----------------------------------------------------------------------
- Hash Join  (cost=0.38..0.00 rows=95 width=108)
-   Hash Cond: (t1.a = t2.c)
-   ->  Hash Join  (cost=0.19..0.00 rows=95 width=72)
-         Hash Cond: (t3.e = t1.a)
-         ->  Seq Scan on t3  (cost=0.00..0.00 rows=1270 width=36)
-         ->  Hash  (cost=0.00..0.00 rows=15 width=36)
-               ->  Seq Scan on t1  (cost=0.00..0.00 rows=15 width=36)
-   ->  Hash  (cost=0.00..0.00 rows=15 width=36)
-         ->  Seq Scan on t2  (cost=0.00..0.00 rows=15 width=36)
+                                 QUERY PLAN                                 
+----------------------------------------------------------------------------
+ Hash Join  (cost=1.73..30.14 rows=95 width=108)
+   Hash Cond: (t3.e = t1.a)
+   ->  Seq Scan on t3  (cost=0.00..22.70 rows=1270 width=36)
+   ->  Hash  (cost=1.54..1.54 rows=15 width=72)
+         ->  Hash Join  (cost=0.19..1.54 rows=15 width=72)
+               Hash Cond: (t2.c = t1.a)
+               ->  Seq Scan on t2  (cost=0.00..1.15 rows=15 width=36)
+               ->  Hash  (cost=0.00..0.00 rows=15 width=36)
+                     ->  Seq Scan on t1  (cost=0.00..0.00 rows=15 width=36)
 (9 rows)
 
 set pg_plan_fuzz.vector = "8888000000000000000000000000";
 select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
-INFO:  Tried to transform path that does not appeard
+WARNING:  Tried to transform path that does not appeard
  a  | b  | c  | d  | e  | f  
 ----+----+----+----+----+----
   1 | 1  |  1 | 1  |  1 | 1
@@ -167,24 +167,25 @@ INFO:  Tried to transform path that does not appeard
 (15 rows)
 
 explain select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
-INFO:  Tried to transform path that does not appeard
+WARNING:  Tried to transform path that does not appeard
                                                 QUERY PLAN                                                 
 -----------------------------------------------------------------------------------------------------------
- Hash Join  (cost=101.19..0.00 rows=95 width=108)
-   Hash Cond: (t2.c = t1.a)
-   ->  Seq Scan on t2  (cost=0.00..0.00 rows=15 width=36)
-   ->  Hash  (cost=100.00..100.00 rows=95 width=72)
-         ->  Merge Join  (cost=10000000065.61..100.00 rows=95 width=72)
-               Merge Cond: (t1.a = t3.e)
+ Hash Join  (cost=10000000014.25..10000000042.67 rows=95 width=108)
+   Hash Cond: (t3.e = t1.a)
+   ->  Seq Scan on t3  (cost=0.00..22.70 rows=1270 width=36)
+   ->  Hash  (cost=10000000014.07..10000000014.07 rows=15 width=72)
+         ->  Merge Join  (cost=10000000001.58..10000000014.07 rows=15 width=72)
+               Merge Cond: (t1.a = t2.c)
                ->  Index Scan using t1_idx_a on t1  (cost=10000000000.14..10000000012.36 rows=15 width=36)
-               ->  Sort  (cost=65.47..68.65 rows=1270 width=36)
-                     Sort Key: t3.e
-                     ->  Seq Scan on t3  (cost=0.00..0.00 rows=1270 width=36)
+               ->  Sort  (cost=1.44..1.48 rows=15 width=36)
+                     Sort Key: t2.c
+                     ->  Seq Scan on t2  (cost=0.00..1.15 rows=15 width=36)
 (10 rows)
 
 set pg_plan_fuzz.vector = "888800000000000000000000ffff";
 select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
-INFO:  Tried to transform path that does not appeard
+WARNING:  Tried to transform path that does not appeard
+WARNING:  Tried to transform path that does not appeard
  a  | b  | c  | d  | e  | f  
 ----+----+----+----+----+----
   1 | 1  |  1 | 1  |  1 | 1
@@ -205,18 +206,19 @@ INFO:  Tried to transform path that does not appeard
 (15 rows)
 
 explain select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
-INFO:  Tried to transform path that does not appeard
+WARNING:  Tried to transform path that does not appeard
+WARNING:  Tried to transform path that does not appeard
                                                 QUERY PLAN                                                 
 -----------------------------------------------------------------------------------------------------------
- Hash Join  (cost=101.19..100.00 rows=95 width=108)
-   Hash Cond: (t2.c = t1.a)
-   ->  Seq Scan on t2  (cost=0.00..0.00 rows=15 width=36)
-   ->  Hash  (cost=100.00..100.00 rows=95 width=72)
-         ->  Merge Join  (cost=10000000065.61..100.00 rows=95 width=72)
-               Merge Cond: (t1.a = t3.e)
+ Hash Join  (cost=10000000014.25..10000000042.67 rows=95 width=108)
+   Hash Cond: (t3.e = t1.a)
+   ->  Seq Scan on t3  (cost=0.00..22.70 rows=1270 width=36)
+   ->  Hash  (cost=10000000014.07..10000000014.07 rows=15 width=72)
+         ->  Merge Join  (cost=10000000001.58..10000000014.07 rows=15 width=72)
+               Merge Cond: (t1.a = t2.c)
                ->  Index Scan using t1_idx_a on t1  (cost=10000000000.14..10000000012.36 rows=15 width=36)
-               ->  Sort  (cost=65.47..68.65 rows=1270 width=36)
-                     Sort Key: t3.e
-                     ->  Seq Scan on t3  (cost=0.00..0.00 rows=1270 width=36)
+               ->  Sort  (cost=1.44..1.48 rows=15 width=36)
+                     Sort Key: t2.c
+                     ->  Seq Scan on t2  (cost=0.00..1.15 rows=15 width=36)
 (10 rows)
 
