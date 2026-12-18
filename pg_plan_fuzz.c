@@ -1082,6 +1082,8 @@ static void pg_plan_fuzz_set_rel_pathlist (
         rte
     );
 
+    if (!*is_select) return;
+
     // For now just place it there
 
     pg_plan_fuzz_scan_dump_choices(rel, rte);
