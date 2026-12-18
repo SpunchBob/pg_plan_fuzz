@@ -72,9 +72,6 @@ create index t1_idx_b on t1 ( b ) ;
 create index t2_idx_c on t2 ( c ) ;
 create index t2_idx_d on t2 ( d ) ;
 LOAD 'pg_plan_fuzz';
-INFO:  -----------------------------------------------------------------------------
-INFO:                           PG_PLAN_FUZZ EXTENSION INIT
-INFO:  -----------------------------------------------------------------------------
 set pg_plan_fuzz.dump_choices = on;
 explain select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 INFO:  |===========	SET_REL_PATHLIST_HOOK POINT	===========|

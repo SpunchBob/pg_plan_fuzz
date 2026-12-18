@@ -95,9 +95,6 @@ values
 ( 14, '14' ),
 ( 15, '15' );
 LOAD 'pg_plan_fuzz';
-INFO:  -----------------------------------------------------------------------------
-INFO:                           PG_PLAN_FUZZ EXTENSION INIT
-INFO:  -----------------------------------------------------------------------------
 set pg_plan_fuzz.logging_mode = on;
 set enable_mergejoin = off;
 set enable_hashjoin = on;

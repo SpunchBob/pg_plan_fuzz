@@ -1280,9 +1280,12 @@ static bool  pg_plan_fuzz_vector_string_check_hook (
 
 void _PG_init (void)
 {
-    elog (INFO, "-----------------------------------------------------------------------------");
-    elog (INFO, "                         PG_PLAN_FUZZ EXTENSION INIT");
-    elog (INFO, "-----------------------------------------------------------------------------");
+    if (logging_mode)
+    {
+        elog (INFO, "-----------------------------------------------------------------------------");
+        elog (INFO, "                         PG_PLAN_FUZZ EXTENSION INIT");
+        elog (INFO, "-----------------------------------------------------------------------------");
+    }
 
     pg_plan_fuzz_init();
 
