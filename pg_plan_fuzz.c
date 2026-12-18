@@ -1060,6 +1060,7 @@ static void pg_plan_fuzz_set_rel_pathlist (
     );
 
     if (!*is_select) return;
+    if (IsCatalogRelationOid(rte->relid)) return;
 
     // For now just place it there
 
