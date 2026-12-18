@@ -1112,13 +1112,15 @@ static void pg_plan_fuzz_set_rel_pathlist (
         elog (INFO, "\n");
     }
 
+    if (is_vector_active || scan_recourse_level != 0)
+    {
+        list_free_deep(rel->pathlist);
+        rel->pathlist = NIL;
+        list_free_deep(rel->partial_pathlist);
+        rel->partial_pathlist = NIL;
 
-    list_free_deep(rel->pathlist);
-    rel->pathlist = NIL;
-    list_free_deep(rel->partial_pathlist);
-    rel->partial_pathlist = NIL;
-
-    set_plain_rel_pathlist(root, rel, rte);
+        set_plain_rel_pathlist(root, rel, rte);
+    }
 
     current_scan_pathlist = rel->pathlist;
 
