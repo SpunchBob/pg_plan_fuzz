@@ -1006,6 +1006,8 @@ static PlannedStmt *pg_plan_fuzz_planner (
 {
     PlannedStmt *result;
 
+    *is_select = true;
+
     if (parse->commandType != CMD_SELECT) *is_select = false;
 
     if (logging_mode)
