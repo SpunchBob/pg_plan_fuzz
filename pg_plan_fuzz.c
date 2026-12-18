@@ -80,7 +80,6 @@ int  point_pos                      = 1;
 //                                      STRUCTS
 // -----------------------------------------------------------------------------
 
-static bool*        is_system;
 static bool*        is_select;
 static int          join_recourse_level_    = 0;
 static int          scan_recourse_level_    = 1;
@@ -134,7 +133,6 @@ static void         pg_plan_fuzz_join_add_relids     ();
 static void         pg_plan_fuzz_scan_operator       (int type);
 static void         pg_plan_fuzz_scan_coster         (int node_type);
 
-static void         pg_plan_fuzz_check_system_table  (Oid relationObjectId);
 static void         pg_plan_fuzz_clear               ();
 static void         pg_plan_fuzz_clear_join_enables  ();
 static void         pg_plan_fuzz_clear_scan_enables  ();
@@ -821,8 +819,6 @@ static void pg_plan_fuzz_init ()
 
     MemoryContextSwitchTo(TopMemoryContext);
 
-    is_system   = (bool*)palloc0(sizeof(bool));
-    *is_system  =  false;
     is_select   = (bool*)palloc0(sizeof(bool));
     *is_select  =  true;
 
@@ -835,22 +831,9 @@ static void pg_plan_fuzz_clear()
     scan_recourse_level_    = 1;
     current_joinrelids      = NULL;
     list_of_joinrelids      = NIL;
-    *is_system              = false;
     point_pos               = 1;
     pg_plan_fuzz_clear_join_enables();
     pg_plan_fuzz_clear_scan_enables();
-}
-
-static void pg_plan_fuzz_check_system_table (Oid relationObjectOid)
-{
-    Relation    rel;
-
-    if (OidIsValid(relationObjectOid))
-    {
-        rel = relation_open(relationObjectOid, NoLock);
-        *is_system = IsSystemRelation(rel);
-        relation_close(rel, NoLock);
-    }
 }
 
 static const char* pg_plan_fuzz_node_type_to_str(int type)
@@ -977,12 +960,6 @@ static RelOptInfo *pg_plan_fuzz_join_search (
 )
 {
     RelOptInfo  *rel;
-
-    if (*is_system)         return standard_join_search(
-        root,
-        levels_needed,
-        initial_rels
-    );
 
     if (prev_join_search)   rel = prev_join_search(
         root,
@@ -1193,18 +1170,6 @@ static void pg_plan_fuzz_relation_info_hook (
     RelOptInfo      *rel
 )
 {
-    pg_plan_fuzz_check_system_table(relationObjectId);
-
-    if (*is_system)
-    {
-        if (prev_get_relation_info_hook)    prev_get_relation_info_hook(
-            root,
-            relationObjectId,
-            inhparent,
-            rel
-        );
-        return;
-    }
 
     if (prev_get_relation_info_hook)    prev_get_relation_info_hook(
         root,
@@ -1247,18 +1212,16 @@ add_paths_to_joinrel_wrapper(PlannerInfo *root,
 
     // Start transformation, if relations is not system
 
-    if (!*is_system)
-    {
-        current_join_pathlist = joinrel->pathlist;
-	if (!is_vector_active)
-        {
-            pg_plan_fuzz_join_set_relids(
-                outerrel->relids,
-                innerrel->relids
-            );
 
-            pg_plan_fuzz_join_transformator();
-        }
+    current_join_pathlist = joinrel->pathlist;
+    if (!is_vector_active)
+    {
+        pg_plan_fuzz_join_set_relids(
+            outerrel->relids,
+            innerrel->relids
+        );
+
+        pg_plan_fuzz_join_transformator();
     }
 
     // Call add_paths_to_joinrel from PG17, to add paths
@@ -1277,26 +1240,25 @@ add_paths_to_joinrel_wrapper(PlannerInfo *root,
     // Then, we do costing. Cost of nodes that  we want to see in our plan
     // will be the cheapest
 
-    if (!*is_system)
+
+    if (!is_vector_active) pg_plan_fuzz_join_coster(0);
+
+    if (logging_mode)
     {
-        if (!is_vector_active) pg_plan_fuzz_join_coster(0);
+        ListCell *lc;
+        Path     *path;
 
-        if (logging_mode)
+        foreach (lc, joinrel->pathlist)
         {
-            ListCell *lc;
-            Path     *path;
-
-            foreach (lc, joinrel->pathlist)
-            {
-                path = (Path*)lfirst(lc);
-                elog (
-                    INFO,
-                    "Path type:\t\t\t%s",
-                    pg_plan_fuzz_node_type_to_str(path->pathtype)
-                );
-            }
+            path = (Path*)lfirst(lc);
+            elog (
+                INFO,
+                "Path type:\t\t\t%s",
+                pg_plan_fuzz_node_type_to_str(path->pathtype)
+            );
         }
     }
+
 
     AtEOXact_GUC(false, save_nestlevel);
 }
