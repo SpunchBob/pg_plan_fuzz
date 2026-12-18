@@ -81,6 +81,7 @@ int  point_pos                      = 1;
 // -----------------------------------------------------------------------------
 
 static bool*        is_system;
+static bool*        is_select;
 static int          join_recourse_level_    = 0;
 static int          scan_recourse_level_    = 1;
 static List*        current_join_pathlist   = NIL;
@@ -821,7 +822,9 @@ static void pg_plan_fuzz_init ()
     MemoryContextSwitchTo(TopMemoryContext);
 
     is_system   = (bool*)palloc0(sizeof(bool));
-    *is_system  = false;
+    *is_system  =  false;
+    is_select   = (bool*)palloc0(sizeof(bool));
+    *is_select  =  true;
 
     MemoryContextSwitchTo(ccxt);
 }
@@ -1025,6 +1028,8 @@ static PlannedStmt *pg_plan_fuzz_planner (
 )
 {
     PlannedStmt *result;
+
+    if (parse->commandType != CMD_SELECT) *is_select = false;
 
     if (logging_mode)
     {
