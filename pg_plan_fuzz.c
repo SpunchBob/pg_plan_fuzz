@@ -298,6 +298,11 @@ static char*     pg_plan_fuzz_slice(int slice_id)
     start   = step * slice_id;
     end     = start + step;
 
+    if (start + step <= strlen(vector))
+    {
+        return "";
+    }
+
     for (int idx = start; idx < end; idx++)
     {
         slice[slice_cur] = vector[idx];
