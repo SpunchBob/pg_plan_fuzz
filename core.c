@@ -118,7 +118,6 @@ standard_join_search(PlannerInfo *root, int levels_needed, List *initial_rels)
     bool is_vector_active;
     int current_type;
 	is_vector_active = pg_plan_fuzz_is_vector_active();
-
     /*
 	 * This function cannot be invoked recursively within any one planning
 	 * problem, so join_rel_level[] can't be in use already.
@@ -163,7 +162,7 @@ standard_join_search(PlannerInfo *root, int levels_needed, List *initial_rels)
 		foreach(lc, root->join_rel_level[lev])
 		{
 
-        if (is_vector_active && *is_select)
+        	if (is_vector_active && *is_select && !*join_link)
             {
                 // Here we are will get a slice from vector and use it
                 // If slice length is less then 4, it means, that there is
@@ -205,7 +204,7 @@ standard_join_search(PlannerInfo *root, int levels_needed, List *initial_rels)
 
             current_join_pathlist = rel->pathlist;
 
-            if (is_vector_active && current_type != 0 && *is_select)
+            if (is_vector_active && current_type != 0 && *is_select && !*join_link)
 			{
 				ListCell 	*lc;
 				Path 		*existing_path;

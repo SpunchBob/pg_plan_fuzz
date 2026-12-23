@@ -81,6 +81,7 @@ int  point_pos                      = 1;
 // -----------------------------------------------------------------------------
 
 static bool*        is_select;
+static bool*        join_link;
 static int          join_recourse_level_    = 0;
 static int          scan_recourse_level_    = 1;
 static List*        current_join_pathlist   = NIL;
@@ -824,6 +825,8 @@ static void pg_plan_fuzz_init ()
 
     MemoryContextSwitchTo(TopMemoryContext);
 
+    join_link   = (bool*)palloc0(sizeof(bool));
+    *join_link  =  false;
     is_select   = (bool*)palloc0(sizeof(bool));
     *is_select  =  true;
 
@@ -837,6 +840,7 @@ static void pg_plan_fuzz_clear()
     current_joinrelids      = NULL;
     list_of_joinrelids      = NIL;
     point_pos               = 1;
+    *join_link              = false;
     pg_plan_fuzz_clear_join_enables();
     pg_plan_fuzz_clear_scan_enables();
 }
@@ -1059,15 +1063,18 @@ static void pg_plan_fuzz_set_rel_pathlist (
 
     is_vector_active = pg_plan_fuzz_is_vector_active();
 
+    if (!*is_select) return;
+    *join_link = IsCatalogRelationOid(rte->relid);
+    if (IsCatalogRelationOid(rte->relid)) return;
+
+
+
     if (prev_set_rel_pathlist)  prev_set_rel_pathlist(
         root,
         rel,
         rti,
         rte
     );
-
-    if (!*is_select) return;
-    if (IsCatalogRelationOid(rte->relid)) return;
 
     // For now just place it there
 
