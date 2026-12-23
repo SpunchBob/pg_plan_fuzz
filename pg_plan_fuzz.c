@@ -299,7 +299,7 @@ static char*     pg_plan_fuzz_slice(int slice_id)
     start   = step * slice_id;
     end     = start + step;
 
-    if (start + step <= strlen(vector))
+    if (!(start + step <= strlen(vector)))
     {
         return "";
     }
