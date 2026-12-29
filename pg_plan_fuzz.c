@@ -571,6 +571,8 @@ static void         pg_plan_fuzz_scan_dump_choices   (RelOptInfo *rel, RangeTblE
 
 static void         pg_plan_fuzz_clear_scan_enables  ()
 {
+	int save_nestlevel;
+	save_nestlevel = NewGUCNestLevel();
     pg_plan_fuzz_set_config_option("enable_seqscan",
         current_enable_seqscan ? "on" : "off");
     pg_plan_fuzz_set_config_option("enable_indexscan",
@@ -578,6 +580,7 @@ static void         pg_plan_fuzz_clear_scan_enables  ()
     pg_plan_fuzz_set_config_option("enable_indexonlyscan",
         current_enable_indexonlyscan ? "on" : "off");
     pg_plan_fuzz_set_config_option("enable_bitmapscan", "on");
+	AtEOXact_GUC(false, save_nestlevel);
 }
 
 static void         pg_plan_fuzz_scan_operator       (int type)
@@ -805,13 +808,15 @@ static void pg_plan_fuzz_force_nestloop ()
 
 static void pg_plan_fuzz_clear_join_enables ()
 {
-
+	int save_nestlevel;
+	save_nestlevel = NewGUCNestLevel();
     pg_plan_fuzz_set_config_option("enable_hashjoin",
          current_enable_hashjoin ? "on" : "off");
     pg_plan_fuzz_set_config_option("enable_mergejoin",
         current_enable_mergejoin ? "on" : "off");
     pg_plan_fuzz_set_config_option("enable_nestloop",
         current_enable_nestloop ? "on" : "off");
+	AtEOXact_GUC(false, save_nestlevel);
 }
 
 static void pg_plan_fuzz_join_operator (int type)
@@ -857,7 +862,8 @@ static void pg_plan_fuzz_clear()
     list_of_joinrelids      = NIL;
     point_pos               = 1;
     *join_link              = false;
-    pg_plan_fuzz_clear_join_enables();
+   
+	pg_plan_fuzz_clear_join_enables();
     pg_plan_fuzz_clear_scan_enables();
 }
 
@@ -1084,10 +1090,7 @@ static void pg_plan_fuzz_set_rel_pathlist (
     is_vector_active = pg_plan_fuzz_is_vector_active();
 
     if (!*is_select) return;
-    *join_link = IsCatalogRelationOid(rte->relid);
     if (IsCatalogRelationOid(rte->relid)) return;
-
-
 
     if (prev_set_rel_pathlist)  prev_set_rel_pathlist(
         root,
