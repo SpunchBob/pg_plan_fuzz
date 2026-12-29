@@ -1083,9 +1083,8 @@ static void pg_plan_fuzz_set_rel_pathlist (
     bool    is_vector_active;
     int     current_type;
 	int	    save_nestlevel;
-  
-    disable_cost ;
- 
+	bool 	is_type_exists; 
+
     save_nestlevel = NewGUCNestLevel();
     is_vector_active = pg_plan_fuzz_is_vector_active();
 
@@ -1133,7 +1132,28 @@ static void pg_plan_fuzz_set_rel_pathlist (
         dec             = pg_plan_fuzz_hex_to_dec_string(slice);
         current_type    = pg_plan_fuzz_get_scan_type_by_val(dec);
 
-        if (current_type != 0) pg_plan_fuzz_scan_operator(current_type);
+        ListCell* lc;
+        Path *existing_path;
+
+		// Check if type exists here
+
+        foreach (lc, rel->pathlist)
+        {
+            existing_path = (Path*)lfirst(lc);
+            if (existing_path->pathtype == current_type)
+            {
+                is_type_exists = true;
+                break;
+            }
+        }
+
+		// Print elog, if it is not exist
+
+		if (!is_type_exists) elog(WARNING, "Tried to transform path that does not appeard"); 
+        	
+		// Now check is_type_exists to call pg_plan_fuzz_operator
+		
+		if (current_type != 0 && is_type_exists) pg_plan_fuzz_scan_operator(current_type);
     }
 
     if (logging_mode)
@@ -1178,25 +1198,11 @@ static void pg_plan_fuzz_set_rel_pathlist (
     if (scan_recourse_level_ == scan_recourse_level && !is_vector_active)
         pg_plan_fuzz_scan_coster(0);
 
-    if (is_vector_active && current_type != 0)
+	// And check is_type_exists to call pg_plan_fuzz_coster
+
+    if (is_vector_active && current_type != 0 && is_type_exists)
 	{
-
-        bool is_type_exists = false;
-        ListCell* lc;
-        Path *existing_path;
-
-        foreach (lc, rel->pathlist)
-        {
-            existing_path = (Path*)lfirst(lc);
-            if (existing_path->pathtype == current_type)
-            {
-                is_type_exists = true;
-                break;
-            }
-        }
-
-        if (is_type_exists) pg_plan_fuzz_scan_coster(current_type);
-        else elog(WARNING, "Tried to transform path that does not appeard");
+        pg_plan_fuzz_scan_coster(current_type);
     }
     scan_recourse_level_++;
     point_pos++;
