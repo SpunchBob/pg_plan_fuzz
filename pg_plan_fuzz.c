@@ -276,6 +276,12 @@ static int          pg_plan_fuzz_hex_to_dec_char(char c)
         case 'd': return 13;
         case 'e': return 14;
         case 'f': return 15;
+	case 'A': return 10;
+	case 'B': return 11;
+	case 'C': return 12;
+	case 'D': return 13;
+	case 'E': return 14;
+	case 'F': return 15;
         default : return 0;
     } return 0;
 }
