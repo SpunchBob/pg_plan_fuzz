@@ -59,6 +59,22 @@
 #define NO                      100.00
 #define YES                     0.0001
 
+#define SEQSCAN_LOW 		1
+#define SEQSCAN_HIGH 		16383
+#define INDEXSCAN_LOW 		16384
+#define INDEXSCAN_HIGH 		32766
+#define INDEXONLYSCAN_LOW 	32767
+#define INDEXONLYSCAN_HIGH 	49149
+#define BITMAPSCAN_LOW 		49150
+#define BITMAPSCAN_HIGH 	65535
+
+#define HASHJOIN_LOW		1
+#define HASHJOIN_HIGH 		21845
+#define MERGEJOIN_LOW 		21846
+#define MERGEJOIN_HIGH 		43690
+#define NESTLOOP_LOW 		43691	
+#define NESTLOOP_HIGH 		65535
+
 static const int    MAX_JOIN_RECOURSE_LEVEL = 1000000;
 
 PG_MODULE_MAGIC;
@@ -224,19 +240,19 @@ static RelOptInfo   *pg_plan_fuzz_make_join_rel     (
 
 static int          pg_plan_fuzz_get_scan_type_by_val(int val)
 {
-    if (val > 0 &&  val <= 16383)    return T_SeqScan;
-    else if (val > 16383 && val <= 32766)    return T_IndexScan;
-    else if (val > 32766 && val <= 49149)    return T_IndexOnlyScan;
-    else if (val > 49149)                    return T_BitmapHeapScan;
+    if 		(val > SEQSCAN_LOW &&  val <= SEQSCAN_HIGH)    		  return T_SeqScan;
+    else if 	(val > INDEXSCAN_LOW && val <= INDEXSCAN_HIGH)    	  return T_IndexScan;
+    else if 	(val > INDEXONLYSCAN_LOW && val <= INDEXONLYSCAN_HIGH)    return T_IndexOnlyScan;
+    else if 	(val > BITMAPSCAN_LOW && val <= BITMAPSCAN_HIGH)          return T_BitmapHeapScan;
     return 0;
 }
 
 
 static int          pg_plan_fuzz_get_join_type_by_val(int val)
 {
-    if (val > 0 && val <= 21845)       return T_HashJoin;
-    if (val > 21845 && val <= 43690)    return T_MergeJoin;
-    if (val > 43690)                    return T_NestLoop;
+    if 		(val > HASHJOIN_LOW && val <= HASHJOIN_HIGH)    return T_HashJoin;
+    else if 	(val > MERGEJOIN_LOW && val <= MERGEJOIN_HIGH)  return T_MergeJoin;
+    else if 	(val > NESTLOOP_LOW && val <= NESTLOOP_HIGH)    return T_NestLoop;
     return 0;
 }
 
