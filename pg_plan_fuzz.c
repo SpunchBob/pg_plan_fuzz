@@ -1074,9 +1074,11 @@ static void pg_plan_fuzz_set_rel_pathlist (
     RangeTblEntry   *rte
 )
 {
-    bool is_vector_active;
-    int current_type;
-
+    bool    is_vector_active;
+    int     current_type;
+	int	    save_nestlevel;
+   
+    save_nestlevel = NewGUCNestLevel();
     is_vector_active = pg_plan_fuzz_is_vector_active();
 
     if (!*is_select) return;
@@ -1194,6 +1196,7 @@ static void pg_plan_fuzz_set_rel_pathlist (
     scan_recourse_level_++;
     point_pos++;
     pg_plan_fuzz_clear_scan_enables();
+    AtEOXact_GUC(false, save_nestlevel);
 }
 
 static void pg_plan_fuzz_relation_info_hook (
