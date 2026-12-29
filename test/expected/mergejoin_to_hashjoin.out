@@ -316,20 +316,23 @@ INFO:  Path type:			MergeJoin
 INFO:  -----------------------------------------------------------------------------
 INFO:                           LOGGING INFORMATION END
 INFO:  -----------------------------------------------------------------------------
-                                              QUERY PLAN                                               
--------------------------------------------------------------------------------------------------------
- Merge Join  (cost=20000000088.53..976.42 rows=51206 width=108)
-   Merge Cond: (t1.a = t3.e)
-   ->  Nested Loop  (cost=20000000000.36..100.00 rows=8064 width=72)
-         ->  Index Scan using t1_a_idx on t1  (cost=10000000000.15..10000000067.20 rows=1270 width=36)
-         ->  Bitmap Heap Scan on t2  (cost=0.21..4.28 rows=6 width=36)
-               Recheck Cond: (t1.a = c)
-               ->  Bitmap Index Scan on t2_c_idx  (cost=0.00..0.20 rows=6 width=0)
-                     Index Cond: (c = t1.a)
+                                  QUERY PLAN                                   
+-------------------------------------------------------------------------------
+ Merge Join  (cost=264.52..1166.28 rows=51206 width=108)
+   Merge Cond: (t2.c = t1.a)
    ->  Sort  (cost=88.17..91.35 rows=1270 width=36)
-         Sort Key: t3.e
-         ->  Seq Scan on t3  (cost=0.00..22.70 rows=1270 width=36)
-(11 rows)
+         Sort Key: t2.c
+         ->  Seq Scan on t2  (cost=0.00..22.70 rows=1270 width=36)
+   ->  Materialize  (cost=176.34..323.83 rows=8064 width=72)
+         ->  Merge Join  (cost=176.34..303.67 rows=8064 width=72)
+               Merge Cond: (t1.a = t3.e)
+               ->  Sort  (cost=88.17..91.35 rows=1270 width=36)
+                     Sort Key: t1.a
+                     ->  Seq Scan on t1  (cost=0.00..22.70 rows=1270 width=36)
+               ->  Sort  (cost=88.17..91.35 rows=1270 width=36)
+                     Sort Key: t3.e
+                     ->  Seq Scan on t3  (cost=0.00..22.70 rows=1270 width=36)
+(14 rows)
 
 select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 INFO:  -----------------------------------------------------------------------------
@@ -471,20 +474,23 @@ INFO:  Path type:			MergeJoin
 INFO:  -----------------------------------------------------------------------------
 INFO:                           LOGGING INFORMATION END
 INFO:  -----------------------------------------------------------------------------
-                                              QUERY PLAN                                               
--------------------------------------------------------------------------------------------------------
- Merge Join  (cost=20000000088.53..976.42 rows=51206 width=108)
-   Merge Cond: (t1.a = t2.c)
-   ->  Nested Loop  (cost=20000000000.36..100.00 rows=8064 width=72)
-         ->  Index Scan using t1_a_idx on t1  (cost=10000000000.15..10000000067.20 rows=1270 width=36)
-         ->  Bitmap Heap Scan on t3  (cost=0.21..4.28 rows=6 width=36)
-               Recheck Cond: (t1.a = e)
-               ->  Bitmap Index Scan on t3_e_idx  (cost=0.00..0.20 rows=6 width=0)
-                     Index Cond: (e = t1.a)
+                                  QUERY PLAN                                   
+-------------------------------------------------------------------------------
+ Merge Join  (cost=264.52..1166.28 rows=51206 width=108)
+   Merge Cond: (t3.e = t1.a)
    ->  Sort  (cost=88.17..91.35 rows=1270 width=36)
-         Sort Key: t2.c
-         ->  Seq Scan on t2  (cost=0.00..22.70 rows=1270 width=36)
-(11 rows)
+         Sort Key: t3.e
+         ->  Seq Scan on t3  (cost=0.00..22.70 rows=1270 width=36)
+   ->  Materialize  (cost=176.34..323.83 rows=8064 width=72)
+         ->  Merge Join  (cost=176.34..303.67 rows=8064 width=72)
+               Merge Cond: (t1.a = t2.c)
+               ->  Sort  (cost=88.17..91.35 rows=1270 width=36)
+                     Sort Key: t1.a
+                     ->  Seq Scan on t1  (cost=0.00..22.70 rows=1270 width=36)
+               ->  Sort  (cost=88.17..91.35 rows=1270 width=36)
+                     Sort Key: t2.c
+                     ->  Seq Scan on t2  (cost=0.00..22.70 rows=1270 width=36)
+(14 rows)
 
 select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 INFO:  -----------------------------------------------------------------------------
@@ -626,20 +632,23 @@ INFO:  Path type:			MergeJoin
 INFO:  -----------------------------------------------------------------------------
 INFO:                           LOGGING INFORMATION END
 INFO:  -----------------------------------------------------------------------------
-                                              QUERY PLAN                                               
--------------------------------------------------------------------------------------------------------
- Merge Join  (cost=20000000088.53..976.42 rows=51206 width=108)
-   Merge Cond: (t2.c = t1.a)
-   ->  Nested Loop  (cost=20000000000.36..100.00 rows=8064 width=72)
-         ->  Index Scan using t2_c_idx on t2  (cost=10000000000.15..10000000067.20 rows=1270 width=36)
-         ->  Bitmap Heap Scan on t3  (cost=0.21..4.28 rows=6 width=36)
-               Recheck Cond: (t2.c = e)
-               ->  Bitmap Index Scan on t3_e_idx  (cost=0.00..0.20 rows=6 width=0)
-                     Index Cond: (e = t2.c)
+                                  QUERY PLAN                                   
+-------------------------------------------------------------------------------
+ Merge Join  (cost=264.52..1166.28 rows=51206 width=108)
+   Merge Cond: (t3.e = t1.a)
    ->  Sort  (cost=88.17..91.35 rows=1270 width=36)
-         Sort Key: t1.a
-         ->  Seq Scan on t1  (cost=0.00..22.70 rows=1270 width=36)
-(11 rows)
+         Sort Key: t3.e
+         ->  Seq Scan on t3  (cost=0.00..22.70 rows=1270 width=36)
+   ->  Materialize  (cost=176.34..323.83 rows=8064 width=72)
+         ->  Merge Join  (cost=176.34..303.67 rows=8064 width=72)
+               Merge Cond: (t1.a = t2.c)
+               ->  Sort  (cost=88.17..91.35 rows=1270 width=36)
+                     Sort Key: t1.a
+                     ->  Seq Scan on t1  (cost=0.00..22.70 rows=1270 width=36)
+               ->  Sort  (cost=88.17..91.35 rows=1270 width=36)
+                     Sort Key: t2.c
+                     ->  Seq Scan on t2  (cost=0.00..22.70 rows=1270 width=36)
+(14 rows)
 
 select * from t1 join t2 on t1.a = t2.c join t3 on t2.c = t3.e;
 INFO:  -----------------------------------------------------------------------------

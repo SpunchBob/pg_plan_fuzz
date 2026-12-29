@@ -411,7 +411,7 @@ INFO:                           LOGGING INFORMATION END
 INFO:  -----------------------------------------------------------------------------
                                QUERY PLAN                               
 ------------------------------------------------------------------------
- Nested Loop  (cost=38.58..79087.15 rows=51206 width=60)
+ Nested Loop  (cost=38.58..79087.03 rows=51206 width=60)
    Join Filter: (t1.a = t3.e)
    ->  Seq Scan on t3  (cost=0.00..22.70 rows=1270 width=4)
    ->  Hash Join  (cost=38.58..0.00 rows=8064 width=68)
@@ -541,7 +541,7 @@ INFO:                           LOGGING INFORMATION END
 INFO:  -----------------------------------------------------------------------------
                                QUERY PLAN                               
 ------------------------------------------------------------------------
- Nested Loop  (cost=38.58..79087.15 rows=51206 width=60)
+ Nested Loop  (cost=38.58..79087.03 rows=51206 width=60)
    Join Filter: (t1.a = t2.c)
    ->  Seq Scan on t2  (cost=0.00..22.70 rows=1270 width=4)
    ->  Hash Join  (cost=38.58..0.00 rows=8064 width=68)
@@ -671,7 +671,7 @@ INFO:                           LOGGING INFORMATION END
 INFO:  -----------------------------------------------------------------------------
                                QUERY PLAN                               
 ------------------------------------------------------------------------
- Nested Loop  (cost=38.58..79087.15 rows=51206 width=60)
+ Nested Loop  (cost=38.58..79087.03 rows=51206 width=60)
    Join Filter: (t1.a = t2.c)
    ->  Seq Scan on t1  (cost=0.00..22.70 rows=1270 width=64)
    ->  Hash Join  (cost=38.58..0.00 rows=8064 width=8)

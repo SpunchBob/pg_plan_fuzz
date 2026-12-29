@@ -281,7 +281,7 @@ INFO:  |===========================================================|
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		5
+INFO:  	current point position:		4
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t3
@@ -317,7 +317,7 @@ INFO:  |===========================================================|
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		6
+INFO:  	current point position:		4
 INFO:  	GROUP:			
 INFO:  			rel:	t2
 INFO:  			rel:	t3
@@ -353,7 +353,7 @@ INFO:  |===========================================================|
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		7
+INFO:  	current point position:		5
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t2
@@ -564,7 +564,7 @@ INFO:  |===========================================================|
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		5
+INFO:  	current point position:		4
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t3
@@ -600,7 +600,7 @@ INFO:  |===========================================================|
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		6
+INFO:  	current point position:		4
 INFO:  	GROUP:			
 INFO:  			rel:	t2
 INFO:  			rel:	t3
@@ -636,7 +636,7 @@ INFO:  |===========================================================|
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		7
+INFO:  	current point position:		5
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t2
@@ -839,7 +839,7 @@ INFO:
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
 INFO:  		startup_cost:		10000000000.270000
-INFO:  		total_cost:		0.151600
+INFO:  		total_cost:		0.149996
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -848,15 +848,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		0.151600
+INFO:  		total_cost:		0.149996
 INFO:  
 INFO:  |===========================================================|
 
 
-WARNING:  Tried to transform path that does not appeard
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		5
+INFO:  	current point position:		4
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t3
@@ -868,7 +867,7 @@ INFO:
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
 INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		1.301500
+INFO:  		total_cost:		1.300000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
@@ -876,7 +875,7 @@ INFO:
 INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
 INFO:  		startup_cost:		1.578017
-INFO:  		total_cost:		1.705617
+INFO:  		total_cost:		1.705517
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -885,14 +884,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		1.301500
+INFO:  		total_cost:		1.300000
 INFO:  
 INFO:  |===========================================================|
 
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		6
+INFO:  	current point position:		4
 INFO:  	GROUP:			
 INFO:  			rel:	t2
 INFO:  			rel:	t3
@@ -904,7 +903,7 @@ INFO:
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
 INFO:  		startup_cost:		10000000000.135000
-INFO:  		total_cost:		0.000100
+INFO:  		total_cost:		1.299999
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
@@ -912,7 +911,7 @@ INFO:
 INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
 INFO:  		startup_cost:		10000000001.578016
-INFO:  		total_cost:		100.000000
+INFO:  		total_cost:		1.705517
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -921,15 +920,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		0.000100
+INFO:  		total_cost:		1.299999
 INFO:  
 INFO:  |===========================================================|
 
 
-WARNING:  Tried to transform path that does not appeard
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		7
+INFO:  	current point position:		5
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t2
@@ -940,9 +938,9 @@ INFO:
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		10000000000.270000
-INFO:  		total_cost:		0.151600
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		0.322500
+INFO:  		total_cost:		0.000000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
@@ -950,8 +948,8 @@ INFO:
 INFO:  	SMALLEST PATH		
 INFO:  
 INFO:  		smallest_id:		0
-INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		0.151600
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		0.000000
 INFO:  
 INFO:  |===========================================================|
 
@@ -1116,7 +1114,7 @@ INFO:
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
 INFO:  		startup_cost:		10000000000.270000
-INFO:  		total_cost:		0.151600
+INFO:  		total_cost:		0.149996
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -1125,15 +1123,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		0.151600
+INFO:  		total_cost:		0.149996
 INFO:  
 INFO:  |===========================================================|
 
 
-WARNING:  Tried to transform path that does not appeard
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		5
+INFO:  	current point position:		4
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t3
@@ -1145,7 +1142,7 @@ INFO:
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
 INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		1.301500
+INFO:  		total_cost:		1.300000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
@@ -1153,7 +1150,7 @@ INFO:
 INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
 INFO:  		startup_cost:		1.578017
-INFO:  		total_cost:		1.705617
+INFO:  		total_cost:		1.705517
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -1162,14 +1159,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		1.301500
+INFO:  		total_cost:		1.300000
 INFO:  
 INFO:  |===========================================================|
 
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		6
+INFO:  	current point position:		4
 INFO:  	GROUP:			
 INFO:  			rel:	t2
 INFO:  			rel:	t3
@@ -1181,7 +1178,7 @@ INFO:
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
 INFO:  		startup_cost:		10000000000.135000
-INFO:  		total_cost:		0.000100
+INFO:  		total_cost:		1.299999
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
@@ -1189,7 +1186,7 @@ INFO:
 INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
 INFO:  		startup_cost:		10000000001.578016
-INFO:  		total_cost:		100.000000
+INFO:  		total_cost:		1.705517
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -1198,15 +1195,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		0.000100
+INFO:  		total_cost:		1.299999
 INFO:  
 INFO:  |===========================================================|
 
 
-WARNING:  Tried to transform path that does not appeard
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		7
+INFO:  	current point position:		5
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t2
@@ -1217,9 +1213,9 @@ INFO:
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		10000000000.270000
-INFO:  		total_cost:		0.151600
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		0.322500
+INFO:  		total_cost:		0.000000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
@@ -1227,8 +1223,8 @@ INFO:
 INFO:  	SMALLEST PATH		
 INFO:  
 INFO:  		smallest_id:		0
-INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		0.151600
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		0.000000
 INFO:  
 INFO:  |===========================================================|
 
@@ -1395,7 +1391,7 @@ INFO:
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
 INFO:  		startup_cost:		10000000000.270000
-INFO:  		total_cost:		0.151600
+INFO:  		total_cost:		0.149996
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -1404,15 +1400,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		0.151600
+INFO:  		total_cost:		0.149996
 INFO:  
 INFO:  |===========================================================|
 
 
-WARNING:  Tried to transform path that does not appeard
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		5
+INFO:  	current point position:		4
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t3
@@ -1424,7 +1419,7 @@ INFO:
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
 INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		1.301500
+INFO:  		total_cost:		1.300000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
@@ -1432,7 +1427,7 @@ INFO:
 INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
 INFO:  		startup_cost:		1.578017
-INFO:  		total_cost:		1.705617
+INFO:  		total_cost:		1.705517
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -1441,14 +1436,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		1.301500
+INFO:  		total_cost:		1.300000
 INFO:  
 INFO:  |===========================================================|
 
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		6
+INFO:  	current point position:		4
 INFO:  	GROUP:			
 INFO:  			rel:	t2
 INFO:  			rel:	t3
@@ -1460,7 +1455,7 @@ INFO:
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
 INFO:  		startup_cost:		10000000000.135000
-INFO:  		total_cost:		0.000100
+INFO:  		total_cost:		1.299999
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
@@ -1468,7 +1463,7 @@ INFO:
 INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
 INFO:  		startup_cost:		10000000001.578016
-INFO:  		total_cost:		100.000000
+INFO:  		total_cost:		1.705517
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -1477,15 +1472,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		0.000100
+INFO:  		total_cost:		1.299999
 INFO:  
 INFO:  |===========================================================|
 
 
-WARNING:  Tried to transform path that does not appeard
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		7
+INFO:  	current point position:		5
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t2
@@ -1496,9 +1490,9 @@ INFO:
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		10000000000.270000
-INFO:  		total_cost:		0.151600
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		0.322500
+INFO:  		total_cost:		0.000000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
@@ -1506,8 +1500,8 @@ INFO:
 INFO:  	SMALLEST PATH		
 INFO:  
 INFO:  		smallest_id:		0
-INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		0.151600
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		0.000000
 INFO:  
 INFO:  |===========================================================|
 
@@ -1672,7 +1666,7 @@ INFO:
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
 INFO:  		startup_cost:		10000000000.270000
-INFO:  		total_cost:		0.151600
+INFO:  		total_cost:		0.149996
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -1681,15 +1675,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		0.151600
+INFO:  		total_cost:		0.149996
 INFO:  
 INFO:  |===========================================================|
 
 
-WARNING:  Tried to transform path that does not appeard
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		5
+INFO:  	current point position:		4
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t3
@@ -1701,7 +1694,7 @@ INFO:
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
 INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		1.301500
+INFO:  		total_cost:		1.300000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
@@ -1709,7 +1702,7 @@ INFO:
 INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
 INFO:  		startup_cost:		1.578017
-INFO:  		total_cost:		1.705617
+INFO:  		total_cost:		1.705517
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -1718,14 +1711,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		1.301500
+INFO:  		total_cost:		1.300000
 INFO:  
 INFO:  |===========================================================|
 
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		6
+INFO:  	current point position:		4
 INFO:  	GROUP:			
 INFO:  			rel:	t2
 INFO:  			rel:	t3
@@ -1737,7 +1730,7 @@ INFO:
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
 INFO:  		startup_cost:		10000000000.135000
-INFO:  		total_cost:		0.000100
+INFO:  		total_cost:		1.299999
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
@@ -1745,7 +1738,7 @@ INFO:
 INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
 INFO:  		startup_cost:		10000000001.578016
-INFO:  		total_cost:		100.000000
+INFO:  		total_cost:		1.705517
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -1754,15 +1747,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		0.000100
+INFO:  		total_cost:		1.299999
 INFO:  
 INFO:  |===========================================================|
 
 
-WARNING:  Tried to transform path that does not appeard
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		7
+INFO:  	current point position:		5
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t2
@@ -1773,9 +1765,9 @@ INFO:
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		10000000000.270000
-INFO:  		total_cost:		0.151600
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		0.322500
+INFO:  		total_cost:		0.000000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
@@ -1783,8 +1775,8 @@ INFO:
 INFO:  	SMALLEST PATH		
 INFO:  
 INFO:  		smallest_id:		0
-INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		0.151600
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		0.000000
 INFO:  
 INFO:  |===========================================================|
 
@@ -1902,7 +1894,6 @@ INFO:
 INFO:  |===========================================================|
 
 
-WARNING:  Tried to transform path that does not appeard
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
 INFO:  	current point position:		3
@@ -1915,9 +1906,9 @@ INFO:
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		4.142750
-INFO:  		total_cost:		1.245200
+INFO:  		pathtype:		HashJoin
+INFO:  		startup_cost:		10000000000.187500
+INFO:  		total_cost:		0.000000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
@@ -1925,8 +1916,8 @@ INFO:
 INFO:  	SMALLEST PATH		
 INFO:  
 INFO:  		smallest_id:		0
-INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		1.245200
+INFO:  		pathtype:		HashJoin
+INFO:  		total_cost:		0.000000
 INFO:  
 INFO:  |===========================================================|
 
@@ -2036,8 +2027,8 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		0.676083
-INFO:  		total_cost:		1.301500
+INFO:  		startup_cost:		10000000000.676083
+INFO:  		total_cost:		10000000001.299999
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
@@ -2046,7 +2037,7 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		1.301500
+INFO:  		total_cost:		10000000001.299999
 INFO:  
 INFO:  |===========================================================|
 
@@ -2254,7 +2245,6 @@ INFO:
 INFO:  |===========================================================|
 
 
-WARNING:  Tried to transform path that does not appeard
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
 INFO:  	current point position:		5
@@ -2267,9 +2257,9 @@ INFO:
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		NestLoop
+INFO:  		pathtype:		MergeJoin
 INFO:  		startup_cost:		0.270000
-INFO:  		total_cost:		0.151600
+INFO:  		total_cost:		0.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -2277,8 +2267,148 @@ INFO:
 INFO:  	SMALLEST PATH		
 INFO:  
 INFO:  		smallest_id:		0
-INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		0.151600
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		0.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		5
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		1.578017
+INFO:  		total_cost:		0.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		0.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		5
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t4
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		0.428017
+INFO:  		total_cost:		0.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		0.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		5
+INFO:  	GROUP:			
+INFO:  			rel:	t2
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		1.578017
+INFO:  		total_cost:		0.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		0.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		5
+INFO:  	GROUP:			
+INFO:  			rel:	t2
+INFO:  			rel:	t4
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		0.428017
+INFO:  		total_cost:		0.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		0.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		5
+INFO:  	GROUP:			
+INFO:  			rel:	t3
+INFO:  			rel:	t4
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		1.736034
+INFO:  		total_cost:		0.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		0.000000
 INFO:  
 INFO:  |===========================================================|
 
@@ -2286,186 +2416,6 @@ INFO:  |===========================================================|
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
 INFO:  	current point position:		6
-INFO:  	GROUP:			
-INFO:  			rel:	t1
-INFO:  			rel:	t3
-INFO:  	count of parametred:		0
-INFO:  	count of not paramtered:	2
-INFO:  
-INFO:  	PATH DATA FROM PATHLIST		
-INFO:  
-INFO:  		id:			0
-INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		100.000000
-INFO:  		is_sorted:		No
-INFO:  		is_parametered:		No
-INFO:  
-
-INFO:  		id:			1
-INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		1.578017
-INFO:  		total_cost:		0.000100
-INFO:  		is_sorted:		Yes
-INFO:  		is_parametered:		No
-INFO:  
-
-INFO:  	SMALLEST PATH		
-INFO:  
-INFO:  		smallest_id:		2
-INFO:  		pathtype:		MergeJoin
-INFO:  		total_cost:		0.000100
-INFO:  
-INFO:  |===========================================================|
-
-
-INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
-INFO:  
-INFO:  	current point position:		7
-INFO:  	GROUP:			
-INFO:  			rel:	t1
-INFO:  			rel:	t4
-INFO:  	count of parametred:		0
-INFO:  	count of not paramtered:	2
-INFO:  
-INFO:  	PATH DATA FROM PATHLIST		
-INFO:  
-INFO:  		id:			0
-INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		100.000000
-INFO:  		is_sorted:		No
-INFO:  		is_parametered:		No
-INFO:  
-
-INFO:  		id:			1
-INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		0.428117
-INFO:  		total_cost:		0.000100
-INFO:  		is_sorted:		Yes
-INFO:  		is_parametered:		No
-INFO:  
-
-INFO:  	SMALLEST PATH		
-INFO:  
-INFO:  		smallest_id:		2
-INFO:  		pathtype:		MergeJoin
-INFO:  		total_cost:		0.000100
-INFO:  
-INFO:  |===========================================================|
-
-
-INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
-INFO:  
-INFO:  	current point position:		8
-INFO:  	GROUP:			
-INFO:  			rel:	t2
-INFO:  			rel:	t3
-INFO:  	count of parametred:		0
-INFO:  	count of not paramtered:	2
-INFO:  
-INFO:  	PATH DATA FROM PATHLIST		
-INFO:  
-INFO:  		id:			0
-INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		100.000000
-INFO:  		is_sorted:		No
-INFO:  		is_parametered:		No
-INFO:  
-
-INFO:  		id:			1
-INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		1.578017
-INFO:  		total_cost:		0.000100
-INFO:  		is_sorted:		Yes
-INFO:  		is_parametered:		No
-INFO:  
-
-INFO:  	SMALLEST PATH		
-INFO:  
-INFO:  		smallest_id:		2
-INFO:  		pathtype:		MergeJoin
-INFO:  		total_cost:		0.000100
-INFO:  
-INFO:  |===========================================================|
-
-
-INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
-INFO:  
-INFO:  	current point position:		9
-INFO:  	GROUP:			
-INFO:  			rel:	t2
-INFO:  			rel:	t4
-INFO:  	count of parametred:		0
-INFO:  	count of not paramtered:	2
-INFO:  
-INFO:  	PATH DATA FROM PATHLIST		
-INFO:  
-INFO:  		id:			0
-INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		100.000000
-INFO:  		is_sorted:		No
-INFO:  		is_parametered:		No
-INFO:  
-
-INFO:  		id:			1
-INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		0.428117
-INFO:  		total_cost:		0.000100
-INFO:  		is_sorted:		Yes
-INFO:  		is_parametered:		No
-INFO:  
-
-INFO:  	SMALLEST PATH		
-INFO:  
-INFO:  		smallest_id:		2
-INFO:  		pathtype:		MergeJoin
-INFO:  		total_cost:		0.000100
-INFO:  
-INFO:  |===========================================================|
-
-
-INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
-INFO:  
-INFO:  	current point position:		10
-INFO:  	GROUP:			
-INFO:  			rel:	t3
-INFO:  			rel:	t4
-INFO:  	count of parametred:		0
-INFO:  	count of not paramtered:	2
-INFO:  
-INFO:  	PATH DATA FROM PATHLIST		
-INFO:  
-INFO:  		id:			0
-INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		0.187600
-INFO:  		total_cost:		1.543850
-INFO:  		is_sorted:		No
-INFO:  		is_parametered:		No
-INFO:  
-
-INFO:  		id:			1
-INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		1.736134
-INFO:  		total_cost:		2.036134
-INFO:  		is_sorted:		Yes
-INFO:  		is_parametered:		No
-INFO:  
-
-INFO:  	SMALLEST PATH		
-INFO:  
-INFO:  		smallest_id:		0
-INFO:  		pathtype:		HashJoin
-INFO:  		total_cost:		1.543850
-INFO:  
-INFO:  |===========================================================|
-
-
-INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
-INFO:  
-INFO:  	current point position:		11
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t2
@@ -2478,7 +2428,7 @@ INFO:
 INFO:  		id:			0
 INFO:  		pathtype:		MergeJoin
 INFO:  		startup_cost:		1.713017
-INFO:  		total_cost:		0.225200
+INFO:  		total_cost:		0.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -2487,14 +2437,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		MergeJoin
-INFO:  		total_cost:		0.225200
+INFO:  		total_cost:		0.000000
 INFO:  
 INFO:  |===========================================================|
 
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		12
+INFO:  	current point position:		6
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t2
@@ -2506,8 +2456,8 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		0.563117
-INFO:  		total_cost:		0.225200
+INFO:  		startup_cost:		0.563017
+INFO:  		total_cost:		0.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -2516,14 +2466,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		MergeJoin
-INFO:  		total_cost:		0.225200
+INFO:  		total_cost:		0.000000
 INFO:  
 INFO:  |===========================================================|
 
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		13
+INFO:  	current point position:		6
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t3
@@ -2535,8 +2485,8 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		1.871134
-INFO:  		total_cost:		0.555717
+INFO:  		startup_cost:		1.871034
+INFO:  		total_cost:		0.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -2545,14 +2495,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		MergeJoin
-INFO:  		total_cost:		0.555717
+INFO:  		total_cost:		0.000000
 INFO:  
 INFO:  |===========================================================|
 
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		14
+INFO:  	current point position:		6
 INFO:  	GROUP:			
 INFO:  			rel:	t2
 INFO:  			rel:	t3
@@ -2564,8 +2514,8 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		1.871134
-INFO:  		total_cost:		0.555717
+INFO:  		startup_cost:		1.871034
+INFO:  		total_cost:		0.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -2574,14 +2524,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		MergeJoin
-INFO:  		total_cost:		0.555717
+INFO:  		total_cost:		0.000000
 INFO:  
 INFO:  |===========================================================|
 
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		15
+INFO:  	current point position:		7
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t2
@@ -2594,8 +2544,8 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		2.006134
-INFO:  		total_cost:		0.262700
+INFO:  		startup_cost:		2.006034
+INFO:  		total_cost:		0.000000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
@@ -2604,7 +2554,7 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		MergeJoin
-INFO:  		total_cost:		0.262700
+INFO:  		total_cost:		0.000000
 INFO:  
 INFO:  |===========================================================|
 
@@ -2797,7 +2747,6 @@ INFO:
 INFO:  |===========================================================|
 
 
-WARNING:  Tried to transform path that does not appeard
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
 INFO:  	current point position:		5
@@ -2810,9 +2759,9 @@ INFO:
 INFO:  	PATH DATA FROM PATHLIST		
 INFO:  
 INFO:  		id:			0
-INFO:  		pathtype:		NestLoop
+INFO:  		pathtype:		MergeJoin
 INFO:  		startup_cost:		0.270000
-INFO:  		total_cost:		0.151600
+INFO:  		total_cost:		0.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -2820,8 +2769,148 @@ INFO:
 INFO:  	SMALLEST PATH		
 INFO:  
 INFO:  		smallest_id:		0
-INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		0.151600
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		0.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		5
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		1.578017
+INFO:  		total_cost:		0.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		0.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		5
+INFO:  	GROUP:			
+INFO:  			rel:	t1
+INFO:  			rel:	t4
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		0.428017
+INFO:  		total_cost:		0.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		0.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		5
+INFO:  	GROUP:			
+INFO:  			rel:	t2
+INFO:  			rel:	t3
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		1.578017
+INFO:  		total_cost:		0.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		0.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		5
+INFO:  	GROUP:			
+INFO:  			rel:	t2
+INFO:  			rel:	t4
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		0.428017
+INFO:  		total_cost:		0.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		0.000000
+INFO:  
+INFO:  |===========================================================|
+
+
+INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
+INFO:  
+INFO:  	current point position:		5
+INFO:  	GROUP:			
+INFO:  			rel:	t3
+INFO:  			rel:	t4
+INFO:  	count of parametred:		0
+INFO:  	count of not paramtered:	1
+INFO:  
+INFO:  	PATH DATA FROM PATHLIST		
+INFO:  
+INFO:  		id:			0
+INFO:  		pathtype:		MergeJoin
+INFO:  		startup_cost:		1.736034
+INFO:  		total_cost:		0.000000
+INFO:  		is_sorted:		Yes
+INFO:  		is_parametered:		No
+INFO:  
+
+INFO:  	SMALLEST PATH		
+INFO:  
+INFO:  		smallest_id:		0
+INFO:  		pathtype:		MergeJoin
+INFO:  		total_cost:		0.000000
 INFO:  
 INFO:  |===========================================================|
 
@@ -2829,186 +2918,6 @@ INFO:  |===========================================================|
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
 INFO:  	current point position:		6
-INFO:  	GROUP:			
-INFO:  			rel:	t1
-INFO:  			rel:	t3
-INFO:  	count of parametred:		0
-INFO:  	count of not paramtered:	2
-INFO:  
-INFO:  	PATH DATA FROM PATHLIST		
-INFO:  
-INFO:  		id:			0
-INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		100.000000
-INFO:  		is_sorted:		No
-INFO:  		is_parametered:		No
-INFO:  
-
-INFO:  		id:			1
-INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		1.578017
-INFO:  		total_cost:		0.000100
-INFO:  		is_sorted:		Yes
-INFO:  		is_parametered:		No
-INFO:  
-
-INFO:  	SMALLEST PATH		
-INFO:  
-INFO:  		smallest_id:		2
-INFO:  		pathtype:		MergeJoin
-INFO:  		total_cost:		0.000100
-INFO:  
-INFO:  |===========================================================|
-
-
-INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
-INFO:  
-INFO:  	current point position:		7
-INFO:  	GROUP:			
-INFO:  			rel:	t1
-INFO:  			rel:	t4
-INFO:  	count of parametred:		0
-INFO:  	count of not paramtered:	2
-INFO:  
-INFO:  	PATH DATA FROM PATHLIST		
-INFO:  
-INFO:  		id:			0
-INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		100.000000
-INFO:  		is_sorted:		No
-INFO:  		is_parametered:		No
-INFO:  
-
-INFO:  		id:			1
-INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		0.428117
-INFO:  		total_cost:		0.000100
-INFO:  		is_sorted:		Yes
-INFO:  		is_parametered:		No
-INFO:  
-
-INFO:  	SMALLEST PATH		
-INFO:  
-INFO:  		smallest_id:		2
-INFO:  		pathtype:		MergeJoin
-INFO:  		total_cost:		0.000100
-INFO:  
-INFO:  |===========================================================|
-
-
-INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
-INFO:  
-INFO:  	current point position:		8
-INFO:  	GROUP:			
-INFO:  			rel:	t2
-INFO:  			rel:	t3
-INFO:  	count of parametred:		0
-INFO:  	count of not paramtered:	2
-INFO:  
-INFO:  	PATH DATA FROM PATHLIST		
-INFO:  
-INFO:  		id:			0
-INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		100.000000
-INFO:  		is_sorted:		No
-INFO:  		is_parametered:		No
-INFO:  
-
-INFO:  		id:			1
-INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		1.578017
-INFO:  		total_cost:		0.000100
-INFO:  		is_sorted:		Yes
-INFO:  		is_parametered:		No
-INFO:  
-
-INFO:  	SMALLEST PATH		
-INFO:  
-INFO:  		smallest_id:		2
-INFO:  		pathtype:		MergeJoin
-INFO:  		total_cost:		0.000100
-INFO:  
-INFO:  |===========================================================|
-
-
-INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
-INFO:  
-INFO:  	current point position:		9
-INFO:  	GROUP:			
-INFO:  			rel:	t2
-INFO:  			rel:	t4
-INFO:  	count of parametred:		0
-INFO:  	count of not paramtered:	2
-INFO:  
-INFO:  	PATH DATA FROM PATHLIST		
-INFO:  
-INFO:  		id:			0
-INFO:  		pathtype:		NestLoop
-INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		100.000000
-INFO:  		is_sorted:		No
-INFO:  		is_parametered:		No
-INFO:  
-
-INFO:  		id:			1
-INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		0.428117
-INFO:  		total_cost:		0.000100
-INFO:  		is_sorted:		Yes
-INFO:  		is_parametered:		No
-INFO:  
-
-INFO:  	SMALLEST PATH		
-INFO:  
-INFO:  		smallest_id:		2
-INFO:  		pathtype:		MergeJoin
-INFO:  		total_cost:		0.000100
-INFO:  
-INFO:  |===========================================================|
-
-
-INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
-INFO:  
-INFO:  	current point position:		10
-INFO:  	GROUP:			
-INFO:  			rel:	t3
-INFO:  			rel:	t4
-INFO:  	count of parametred:		0
-INFO:  	count of not paramtered:	2
-INFO:  
-INFO:  	PATH DATA FROM PATHLIST		
-INFO:  
-INFO:  		id:			0
-INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		0.187600
-INFO:  		total_cost:		1.543850
-INFO:  		is_sorted:		No
-INFO:  		is_parametered:		No
-INFO:  
-
-INFO:  		id:			1
-INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		1.736134
-INFO:  		total_cost:		2.036134
-INFO:  		is_sorted:		Yes
-INFO:  		is_parametered:		No
-INFO:  
-
-INFO:  	SMALLEST PATH		
-INFO:  
-INFO:  		smallest_id:		0
-INFO:  		pathtype:		HashJoin
-INFO:  		total_cost:		1.543850
-INFO:  
-INFO:  |===========================================================|
-
-
-INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
-INFO:  
-INFO:  	current point position:		11
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t2
@@ -3021,7 +2930,7 @@ INFO:
 INFO:  		id:			0
 INFO:  		pathtype:		MergeJoin
 INFO:  		startup_cost:		1.713017
-INFO:  		total_cost:		0.225200
+INFO:  		total_cost:		0.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -3030,14 +2939,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		MergeJoin
-INFO:  		total_cost:		0.225200
+INFO:  		total_cost:		0.000000
 INFO:  
 INFO:  |===========================================================|
 
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		12
+INFO:  	current point position:		6
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t2
@@ -3049,8 +2958,8 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		0.563117
-INFO:  		total_cost:		0.225200
+INFO:  		startup_cost:		0.563017
+INFO:  		total_cost:		0.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -3059,14 +2968,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		MergeJoin
-INFO:  		total_cost:		0.225200
+INFO:  		total_cost:		0.000000
 INFO:  
 INFO:  |===========================================================|
 
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		13
+INFO:  	current point position:		6
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t3
@@ -3078,8 +2987,8 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		1.871134
-INFO:  		total_cost:		0.555717
+INFO:  		startup_cost:		1.871034
+INFO:  		total_cost:		0.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -3088,14 +2997,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		MergeJoin
-INFO:  		total_cost:		0.555717
+INFO:  		total_cost:		0.000000
 INFO:  
 INFO:  |===========================================================|
 
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		14
+INFO:  	current point position:		6
 INFO:  	GROUP:			
 INFO:  			rel:	t2
 INFO:  			rel:	t3
@@ -3107,8 +3016,8 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		1.871134
-INFO:  		total_cost:		0.555717
+INFO:  		startup_cost:		1.871034
+INFO:  		total_cost:		0.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -3117,14 +3026,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		MergeJoin
-INFO:  		total_cost:		0.555717
+INFO:  		total_cost:		0.000000
 INFO:  
 INFO:  |===========================================================|
 
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		15
+INFO:  	current point position:		7
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t2
@@ -3137,8 +3046,8 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		2.006134
-INFO:  		total_cost:		0.262700
+INFO:  		startup_cost:		2.006034
+INFO:  		total_cost:		0.000000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
@@ -3147,7 +3056,7 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		MergeJoin
-INFO:  		total_cost:		0.262700
+INFO:  		total_cost:		0.000000
 INFO:  
 INFO:  |===========================================================|
 
@@ -3327,7 +3236,7 @@ INFO:
 INFO:  		id:			0
 INFO:  		pathtype:		MergeJoin
 INFO:  		startup_cost:		1.578017
-INFO:  		total_cost:		0.000100
+INFO:  		total_cost:		0.000000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -3336,14 +3245,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		MergeJoin
-INFO:  		total_cost:		0.000100
+INFO:  		total_cost:		0.000000
 INFO:  
 INFO:  |===========================================================|
 
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		5
+INFO:  	current point position:		4
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t3
@@ -3379,7 +3288,7 @@ INFO:  |===========================================================|
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		6
+INFO:  	current point position:		4
 INFO:  	GROUP:			
 INFO:  			rel:	t2
 INFO:  			rel:	t3
@@ -3391,7 +3300,7 @@ INFO:
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
 INFO:  		startup_cost:		0.135000
-INFO:  		total_cost:		1.301500
+INFO:  		total_cost:		1.300000
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
@@ -3399,7 +3308,7 @@ INFO:
 INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
 INFO:  		startup_cost:		1.578017
-INFO:  		total_cost:		1.705617
+INFO:  		total_cost:		1.705517
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -3408,14 +3317,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		1.301500
+INFO:  		total_cost:		1.300000
 INFO:  
 INFO:  |===========================================================|
 
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		7
+INFO:  	current point position:		5
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t2
@@ -3427,8 +3336,8 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		0.187600
-INFO:  		total_cost:		1.543850
+INFO:  		startup_cost:		0.187500
+INFO:  		total_cost:		1.543750
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
@@ -3437,7 +3346,7 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		HashJoin
-INFO:  		total_cost:		1.543850
+INFO:  		total_cost:		1.543750
 INFO:  
 INFO:  |===========================================================|
 
@@ -3616,7 +3525,7 @@ INFO:
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
 INFO:  		startup_cost:		10000000000.811083
-INFO:  		total_cost:		100.151499
+INFO:  		total_cost:		10000000000.150000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -3625,14 +3534,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		100.151499
+INFO:  		total_cost:		10000000000.150000
 INFO:  
 INFO:  |===========================================================|
 
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		5
+INFO:  	current point position:		4
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t3
@@ -3644,7 +3553,7 @@ INFO:
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
 INFO:  		startup_cost:		10000000000.676083
-INFO:  		total_cost:		10000000001.301498
+INFO:  		total_cost:		10000000001.299999
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
@@ -3652,7 +3561,7 @@ INFO:
 INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
 INFO:  		startup_cost:		20000000001.578018
-INFO:  		total_cost:		10000000101.705519
+INFO:  		total_cost:		20000000001.705517
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -3661,14 +3570,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		10000000001.301498
+INFO:  		total_cost:		10000000001.299999
 INFO:  
 INFO:  |===========================================================|
 
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		6
+INFO:  	current point position:		4
 INFO:  	GROUP:			
 INFO:  			rel:	t2
 INFO:  			rel:	t3
@@ -3680,7 +3589,7 @@ INFO:
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
 INFO:  		startup_cost:		10000000000.676083
-INFO:  		total_cost:		10000000001.301498
+INFO:  		total_cost:		10000000001.299999
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
@@ -3688,7 +3597,7 @@ INFO:
 INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
 INFO:  		startup_cost:		20000000001.578018
-INFO:  		total_cost:		10000000101.705519
+INFO:  		total_cost:		20000000001.705517
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -3697,14 +3606,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		10000000001.301498
+INFO:  		total_cost:		10000000001.299999
 INFO:  
 INFO:  |===========================================================|
 
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		7
+INFO:  	current point position:		5
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t2
@@ -3717,7 +3626,7 @@ INFO:
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
 INFO:  		startup_cost:		10000000001.352165
-INFO:  		total_cost:		10000000001.452997
+INFO:  		total_cost:		10000000001.449999
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
@@ -3726,7 +3635,7 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		10000000001.452997
+INFO:  		total_cost:		10000000001.449999
 INFO:  
 INFO:  |===========================================================|
 
@@ -3892,7 +3801,7 @@ INFO:
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
 INFO:  		startup_cost:		10000000000.811083
-INFO:  		total_cost:		100.151499
+INFO:  		total_cost:		10000000000.150000
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -3901,14 +3810,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		100.151499
+INFO:  		total_cost:		10000000000.150000
 INFO:  
 INFO:  |===========================================================|
 
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		5
+INFO:  	current point position:		4
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t3
@@ -3920,7 +3829,7 @@ INFO:
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
 INFO:  		startup_cost:		10000000000.676083
-INFO:  		total_cost:		10000000001.301498
+INFO:  		total_cost:		10000000001.299999
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
@@ -3928,7 +3837,7 @@ INFO:
 INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
 INFO:  		startup_cost:		20000000001.578018
-INFO:  		total_cost:		10000000101.705519
+INFO:  		total_cost:		20000000001.705517
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -3937,14 +3846,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		10000000001.301498
+INFO:  		total_cost:		10000000001.299999
 INFO:  
 INFO:  |===========================================================|
 
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		6
+INFO:  	current point position:		4
 INFO:  	GROUP:			
 INFO:  			rel:	t2
 INFO:  			rel:	t3
@@ -3956,7 +3865,7 @@ INFO:
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
 INFO:  		startup_cost:		10000000000.676083
-INFO:  		total_cost:		10000000001.301498
+INFO:  		total_cost:		10000000001.299999
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
@@ -3964,7 +3873,7 @@ INFO:
 INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
 INFO:  		startup_cost:		20000000001.578018
-INFO:  		total_cost:		10000000101.705519
+INFO:  		total_cost:		20000000001.705517
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -3973,14 +3882,14 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		10000000001.301498
+INFO:  		total_cost:		10000000001.299999
 INFO:  
 INFO:  |===========================================================|
 
 
 INFO:  |===========	STANDARD_JOIN_SEARCH POINT	===========|
 INFO:  
-INFO:  	current point position:		7
+INFO:  	current point position:		5
 INFO:  	GROUP:			
 INFO:  			rel:	t1
 INFO:  			rel:	t2
@@ -3993,7 +3902,7 @@ INFO:
 INFO:  		id:			0
 INFO:  		pathtype:		NestLoop
 INFO:  		startup_cost:		10000000001.352165
-INFO:  		total_cost:		10000000001.452997
+INFO:  		total_cost:		10000000001.449999
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
@@ -4002,7 +3911,7 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		NestLoop
-INFO:  		total_cost:		10000000001.452997
+INFO:  		total_cost:		10000000001.449999
 INFO:  
 INFO:  |===========================================================|
 
