@@ -56,8 +56,8 @@
 #include "plpgsql.h"
 #include "fmgr.h"
 
-#define NO                      100.00
-#define YES                     0.0001
+#define NO                      disable_cost
+#define YES			0.00000001 // Is this number OK? There is not 'enable_cost' in postgres                     
 
 #define SEQSCAN_LOW 		1
 #define SEQSCAN_HIGH 		16383
@@ -1077,7 +1077,9 @@ static void pg_plan_fuzz_set_rel_pathlist (
     bool    is_vector_active;
     int     current_type;
 	int	    save_nestlevel;
-   
+  
+    disable_cost ;
+ 
     save_nestlevel = NewGUCNestLevel();
     is_vector_active = pg_plan_fuzz_is_vector_active();
 
