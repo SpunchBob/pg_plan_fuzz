@@ -1,3 +1,5 @@
+#include "c.h"
+#include "catalog/pg_type_d.h"
 #include "postgres.h"
 
 #include "catalog/catalog.h"
@@ -36,6 +38,7 @@
 #include "parser/parsetree.h"
 #include "parser/scansup.h"
 #include "partitioning/partbounds.h"
+#include "storage/lockdefs.h"
 #include "tcop/utility.h"
 #include "utils/backend_status.h"
 #include "utils/builtins.h"
@@ -43,6 +46,7 @@
 #include "utils/guc.h"
 #include "utils/lsyscache.h"
 #include "utils/memutils.h"
+#include "utils/palloc.h"
 #include "utils/rel.h"
 #include "utils/snapmgr.h"
 #include "utils/syscache.h"
@@ -56,10 +60,18 @@
 #include "plpgsql.h"
 #include "fmgr.h"
 
+#include "executor/spi.h"
+
 #define NO                      100.00
 #define YES                     0.0001
 
 static const int    MAX_JOIN_RECOURSE_LEVEL = 1000000;
+
+typedef struct {
+    bool is_need;
+    List *atts;
+    Oid relid;
+} IndexesToGenerate;
 
 PG_MODULE_MAGIC;
 void _PG_init (void);
@@ -161,6 +173,123 @@ static int          pg_plan_fuzz_hex_to_dec_char(char c);
 static int          pg_plan_fuzz_hex_to_dec_string(char* str);
 static int          pg_plan_fuzz_get_scan_type_by_val(int val);
 static int          pg_plan_fuzz_get_join_type_by_val(int val);
+
+static IndexesToGenerate* 
+pg_plan_fuzz_index_system_analyzer(Query *query);
+
+static List*        pg_plan_fuzz_index_system_get_fields(Oid relid);
+static void         pg_plan_fuzz_index_system_generate_indexes(Oid relid, List* fields);
+
+// In this function we will check out our current tables,
+// that acting in query. 
+
+static IndexesToGenerate*
+pg_plan_fuzz_index_system_analyzer(Query *query)
+{
+    Relation        relation;
+    bool            result;
+    ListCell        *lc_rte; 
+    ListCell        *lc_index;
+	int             cursor;
+    int             indexes_count;
+    TupleDesc       rd_att;
+    List            *rd_indexlist;
+    RangeTblEntry   *rte;
+    char            *attr_name;
+    AttrDefault     *attr_def;
+    IndexesToGenerate *itg;
+
+    itg = (IndexesToGenerate*)palloc0(sizeof(IndexesToGenerate));
+
+    itg->is_need = false;
+    itg->atts = NIL;
+    itg->relid = 0; 
+
+    foreach(lc_rte, query->rtable)
+    {
+        rte = (RangeTblEntry*)lfirst(lc_rte);
+
+        if (rte->relid == 0) continue;
+    
+        relation = relation_open(rte->relid, NoLock);
+        rd_att = RelationGetDescr(relation);
+        rd_indexlist = RelationGetIndexList(relation);
+
+        foreach (lc_index, rd_indexlist) 
+        {
+            Oid val = lfirst_oid(lc_index);
+        }
+
+        cursor = 0;
+
+        while (cursor < rd_att->natts) 
+        {
+            elog(INFO, "Attr name: %s", rd_att->attrs[cursor].attname.data);
+            cursor++;
+        }
+        relation_close(relation, NoLock);
+    }
+
+	return itg;
+}
+
+static List*         pg_plan_fuzz_index_system_get_fields(Oid relid)
+{
+    char* relname;
+    char* query;
+    char* query_result;
+    List* result;
+    ListCell* lc;
+    SPITupleTable *tuptable;
+    uint64 nrows;
+    Datum cstrdatum;
+    Oid argtype;
+    HeapTuple htup;
+    int rc;
+    MemoryContext caller_context;
+
+    query = "select column_name, data_type from information_schema.columns where table_name = $1::text";
+    relname = get_rel_name(relid);
+    cstrdatum = CStringGetTextDatum(relname);
+    argtype = TEXTOID;
+    result = NIL;
+    caller_context = CurrentMemoryContext;
+    query_result = NULL;
+
+    SPI_connect();
+
+    // Is this really gonna work?
+
+    rc = SPI_execute_with_args(
+        query,
+        1,
+        &argtype,
+        &cstrdatum,
+        NULL,
+        true,
+        0);
+
+    tuptable = SPI_tuptable;
+    nrows = SPI_processed;
+
+    if (rc == SPI_OK_SELECT && nrows > 0 && tuptable != NULL)
+    {
+        htup = tuptable->vals[0];
+        char* spi_result = SPI_getvalue(htup, tuptable->tupdesc, 3);
+        if (spi_result != NULL)
+        {
+            MemoryContext old_context = MemoryContextSwitchTo(caller_context);
+            query_result = pstrdup(spi_result);
+            MemoryContextSwitchTo(old_context);
+        }
+    }
+
+    SPI_finish();
+
+    elog(INFO, "%s", query_result);
+
+    return result;
+}
 
 // -----------------------------------------------------------------------------
 //                          CORE STUFF - DECLARATIONS
@@ -1019,6 +1148,8 @@ static PlannedStmt *pg_plan_fuzz_planner (
 
     if (parse->commandType != CMD_SELECT) *is_select = false;
 
+    pg_plan_fuzz_index_system_analyzer(parse);
+
     if (logging_mode)
     {
         elog (INFO, "-----------------------------------------------------------------------------");
@@ -1066,8 +1197,6 @@ static void pg_plan_fuzz_set_rel_pathlist (
     if (!*is_select) return;
     *join_link = IsCatalogRelationOid(rte->relid);
     if (IsCatalogRelationOid(rte->relid)) return;
-
-
 
     if (prev_set_rel_pathlist)  prev_set_rel_pathlist(
         root,
