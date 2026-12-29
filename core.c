@@ -147,7 +147,34 @@ standard_join_search(PlannerInfo *root, int levels_needed, List *initial_rels)
 		 * level, and build paths for making each one from every available
 		 * pair of lower-level relations.
 		 */
-		join_search_one_level(root, lev);
+
+        if (is_vector_active && *is_select && !*join_link)
+        {
+            // Here we are will get a slice from vector and use it
+            // If slice length is less then 4, it means, that there is
+            // not match data in vector for current plan mutations
+            // Wrap it to ther procedure asap
+	        char* slice;
+	        int dec;
+            slice   = NULL;
+            dec	= 0;
+	        slice   = pg_plan_fuzz_slice(point_pos - 1);
+            if (strlen(slice) < 4)
+            {
+                // Clear every stuff like we do it in pg_plan_fuzz_set_rel_pathlist
+                // so it not cause problems
+                int buffer = point_pos;
+                pg_plan_fuzz_clear();
+                ereport(ERROR,
+                errmsg("Runtime error: Vector exhausted at point %d ( vector has %d values)"
+                    , buffer, (int)(strlen(vector) / 4)));
+            }
+	        dec = pg_plan_fuzz_hex_to_dec_string(slice);
+            current_type = pg_plan_fuzz_get_join_type_by_val(dec);
+            if (current_type != 0) pg_plan_fuzz_join_operator(current_type);
+	    }
+		
+        join_search_one_level(root, lev);
 
 		/*
 		 * Run generate_partitionwise_join_paths() and
@@ -161,33 +188,6 @@ standard_join_search(PlannerInfo *root, int levels_needed, List *initial_rels)
 		 */
 		foreach(lc, root->join_rel_level[lev])
 		{
-
-        	if (is_vector_active && *is_select && !*join_link)
-            {
-                // Here we are will get a slice from vector and use it
-                // If slice length is less then 4, it means, that there is
-                // not match data in vector for current plan mutations
-                // Wrap it to ther procedure asap
-	            char* slice;
-	            int dec;
-                slice   = NULL;
-                dec	= 0;
-	            slice   = pg_plan_fuzz_slice(point_pos - 1);
-                if (strlen(slice) < 4)
-                {
-                    // Clear every stuff like we do it in pg_plan_fuzz_set_rel_pathlist
-                    // so it not cause problems
-                    int buffer = point_pos;
-                    pg_plan_fuzz_clear();
-                    ereport(ERROR,
-                    errmsg("Runtime error: Vector exhausted at point %d ( vector has %d values)"
-                        , buffer, (int)(strlen(vector) / 4)));
-                }
-	            dec = pg_plan_fuzz_hex_to_dec_string(slice);
-                current_type = pg_plan_fuzz_get_join_type_by_val(dec);
-                if (current_type != 0) pg_plan_fuzz_join_operator(current_type);
-	        }
-
 			rel = (RelOptInfo *) lfirst(lc);
 
 			/* Create paths for partitionwise joins. */
