@@ -274,7 +274,7 @@ static int          pg_plan_fuzz_hex_to_dec_string(char* str)
     size = 4;
     power = size - 1;
 
-    for (int idx = 0; idx < size - 1; idx++)
+    for (int idx = 0; idx < size; idx++)
     {
        result += pg_plan_fuzz_hex_to_dec_char(str[idx]) * pow(16, power);
        power--;
