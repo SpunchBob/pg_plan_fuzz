@@ -2340,7 +2340,7 @@ INFO:
 
 INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		1.578017
+INFO:  		startup_cost:		0.428117
 INFO:  		total_cost:		0.000100
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -2412,7 +2412,7 @@ INFO:
 
 INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		1.578017
+INFO:  		startup_cost:		0.428117
 INFO:  		total_cost:		0.000100
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -2440,16 +2440,16 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		1.337500
-INFO:  		total_cost:		2.693750
+INFO:  		startup_cost:		0.187600
+INFO:  		total_cost:		1.543850
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
 
 INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		2.886034
-INFO:  		total_cost:		3.186034
+INFO:  		startup_cost:		1.736134
+INFO:  		total_cost:		2.036134
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -2458,7 +2458,7 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		HashJoin
-INFO:  		total_cost:		2.693750
+INFO:  		total_cost:		1.543850
 INFO:  
 INFO:  |===========================================================|
 
@@ -2506,7 +2506,7 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		1.713017
+INFO:  		startup_cost:		0.563117
 INFO:  		total_cost:		0.225200
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -2535,8 +2535,8 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		3.021034
-INFO:  		total_cost:		1.705617
+INFO:  		startup_cost:		1.871134
+INFO:  		total_cost:		0.555717
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -2545,7 +2545,7 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		MergeJoin
-INFO:  		total_cost:		1.705617
+INFO:  		total_cost:		0.555717
 INFO:  
 INFO:  |===========================================================|
 
@@ -2564,8 +2564,8 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		3.021034
-INFO:  		total_cost:		1.705617
+INFO:  		startup_cost:		1.871134
+INFO:  		total_cost:		0.555717
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -2574,7 +2574,7 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		MergeJoin
-INFO:  		total_cost:		1.705617
+INFO:  		total_cost:		0.555717
 INFO:  
 INFO:  |===========================================================|
 
@@ -2594,7 +2594,7 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		3.156034
+INFO:  		startup_cost:		2.006134
 INFO:  		total_cost:		0.262700
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
@@ -2883,7 +2883,7 @@ INFO:
 
 INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		1.578017
+INFO:  		startup_cost:		0.428117
 INFO:  		total_cost:		0.000100
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -2955,7 +2955,7 @@ INFO:
 
 INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		1.578017
+INFO:  		startup_cost:		0.428117
 INFO:  		total_cost:		0.000100
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -2983,16 +2983,16 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		HashJoin
-INFO:  		startup_cost:		1.337500
-INFO:  		total_cost:		2.693750
+INFO:  		startup_cost:		0.187600
+INFO:  		total_cost:		1.543850
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
 INFO:  
 
 INFO:  		id:			1
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		2.886034
-INFO:  		total_cost:		3.186034
+INFO:  		startup_cost:		1.736134
+INFO:  		total_cost:		2.036134
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -3001,7 +3001,7 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		HashJoin
-INFO:  		total_cost:		2.693750
+INFO:  		total_cost:		1.543850
 INFO:  
 INFO:  |===========================================================|
 
@@ -3049,7 +3049,7 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		1.713017
+INFO:  		startup_cost:		0.563117
 INFO:  		total_cost:		0.225200
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
@@ -3078,8 +3078,8 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		3.021034
-INFO:  		total_cost:		1.705617
+INFO:  		startup_cost:		1.871134
+INFO:  		total_cost:		0.555717
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -3088,7 +3088,7 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		MergeJoin
-INFO:  		total_cost:		1.705617
+INFO:  		total_cost:		0.555717
 INFO:  
 INFO:  |===========================================================|
 
@@ -3107,8 +3107,8 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		3.021034
-INFO:  		total_cost:		1.705617
+INFO:  		startup_cost:		1.871134
+INFO:  		total_cost:		0.555717
 INFO:  		is_sorted:		Yes
 INFO:  		is_parametered:		No
 INFO:  
@@ -3117,7 +3117,7 @@ INFO:  	SMALLEST PATH
 INFO:  
 INFO:  		smallest_id:		0
 INFO:  		pathtype:		MergeJoin
-INFO:  		total_cost:		1.705617
+INFO:  		total_cost:		0.555717
 INFO:  
 INFO:  |===========================================================|
 
@@ -3137,7 +3137,7 @@ INFO:  	PATH DATA FROM PATHLIST
 INFO:  
 INFO:  		id:			0
 INFO:  		pathtype:		MergeJoin
-INFO:  		startup_cost:		3.156034
+INFO:  		startup_cost:		2.006134
 INFO:  		total_cost:		0.262700
 INFO:  		is_sorted:		No
 INFO:  		is_parametered:		No
